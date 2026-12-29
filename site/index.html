@@ -909,6 +909,26 @@ dialog:has(#closet) #yes,dialog:has(#closet) #cancel{display:inline-block;width:
 .dayLogo{display:grid;place-items:center;transform:rotate(-8deg);width:43px;aspect-ratio:1;flex-shrink:0;background:#b4fa50;border:3px solid #181534;border-radius:12px;box-shadow:3px 3px #181534;font-size:26px}
 #welcome .foot20 button{background:var(--panel);color:var(--type);border-radius:16px;border:2px solid var(--edge);margin:0;padding:10px 15px;min-height:48px;line-height:1.15;overflow-wrap:anywhere;font-size:15px;gap:6px;max-width:50%}
 .foot20{padding-bottom:22px}
+body nav #account20,body nav #friends25{width:auto;min-width:44px;padding:0 12px;font-size:15px;gap:7px}
+body nav #account20 span{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body nav #friends25{position:relative}
+#friends25.pending25:after{content:'';position:absolute;right:-3px;top:-3px;background:#ff668a;border:2px solid var(--edge);width:10px;height:10px;border-radius:50%}
+body nav #account20 .avatar{stroke:none;padding:0}
+body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
+@media(max-width:930px){
+ body nav #account20 span,body nav #friends25 span{display:none}
+ body nav #account20,body nav #friends25{width:40px;min-width:0;padding:4px}
+ body nav>div{gap:6px}
+}
+@media(max-width:700px){
+ body nav #account20,body nav #friends25{width:35px}
+ body nav>div{gap:4px}
+ body nav #account20 .avatar{width:27px;height:27px}
+}
+@media(max-width:410px){
+ body nav #homeLogo div{display:none}
+ body nav #homeLogo svg{width:46px}
+}
 #account20 .avatar{width:30px;height:30px;flex-shrink:0}
 .customPhoto{border-radius:50%;border:3px solid #17142e;object-fit:cover;aspect-ratio:1}
 #picNote{text-align:center}
@@ -3249,7 +3269,7 @@ var qrcode = function() {
 }));
 
 </script><header><nav><a class="title" id="homeLogo" href="#welcome" aria-label="Last Letter home" title="Return to main screen"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#13112d" stroke-width="3"><rect x="5" y="6" width="36" height="43" rx="8" fill="#ad91ff" transform="rotate(-9 22 26)"/><rect x="27" y="16" width="32" height="42" rx="8" fill="#99e649" transform="rotate(9 45 37)"/></g><g font-family="Arial Black" font-size="24" fill="#13112d"><text x="8" y="36">A</text><text x="35" y="46">Z</text></g></svg><div>Last <span>Letter</span></div></a>
-<div><button id="sound" aria-label="Mute sounds" title="Mute sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span>How to play</span></button><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>New game</span></button></div></nav></header>
+<div><button id="account20" aria-label="Profile" title="Profile"></button><button id="friends25" title="Friends list" aria-label="Friends list"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5"/></svg><span>Friends</span></button><button id="sound" aria-label="Mute sounds" title="Mute sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span>How to play</span></button><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>New game</span></button></div></nav></header>
 <main>
 <div id="welcome"><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example" aria-label="Andrea Pirlo to Omar Rekik to Kanté to Erling Haaland">
 <span>Andrea Pirl<b>o</b></span><span><b>O</b>mar Reki<b>k</b></span><span><b>K</b>ant<b>é</b></span><span><b>E</b>rling Haaland</span>
@@ -3259,7 +3279,7 @@ var qrcode = function() {
 <button id="local"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 9h.1m7.9 0h.1M9 12q3 3 6 0"/></svg><span>Same screen<small>Take turns · 2 players</small></span><i>→</i></button>
 </div>
 
-<button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button><button id="clubOpen">Player club</button><div class="foot20"><button id="account20">Account</button><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
+<button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button><button id="clubOpen">Player club</button><div class="foot20"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
 <div id="lobby" hidden>
 <h2>Online play</h2>
 <div class="tabs"><button id="host">Create room</button><button id="join">Join room</button></div>
@@ -3821,6 +3841,7 @@ function resetMode(){
  $('#twist').hidden=true
 }
 function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
+ nav25(false)
  roundStart24=Date.now();hostSnapshot24=null
  if(!live)roster24=[safeCard24(playerCard24()),null]
  else roster24=[safeCard24(roster24[0]),...guests.map(g=>safeCard24(g.card))]
@@ -4335,6 +4356,10 @@ function openClub(tab=0){
   line24(rows,s.badges.length+' of '+goals24.length+' achievements',count24(s.wins,'win')+' in '+count24(s.games,'game')+' · Earn 5 coins per badge')
   goals24.forEach(([name,desc],i)=>line24(rows,(s.badges.includes(i)?'🏅 ':'○ ')+name,desc))
  }else{
+  if(inRoom25())roster24.forEach((card,i)=>{
+   if(!requests24.has(card?.id))return
+   line24(rows,lobbyNames24[i],'Friend request · Open the lobby to decline','Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24);openClub(2)})
+  })
   line24(rows,'Friends & rivalries','Invite someone to an online room and press Add friend by their name. Head-to-head records count completed one-on-one games between accounts.')
   if(profile)for(const x of [...s.contacts].sort((a,b)=>Number(b.friend)-Number(a.friend))){
    line24(rows,(x.friend?'★ ':'')+x.name,count24(x.w,'win')+' · '+x.l+(x.l===1?' loss':' losses')+(x.friend?' · Friend':' · Rival'),x.friend?'Remove':'',()=>{x.friend=false;persist20();openClub(2)})
@@ -4658,7 +4683,7 @@ function roster(names){
  roomSettings()
  clearTimeout(timeoutId)
  $('#waiting').hidden=false;$('#prefs').hidden=true;$('#back').textContent='← Leave room';$('#lobby .tabs').hidden=true
- $('#room').textContent=roomCode
+ $('#room').textContent=roomCode;nav25(true)
  $('#members').replaceChildren()
  names.forEach((n,i)=>{
   const div=document.createElement('div')
@@ -4832,7 +4857,10 @@ function receive(m){
  if(m.t==='lostLife'&&live){lifeDrop();return}
   if(m.t==='friend'&&!live){friendReceive(m);return}
  if(m.t==='lobby'&&!live){roster24=m.roster24.map(safeCard24);seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
- if((m.t==='countIn'||m.t==='drawStart')&&modal.open&&($('#qr20')||$('#board24')))modal.close()
+ if(m.t==='countIn'||m.t==='drawStart'){
+  if(modal.open)modal.close()
+  window.scrollTo(0,0)
+ }
  if(m.t==='countIn'&&!ended){
   players=m.players;turn=m.turn;mode=m.mode
   if(category!==m.category)choose(m.category)
@@ -4888,7 +4916,12 @@ function joinGuest(c,client){
    },1500)
   }else{
    const g=guests.find(g=>g.c===c)
-   if(g&&m.t==='friend')relay24(g.seat,m);else if(g)command(g.seat,m)
+   if(g&&!live&&m.t==='appearance'&&validFace(m.face)){
+     g.face=m.face;g.card=safeCard24(m.card)
+     if(typeof m.name==='string'&&m.name.length<=18)g.name=m.name
+     updateLobby();return
+    }
+    if(g&&m.t==='friend')relay24(g.seat,m);else if(g)command(g.seat,m)
   }
  })
  c.on('close',drop);c.on('error',drop)
@@ -5502,8 +5535,22 @@ $('#cancel').onclick=()=>modal.close()
 $('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. For an unlisted artist, give a song or album for the other players to review. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
 $('#give').onclick=()=>ask('Give up?','<p>'+safeName(current())+' will be eliminated. '+(remaining()===2?safeName(nextSeat())+' wins immediately.':'The remaining players keep playing.')+'</p>','Give up',()=>{if(!canAct())return;if(live){send({t:'give'});return}finish()})
 
+const inRoom25=()=>!!peer&&!live&&$('#game').hidden&&!$('#waiting').hidden&&!retry24
+function nav25(inRoom){
+ const b=$('#online')
+ b.classList.toggle('return25',inRoom)
+ b.querySelector('span').firstChild.textContent=inRoom?'Return to lobby':'Online'
+ b.querySelector('small').textContent=inRoom?roomCode+' · '+lobbyNames24.length+'/8 players':'Create or join · 2–8 players'
+ b.setAttribute('aria-label',inRoom?'Return to lobby':'Online')
+ $('#friends25').classList.toggle('pending25',inRoom&&roster24.some(c=>requests24.has(c?.id)))
+}
+function roomMenu25(){
+ view('welcome');nav25(true);window.scrollTo(0,0)
+}
+$('#friends25').onclick=()=>openClub(2)
 $('#homeLogo').onclick=e=>{
  e.preventDefault()
+ if(inRoom25())return roomMenu25()
  if(!$('#game').hidden&&!ended){
   ask('Leave game?',live?'<p>Leaving as host closes the room. Guests who leave are eliminated. No result will be saved.</p>':'<p>Return to the main screen? This unfinished game won’t be saved.</p>','Leave game',()=>{if(live)send({t:'leave'});home()})
  }else home()
@@ -5549,6 +5596,7 @@ const view=id=>{
  $('#reset').hidden=id!=='game'
 }
 function stopPeer(){
+ nav25(false)
  requests24.clear();sent24.clear();seatKey24='';hostSnapshot24=null
  for(const g of guests)clearTimeout(g.expiry)
  clearTimeout(launchJob);closeDraw()
@@ -5736,8 +5784,14 @@ facePicker($('.who'),2)
 const categoryBox=document.createElement('div');categoryBox.id='gamePicker'
 $('.lineup').before(categoryBox)
 categoryBox.append($('#variants'),$('.choose'),$('#catDesc'),$('.cats'),$('#listenerNote'))
-$('#online').onclick=()=>{selection();$('#catHolder').append(categoryBox);lobby(true)}
+$('#online').onclick=()=>{
+ if(inRoom25()){view('lobby');window.scrollTo(0,0);return}
+ selection();$('#catHolder').append(categoryBox);lobby(true)}
 function offlineSetup(againstBot){
+ if(inRoom25()){
+  ask('Leave lobby?',hosting?'Leaving closes the room for everyone.':'Leave this room to start another game?', 'Leave lobby',()=>{home();offlineSetup(againstBot)})
+  return
+ }
  solo=againstBot
  $('#setup').classList.toggle('soloPlay',solo)
  $('#setup .badge').textContent=solo?'Solo · Computer opponent':'2 players · One screen'
@@ -6083,6 +6137,13 @@ function useProfile20(p,v){
  refreshFaces.forEach(f=>f());home20()
 }
 function account20(create=false,backup=null){
+ if(!$('#game').hidden){
+  ask(profile?.name||'Guest','<div class="rows24" id="profile25"></div>','Close')
+  const s=club()
+  line24($('#profile25'),count24(s.wins,'win'),count24(s.run,'consecutive win')+' · '+s.coins+' coins')
+  line24($('#profile25'),'Profile settings','Return to the menu to change accounts or customize your avatar.')
+  return
+ }
  if(profile){
   ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Customize avatar</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
   $('#edit20').onclick=()=>wardrobe22(profile.face,j=>{saveFace(0,j);account20()})
@@ -6129,6 +6190,15 @@ function account20(create=false,backup=null){
  }
 }
 $('#roomAccount').onclick=$('#account20').onclick=()=>account20()
+modal.addEventListener('close',()=>{
+ if(!inRoom25()||modal.open)return
+ const name=$('#anon').checked?'':$('#nickname').value.trim()
+ const card=playerCard24()
+ if(myName===name&&faces[seat]===picks[2]&&JSON.stringify(card)===JSON.stringify(roster24[seat]))return
+ myName=name
+ if(hosting)updateLobby()
+ else trySend(wire,{t:'appearance',face:picks[2],card,name})
+})
 
 
 
@@ -6167,8 +6237,11 @@ function puzzle20(day){
 function home20(){
  updateClub()
  const d=todayIndex(),stats=profile?.daily||guestDaily
- $('#account20').textContent=profile?profile.name:'Account'
- if(profile)$('#account20').insertAdjacentHTML('afterbegin',iconFace(profile.face))
+ const account=$('#account20')
+ account.innerHTML=(profile?iconFace(profile.face):'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>')+'<span></span>'
+ account.querySelector('span').textContent=profile?profile.name:'Profile'
+ account.title=profile?'Profile · '+profile.name:'Profile · Sign in or create account'
+ account.setAttribute('aria-label',account.title)
  $('#today20').textContent=stats.day===d&&stats.done?'Solved · '+stats.streak+' day streak':'Six links, three decoys'
 }
 function openDaily20(){
