@@ -913,7 +913,14 @@ body nav #account20,body nav #friends25{width:auto;min-width:44px;padding:0 12px
 body nav #account20 span{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body nav #friends25{position:relative}
 #friends25.pending25:after{content:'';position:absolute;right:-3px;top:-3px;background:#ff668a;border:2px solid var(--edge);width:10px;height:10px;border-radius:50%}
-body nav #account20 .avatar{stroke:none;padding:0}
+body nav>div:last-child{display:flex;align-items:center;gap:7px}
+body nav>div:last-child>button{margin:0;align-items:center;justify-content:center;line-height:1;height:44px;vertical-align:middle}
+body nav #account20 .avatar{stroke:none;padding:0;display:block;margin:0}
+body nav #account20 span,body nav #friends25 span{line-height:1.2}
+@media(max-width:700px){
+ body nav>div:last-child{gap:4px}
+ body nav>div:last-child>button,body nav>div:last-child>#reset{height:36px;margin:0}
+}
 body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
 @media(max-width:930px){
  body nav #account20 span,body nav #friends25 span{display:none}
@@ -4526,7 +4533,21 @@ function reserve24(g,ms=60000){
  },ms)
  if(!opening&&!ended){if(roster24[g.seat])roster24[g.seat].offline=true;paintTeams();sendState()}
 }
+// A waiting room has no match snapshot yet. Give each returning tab its original seat.
+function holdLobbySeat(g){
+ const client=peer
+ clearTimeout(g.expiry)
+ g.offline=true
+ g.expiry=setTimeout(()=>{
+  if(peer===client&&!live&&g.offline&&guests.includes(g)){
+   guests=guests.filter(x=>x!==g);updateLobby()
+  }
+ },60000)
+}
 function resumeData24(){
+ if(!live&&seatKey24&&roomCode&&!hosting)return {room:roomCode,until:Date.now()+60000,name:myName,key:seatKey24,lobby:true}
+ if(!live&&hosting&&inRoom25())return {room:roomCode,until:Date.now()+60000,name:myName,host:true,lobby:true,mode,rules,category,randomCategory,
+  seats:guests.map(({seat,key,name,face,card})=>({seat,key,name,face,card}))}
  if(!live||ended||!roomCode)return null
  const data={room:roomCode,until:Date.now()+60000,at:Date.now(),name:myName}
  if(!hosting)return seatKey24?{...data,key:seatKey24}:null
@@ -4543,6 +4564,14 @@ window.addEventListener('pagehide',()=>{
  peer?.destroy()
 })
 function recoverHost24(data){
+ if(data.lobby){
+  seat=0;rules=data.rules;mode=data.mode;randomCategory=data.randomCategory
+  choose(data.category);selectMode(mode)
+  guests=data.seats.map(g=>({...g,c:{open:false}}))
+  guests.forEach(holdLobbySeat)
+  updateLobby()
+  return
+ }
  const m=data.snap,elapsed=Date.now()-data.at
  seat=0;live=true;serial=-1;ended=false
  guests=data.seats.map(g=>({...g,c:{open:false},offline:true}))
@@ -4688,21 +4717,31 @@ function roster(names){
  names.forEach((n,i)=>{
   const div=document.createElement('div')
   div.textContent=(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':'')
-  div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));friendButton24(div,i);$('#members').append(div)
+  div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));if(roster24[i]?.offline){
+    div.append(' · Reconnecting…')
+    if(hosting){
+     const g=guests[i-1],b=document.createElement('button')
+     b.className='friend24';b.textContent='Free seat'
+     b.onclick=()=>{if(!live&&g.offline){clearTimeout(g.expiry);guests=guests.filter(x=>x!==g);updateLobby()}}
+     div.append(b)
+    }
+   }else friendButton24(div,i)
+   $('#members').append(div)
  })
- $('#hostStart').hidden=!hosting;$('#hostStart').disabled=names.length<2||mode===1&&!rules.wheel.length
- $('#hostStart').textContent=names.length<2?'Waiting for players…':'Start with '+names.length+' players'
- net(names.length+'/8 ready'+(hosting?'':' · Waiting for host'))
+ $('#hostStart').hidden=!hosting;const reconnecting=roster24.some(c=>c.offline)
+ $('#hostStart').disabled=reconnecting||names.length<2||mode===1&&!rules.wheel.length
+ $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
+ net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
 function updateLobby(){
- roster24=[playerCard24(),...guests.map(g=>g.card)]
+ roster24=[playerCard24(),...guests.map(g=>({...g.card,offline:!!g.offline}))]
  faces=[picks[2],...guests.map(g=>g.face)]
  const names=roomNames()
  roster(names)
  guests.forEach((g,i)=>{g.seat=i+1;trySend(g.c,{t:'lobby',roster24,key:g.key,rules,names,faces,category,mode,randomCategory,seat:g.seat})})
 }
 $('#hostStart').onclick=()=>{
- if(!hosting||live||!guests.length||mode===1&&!rules.wheel.length)return
+ if(!hosting||live||!guests.length||guests.some(g=>g.offline)||mode===1&&!rules.wheel.length)return
  players=roomNames();live=true;seat=0;view('game');startMode()
 }
 function send(m){
@@ -4856,7 +4895,7 @@ function receive(m){
  if(m.t==='emote'&&live){react(m.from,m.index);return}
  if(m.t==='lostLife'&&live){lifeDrop();return}
   if(m.t==='friend'&&!live){friendReceive(m);return}
- if(m.t==='lobby'&&!live){roster24=m.roster24.map(safeCard24);seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
+ if(m.t==='lobby'&&!live){retry24=null;roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}));seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
  if(m.t==='countIn'||m.t==='drawStart'){
   if(modal.open)modal.close()
   window.scrollTo(0,0)
@@ -4887,13 +4926,14 @@ function receive(m){
  if(m.t==='miss'){misses=m.count;if(m.count===3)pressureClock()}
 }
 function joinGuest(c,client){
- let joined=false,heartbeat,lastSeen=Date.now()
+ let joined=false,heartbeat,lastSeen=Date.now(),probing=false
  const drop=()=>{
   clearInterval(heartbeat);if(client!==peer||!joined)return
   joined=false
   const g=guests.find(g=>g.c===c)
   if(!g)return
   if(live&&!ended&&!out[g.seat]){reserve24(g);return}
+  if(!live&&!g.left){holdLobbySeat(g);updateLobby();return}
   guests=guests.filter(x=>x!==g)
   if(!live)updateLobby()
  }
@@ -4902,21 +4942,30 @@ function joinGuest(c,client){
   lastSeen=Date.now()
   if(!joined){
    if(m.t!=='join'||typeof m.name!=='string'||m.name.length>18)return
-   const old=live&&validId24(m.key)&&guests.find(g=>g.key===m.key)
+   const old=validId24(m.key)&&guests.find(g=>g.key===m.key)
    if(old){
     clearTimeout(old.expiry);old.offline=false;if(roster24[old.seat])roster24[old.seat].offline=false
     const previous=old.c;old.c=c;joined=true;previous.close?.()
-    paintTeams();sendState()
+    if(live){paintTeams();sendState()}
+    else updateLobby()
    }else if(live||guests.length>=7){trySend(c,{t:'full'});setTimeout(()=>c.close(),500);return}
    else{guests.push({c,key:token24(),card:safeCard24(m.card),name:m.name.trim(),face:validFace(m.face)?m.face:1});joined=true;updateLobby()}
    heartbeat=setInterval(()=>{
     if(client!==peer||!joined){clearInterval(heartbeat);return}
-    if(Date.now()-lastSeen>12000){drop();c.close();return}
+    // Background tabs and sleeping phones can delay both timers and pongs.
+    if(Date.now()-lastSeen>75000&&!document.hidden&&!probing){
+     probing=true
+     const probe=lastSeen
+     trySend(c,{t:'ping'})
+     setTimeout(()=>{probing=false;if(joined&&lastSeen===probe){drop();c.close()}},8000)
+     return
+    }
     trySend(c,{t:'ping'})
    },1500)
   }else{
    const g=guests.find(g=>g.c===c)
-   if(g&&!live&&m.t==='appearance'&&validFace(m.face)){
+   if(g&&!live&&m.t==='quitLobby'){g.left=true;drop();c.close();return}
+    if(g&&!live&&m.t==='appearance'&&validFace(m.face)){
      g.face=m.face;g.card=safeCard24(m.card)
      if(typeof m.name==='string'&&m.name.length<=18)g.name=m.name
      updateLobby();return
@@ -5606,6 +5655,10 @@ function stopPeer(){
  const old=peer;peer=null;wire=null;old?.destroy()
 }
 function home(){
+ if(inRoom25()&&!retry24){
+  if(hosting)broadcast({t:'closed'})
+  else trySend(wire,{t:'quitLobby'})
+ }
  clearTimeout(retryJob24);retry24=null
  solo=false
  starter=0
@@ -5977,7 +6030,7 @@ $('#copyCode').onclick=async()=>{
 function lost(reason){
  if(!peer)return
  if(retry24)return tryAgain24(retry24)
- if(live&&!hosting&&!ended&&seatKey24)return tryAgain24(resumeData24())
+ if(!hosting&&!ended&&seatKey24){const data=resumeData24();retry24=data;return tryAgain24(data)}
  if(ended){stopPeer();return}
  if(modal.open)modal.close()
  if(live){home();ask('Game ended','<p>'+reason+'</p>','OK')}
@@ -6041,14 +6094,21 @@ $('#connect').onclick=()=>{
  client.on('connection',c=>{if(hosting)joinGuest(c,client);else c.close()})
  client.on('open',()=>{
   if(client!==peer)return
+  if(hosting&&(!$('#waiting').hidden||live)&&!retry24){if(!live)updateLobby();return}
+  if(!hosting&&wire)return
   if(hosting){
    clearTimeout(timeoutId);$('#prefs').hidden=true;$('#waiting').hidden=false
     if(retry24?.host){const data=retry24;retry24=null;recoverHost24(data)}
     else updateLobby()
-  }else attach(client.connect(prefix+room,{reliable:true,serialization:'json'}))
+   }else attach(client.connect(prefix+room,{reliable:true,serialization:'binary'}))
  })
- client.on('error',e=>{if(!live&&!guests.length)fail(e.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Unable to reach the room service. Check your connection or try again.')})
- client.on('disconnected',()=>{if(!live&&!guests.length)fail('Disconnected from the room service. Try again.')})
+ client.on('error',e=>{if(!live&&$('#waiting').hidden)fail(e.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Unable to reach the room service. Check your connection or try again.')})
+ client.on('disconnected',()=>{
+  if(client!==peer||client.destroyed)return
+  if(!live&&$('#waiting').hidden){fail('Disconnected from the room service. Try again.');return}
+  if(hosting&&!live)net('Restoring connection for new players…')
+  setTimeout(()=>{if(client===peer&&client.disconnected&&!client.destroyed)client.reconnect()},1500)
+ })
 }
 // Remember a non-exportable CryptoKey in IndexedDB only for trusted browsers.
 const rememberId='lastLetter.remember'
