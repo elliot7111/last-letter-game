@@ -782,6 +782,66 @@ svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
  #teams .reaction{top:-12px;width:38px;height:37px;font-size:21px;border-width:2px;right:-4px}
 }
 @media(max-width:520px){body #example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:348px;font-size:clamp(12px,3.8vw,15px)}}
+
+#inviteActions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:8px auto 20px}
+#inviteActions button{margin:0;border:2px solid var(--edge);border-radius:13px;box-shadow:0 3px var(--edge);font-size:15px;min-height:44px;padding:10px 15px}
+#copyInvite{color:var(--ink);background:var(--lime)}
+#inviteText{width:100%;margin-bottom:10px}
+#game #teams{align-items:stretch}
+#game #teams .team{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:7px 18px;align-content:center;align-items:center;padding:15px 20px;border:3px solid var(--edge);border-radius:22px}
+.dark #game #teams .team{background:#282545}
+#game #teams .team.active{border-color:var(--edge);box-shadow:0 0 0 3px var(--active),0 7px var(--edge)}
+.dark #game #teams .team.active{background:#352f62;box-shadow:0 0 0 3px var(--lime),0 7px var(--edge)}
+#teams .portrait{grid-row:1/3;position:relative;width:76px;height:76px}
+#game #teams .portrait svg.avatar{display:block;width:100%;height:100%}
+#teams .hearts{position:absolute;bottom:-4px;right:-11px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:1px 7px;min-height:25px;border:3px solid #18142e;border-radius:20px;background:#ff647f;color:#15122c;font-size:15px;font-weight:900;line-height:1}
+#teams .hearts svg{height:13px;width:13px;fill:currentColor}
+#teams .identity{min-width:0;align-self:end}
+#teams .identity em{font-size:.77em;font-weight:600;font-style:normal}
+#teams .identity small{margin-top:3px}
+#game #teams .available{display:flex;align-items:center;align-self:start;justify-content:flex-start;gap:8px}
+#game #teams.noTools .available{display:none!important}
+#game #teams .available .toolIcon{display:inline-flex;align-items:center;justify-content:center;gap:3px;position:relative;color:var(--ink);background:#ffb258;min-width:25px;height:25px;padding:3px 4px;font-size:12px;border-radius:7px}
+#game #teams .toolIcon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#game #teams .available .spent{color:var(--muted);background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin:0}
+#teams .toolIcon.spent svg{opacity:.55}
+#teams .toolIcon.spent:after{content:'';position:absolute;inset:auto;width:120%;height:3px;background:#ff5676;transform:rotate(-45deg);border-radius:8px}
+#game #teams:not(.many) .team:last-child{grid-template-columns:minmax(0,1fr) auto;text-align:right}
+#teams:not(.many) .team:last-child .portrait{grid-column:2}
+#game #teams:not(.many) .team:last-child .available{justify-content:flex-end}
+#game #teams .vs{align-self:center;transform:rotate(-8deg);padding:0 14px}
+#game #teams.many .team{padding:10px;gap:5px 12px;border-radius:16px}
+#teams.many .portrait{width:51px;height:51px}
+#teams.many .hearts{font-size:12px;min-height:20px;border-width:2px;padding:2px 5px;right:-5px}
+#teams.many .hearts svg{width:10px;height:10px}
+#game #twist.style1{margin-top:20px;padding:12px 19px;min-height:70px;color:#14132d;background:#80d6fc;box-shadow:0 4px var(--edge);border:3px solid var(--edge);border-radius:17px}
+#game #twist.style1>div{display:block;flex:1}
+#game #twist.style1 strong{font-size:18px;font-weight:850;line-height:1.15}
+#game #twist.style1 span{color:inherit;margin-top:3px;font-size:15px;font-weight:550;line-height:1.25}
+#game #twist.style1 b{font-size:14px;font-weight:800;text-align:right}
+#game #twist.style1 svg{color:inherit}
+.effectSymbol{display:grid;place-items:center;min-width:28px;font-size:22px;font-style:normal;font-weight:900}
+@media(max-width:740px){
+ #game #teams .team,#game #teams:not(.many) .team:last-child{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;text-align:center;padding:9px 5px;gap:7px;border-radius:15px;justify-items:center}
+ #game #teams .team .portrait,#game #teams:not(.many) .team:last-child .portrait{grid-area:1/1;width:52px;height:52px}
+ #game #teams .team .identity{align-self:start}
+ #game #teams .available,#game #teams:not(.many) .team:last-child .available{justify-content:center;gap:5px}
+ #game #teams .vs{padding:0 8px;font-size:17px}
+ #teams .hearts{font-size:12px;min-height:21px;border-width:2px;padding:2px 5px}
+ #teams .hearts svg{width:10px;height:10px}
+ #game #teams.many .team{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;text-align:left;gap:4px 9px;padding:8px}
+ #game #teams.many .portrait{grid-area:1/1/3/2;width:37px;height:37px}
+ #game #teams.many .identity b{font-size:13px}
+ #game #teams .available .toolIcon{min-width:21px;height:21px;font-size:11px}
+ #game #teams .toolIcon svg{width:14px;height:14px}
+ #game #twist.style1{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;padding:10px 12px;margin:15px 0 8px}
+ #game #twist.style1>div{display:contents}
+ #game #twist.style1 strong{font-size:15px;grid-area:1/2}
+ #game #twist.style1 span{font-size:13px;grid-area:2/2/3/4}
+ #game #twist.style1 b{font-size:11px;grid-area:1/3}
+ #game #twist.style1 :is(i,svg){grid-area:1/1/3/2;width:21px;height:21px;min-width:21px;font-size:16px}
+ #inviteActions button{font-size:13px;padding:9px 11px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="ball" stroke="#131a32" stroke-width="3" stroke-linejoin="round"><circle r="98" fill="#fffdf0" stroke-width="5"/><path fill="#d2d7e4" stroke="none" d="M-91 29Q-10 118 68 23Q87 0 81-51A96 96 0 0 1-91 29"/>
@@ -807,7 +867,7 @@ svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
 <div id="catHolder"></div>
 <input id="code" maxlength="10" placeholder="Room code" aria-label="Room code" autocomplete="off" hidden>
 <button class="play" id="connect">Create room</button></div>
-<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><button id="copyCode">Copy code</button><div class="matchInfo" id="roomInfo" aria-live="polite">
+<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><div id="inviteActions"><button id="copyCode">Copy code</button><button id="copyInvite"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M13 6l2-2a5 5 0 017 7l-4 4a5 5 0 01-7 0M11 18l-2 2a5 5 0 01-7-7l4-4a5 5 0 017 0"/></svg><span>Copy invite link</span></button></div><input hidden id="inviteText" aria-label="Room invite link" readonly><div class="matchInfo" id="roomInfo" aria-live="polite">
  <div><label for="roomMode">Game mode</label><select id="roomMode"></select><strong id="watchMode"></strong></div>
  <div><label for="roomCategory">Category</label><select id="roomCategory"></select><strong id="watchCategory"></strong></div>
 </div>
@@ -825,7 +885,7 @@ svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
 <div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, name a song or album for the vote.</p><div class="lineup"><div class="slot"><label for="name1">Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2">Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
 <p role="status" id="hint"></p><button class="play" id="start">Start game</button></div><div id="game" hidden><div id="roulette" role="status" hidden><div><h2 id="drawCaption"></h2><div id="rim"><div id="disc"></div></div><h2 id="drawResult"></h2><p id="drawDetail"></p></div></div>
 <div class="matchInfo" id="gameInfo" aria-live="polite"><div>Game mode<strong id="currentMode"></strong></div><div>Category<strong id="currentCategory"></strong></div></div>
-<div class="row" id="teams"></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="twist" hidden></div><div id="hand" hidden></div>
+<div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
 <section>
 <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
 <g transform="rotate(-16 240 136)"><path fill="#385cfb" d="M0 74H290V219H-20L110 197H13L145 163H-40L140 131H40L182 103Z"/>
@@ -893,19 +953,37 @@ function displaySound(){
  $('#sound').setAttribute('aria-label',label)
  $('#waves').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')
 }
-function lifeDrop(){
+let turnNumber=0,turnCueJob,lastDrop=-Infinity
+// Short pitch sweeps with a soft attack and a separate resonant tail.
+function cueSound(loss){
  if(muted)return
  try{
   ctx??=new (window.AudioContext||window.webkitAudioContext)()
   if(ctx.state!=='running')ctx.resume().catch(()=>{})
   const now=ctx.currentTime
-  for(const [delay,hz,level] of [[0,490,.16],[.09,265,.19]]){
-   const t=now+delay,osc=ctx.createOscillator(),gain=ctx.createGain()
-   osc.type='triangle';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(70,t+.26)
-   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.32)
-   osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.33)
+  const layers=loss?
+   [[0,230,54,.31,.29,'sine'],[0,760,190,.11,.09,'triangle'],[.11,340,86,.32,.20,'triangle'],[.22,144,48,.26,.18,'sine']]:
+   [[0,430,810,.105,.17,'sine'],[.085,680,1180,.19,.15,'sine'],[.086,1380,2380,.105,.035,'sine']]
+  for(const [offset,from,to,duration,volume,type] of layers){
+   const t=now+offset,osc=ctx.createOscillator(),gain=ctx.createGain()
+   osc.type=type;osc.frequency.setValueAtTime(from,t)
+   osc.frequency.exponentialRampToValueAtTime(to,t+duration*.48)
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(volume,t+.007)
+   gain.gain.exponentialRampToValueAtTime(volume*.28,t+duration*.45)
+   gain.gain.exponentialRampToValueAtTime(.0001,t+duration)
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.01)
   }
  }catch{}
+}
+function lifeDrop(){
+ clearTimeout(turnCueJob);lastDrop=performance.now();cueSound(true)
+}
+function announceTurn(){
+ clearTimeout(turnCueJob)
+ if(muted||ended||opening||live&&seat!==turn||solo&&turn===1)return
+ turnCueJob=setTimeout(()=>{
+  if(!ended&&!opening&&matchActive)cueSound(false)
+ },Math.max(145,460-(performance.now()-lastDrop)))
 }
 function playFX(index){
  if(muted)return
@@ -1389,11 +1467,13 @@ function baseLimit(){
  return rules.seconds
 }
 function beginTurn(){
+ const newTurn=!secondAnswer&&!incoming?.second
+ if(newTurn)turnNumber++
  if(spin===14&&!chain.length)eventText='Start with any letter.'
  hideAt=spin===14?performance.now()+4000:0
  const seconds=turnLimit()
  if(seconds)startClock(seconds*1000,seconds*1000)
- render();queueBot()
+ render();queueBot();if(newTurn)announceTurn()
 }
 function sameCategory(x){return x.cat===category}
 let forbidden='',detour=-1,secondAnswer=false,blackoutJob,hideAt=0
@@ -1664,9 +1744,9 @@ function drawMode(){
  let title=modes[mode][0],desc='',icon=badgeIcon(mode)
  if(mode===0)desc=players[turn]+' has the bomb. Pass it before it blows!'
  if(mode===1){
-  icon='<i class="wheel" style="transform:rotate('+Math.max(0,spin*45)+'deg)"></i>'
+  icon=spin<0?'<i class="wheel"></i>':spin===20||spin===7?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v5M3 4l3 3 3-3"/><rect x="2" y="11" width="8" height="11" rx="2"/><rect x="14" y="11" width="8" height="11" rx="2" stroke-dasharray="3 4"/></svg>':'<i class="effectSymbol">'+wheelGlyph[spin]+'</i>'
   title=spin>=0?twists[spin][0]:'Chaos Wheel'
-  desc=spin===1?'Stays until the next category swap':spin>=0?(boost||twists[spin][1])+' · '+swapLeft+(swapLeft===1?' turn left':' turns left'):'Next spin in '+roundsLeft+(roundsLeft===1?' round':' rounds')
+  desc=spin===1?categories[category]+' stays until another category swap.':spin===20?'The second-to-last letter is up next instead of the last.':spin>=0?boost||twists[spin][1]:'Keep the chain going until the wheel spins.'
  }
  if(mode===2){
   if(incoming){title=cards[incoming.kind][0];desc=[turnLimit()+' seconds to answer!','No letter '+incoming.value+' in your answer.',incoming.second?'One more answer!':'Give two answers in a row.','One turn in '+categories[category]+'.'][incoming.kind]}
@@ -1689,12 +1769,17 @@ function drawMode(){
  if(mode===4)desc=(rules.seconds?turnLimit()+' seconds per turn':'Untimed')+' · Three misses trigger a '+pace(10)+'-second limit.'
  bar.className='style'+mode
  bar.innerHTML=icon+'<div><strong></strong><span></span></div>'
- if(spin===0)desc=turnLimit()+' seconds per turn · '+swapLeft+' left'
- if(spin===13)desc=turnLimit()+' seconds per turn · '+swapLeft+' left'
+ if(spin===0||spin===13)desc=turnLimit()+' seconds per turn.'
  if(chain.length>25)title+=' · ½ time'
  if(spin===17)desc=(secondAnswer?'Second answer':'First answer')+' · '+desc
  bar.querySelector('strong').textContent=title
  bar.querySelector('span').textContent=desc
+ if(mode===1){
+  const count=cycleSeats.filter(i=>!out[i]).length+Math.max(0,roundsLeft-1)*remaining()
+  const tag=document.createElement('b')
+  tag.textContent='Wheel in '+count+(count===1?' turn':' turns')
+  bar.append(tag)
+ }
 }
 function suddenLoss(){
  if(spin!==5||ended)return false
@@ -1764,8 +1849,14 @@ function paintTeams(){
  $('#teams').classList.toggle('many',group)
  $('#teams').innerHTML=players.map((n,i)=>{
  const active=ended?i===winner:i===turn
- const status=out[i]|| (rules.hearts>1?'♥ '+lives[i].hp+' · ':'')+(ended?'Winner':active?'Playing':spin===19?'Waiting':nextSeat()===i?'Up next':'Waiting')
- return '<div class="team '+(active?'active ':'')+(out[i]?'eliminated':'')+'">'+iconFace(faces[i])+'<div><b>'+safeName(i)+(live&&seat===i?' (you)':'')+'</b><small>'+status+'</small></div><div class="available"><span class="'+(lives[i].skip?'':'spent')+'">Skip'+((rules.uses>1||lives[i].skip>1)?' ×'+lives[i].skip:'')+'</span><span class="'+(lives[i].draw?'':'spent')+'">Random letter'+((rules.uses>1||lives[i].draw>1)?' ×'+lives[i].draw:'')+'</span></div></div>'
+ const status=out[i]||(ended?'Winner':active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting')
+ const hp=out[i]?0:lives[i].hp
+ const heart='<span class="hearts" aria-label="'+hp+(hp===1?' life':' lives')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L3 13C-4 5 6-2 12 5C18-2 28 5 21 13Z"/></svg>'+hp+'</span>'
+ const tools=['skip','draw'].map(kind=>{
+  const count=lives[i][kind],label=(kind==='skip'?'Skip':'Random letter')+' · '+count+' left'
+  return '<span class="toolIcon'+(count?'':' spent')+'" title="'+label+'" aria-label="'+label+'">'+$('#'+kind+' svg').outerHTML+(count>1?count:'')+'</span>'
+ }).join('')
+ return '<div class="team '+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b><small>'+status+'</small></div><div class="available">'+tools+'</div></div>'
  }).join(group?'':'<div class="vs">VS</div>')
  $('#emotes').hidden=ended||!!(live&&out[seat])
  for(const i of bubbles.keys())reactionBubble(i)
@@ -1884,13 +1975,15 @@ function sendState(){
  if(opening||!hosting||!live)return
  serial++
  const now=performance.now()
- const snapshot={t:'state',serial,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
+ const snapshot={t:'state',serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
   forbidden,secondAnswer,hideFor:Math.max(0,hideAt-now),clock:deadline?Math.max(1,deadline-now):0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):0,
   chain:chain.map(({art,...entry})=>entry)}
  for(const g of guests)trySend(g.c,{...snapshot,hand:hands[g.seat]})
 }
 function takeState(m){
  if(m.serial<=serial||ended)return
+ const changed=m.turnNumber!==turnNumber
+ turnNumber=m.turnNumber;cycleSeats=m.cycleSeats
  const prev=turn,oldLen=chain.length,oldField=field.value,wasLive=live,eliminated=!!out[seat],usedHint=hintUsed[seat]
  const continuing=wasLive&&prev===m.turn&&oldLen===m.chain.length&&!m.ended
  if(!continuing&&modal.open)modal.close()
@@ -1912,6 +2005,7 @@ function takeState(m){
  else if(chain.length>oldLen)playFX(1)
  if(ended)saveResult()
  render()
+ if(changed)announceTurn()
  if(continuing&&turn===seat)field.value=oldField
  
 }
@@ -2142,6 +2236,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
 
 let hintUsed
 function freshGame(){
+ clearTimeout(turnCueJob);turnNumber=0;lastDrop=-Infinity
  bubbles.clear();$('.reactionStatus').textContent=''
  clearTimeout(botJob)
  resetMode();out=[];winner=-1;serial=0;review=null;hintUsed=[false,false]
@@ -2713,6 +2808,7 @@ function lobby(host){
  $('#catHolder').hidden=!host;$('#code').hidden=host
  $('#connect').textContent=host?'Create room':'Join room'
  $('#connect').disabled=false;$('#prefs').hidden=false;$('#waiting').hidden=true
+ $('#inviteText').hidden=true;$('#copyInvite span').textContent='Copy invite link'
  $('#copyCode').textContent='Copy code';net('');stageSetup(0)
 }
 const mascotNames=['Orbit','Pixel','Blaze','Bubbles','Frost','Pip','Mochi','Sunny']
@@ -2926,6 +3022,24 @@ $('#back').onclick=()=>{if(step&&($('#waiting').hidden||localSetup()))stageSetup
 $('#host').onclick=()=>lobby(true)
 $('#join').onclick=()=>lobby(false)
 $('#anon').onchange=()=>$('#nickname').disabled=$('#anon').checked
+function inviteURL(){
+ const url=new URL('https://last-letter-game-n2is.onrender.com/')
+ url.searchParams.set('room',roomCode)
+ return url.href
+}
+let inviteTimer
+$('#copyInvite').onclick=async()=>{
+ const input=$('#inviteText'),label=$('#copyInvite span'),url=inviteURL()
+ clearTimeout(inviteTimer)
+ try{
+  await navigator.clipboard.writeText(url)
+  label.textContent='Link copied!'
+  inviteTimer=setTimeout(()=>label.textContent='Copy invite link',2200)
+ }catch{
+  input.value=url;input.hidden=false;input.focus();input.select()
+  label.textContent='Copy link below'
+ }
+}
 $('#copyCode').onclick=async()=>{
  try{await navigator.clipboard.writeText($('#room').textContent);$('#copyCode').textContent='Copied!'}
  catch{const r=document.createRange();r.selectNodeContents($('#room'));getSelection().removeAllRanges();getSelection().addRange(r);net('Copy the selected code to share it.')}
@@ -2967,7 +3081,7 @@ $('#connect').onclick=()=>{
  if(!hosting&&!/^[A-Z2-9]{8}$/.test(code))return net('Enter the eight-character room code.')
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
  const room=hosting?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>alphabet[n%32]).join(''):code
- roomCode=room;const prefix='lastletter-v18-'
+ roomCode=room;const prefix='lastletter-v19-'
  seat=hosting?0:1;$('#connect').disabled=true;net('Connecting…')
  let client
  try{client=peer=new Peer(hosting?prefix+room:undefined,{secure:true,debug:0})}
@@ -2995,6 +3109,17 @@ $('#connect').onclick=()=>{
  client.on('disconnected',()=>{if(!live&&!guests.length)fail('Disconnected from the room service. Try again.')})
 }
 home()
+const invitedRoom=new URLSearchParams(location.search).get('room')?.trim().toUpperCase()
+if(invitedRoom){
+ lobby(false)
+ if(/^[A-Z2-9]{8}$/.test(invitedRoom)){
+  $('#code').value=invitedRoom
+  $('#lobby h2').textContent='Join a friend'
+  net('Room '+invitedRoom+' · Enter your name or choose Guest.')
+ }else net('Invalid invite link. Enter a room code or ask for a new link.')
+ const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('room')
+ try{history.replaceState(null,'',cleanUrl)}catch{}
+}
 $('#code').onkeydown=event=>{if(event.key==='Enter')$('#connect').click()}
 $('#nickname').onkeydown=event=>{if(event.key==='Enter'){if(hosting)$('#connect').click();else $('#code').focus()}}
 
