@@ -116,6 +116,24 @@ test('Rivalries compare elimination order and skip teammates and anonymous guest
   assert.deepEqual(stats(true,1),{A:{w:0,l:1},C:{w:0,l:1}})
 })
 
+test('Even boosted Revive is absent until a connected player is eliminated',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('function revivable()'),h.indexOf('function matchesEdge('))
+  const spin=new Function('out','wheel',`
+    const players=['A','B','C'],live=true,teams29=()=>false,remaining=()=>out.filter(x=>!x).length
+    const guests=[{seat:1,c:{open:true}},{seat:2,c:{open:false}}],ghosts29=[8],rules={wheel,rounds:1}
+    const lives=players.map(()=>({hp:0})),randomIndex=()=>0
+    let roundKeys,roundsLeft,eventText,spin=-1,luckCooldown,boost,roundSeats,swapLeft,cycleSeats,placements29=[1]
+    ${src}
+    applySpin()
+    return [roundKeys,spin,revivable()]
+  `)
+  assert.deepEqual(spin([null,null,null],[8,0]),[[0],0,[]])
+  assert.deepEqual(spin([null,null,null],[8]),[[],-1,[]])
+  assert.deepEqual(spin([null,'Left game','Time expired'],[8]),[[],-1,[]])
+  assert.deepEqual(spin([null,'Time expired',null],[8]),[[8,8],8,[]])
+})
+
 test('Surnames identify the same person without creating extra guesses for bands',()=>{
   const html=readFileSync('site/index.html','utf8')
   const code=html.slice(html.indexOf('let artistFirstNames27'),html.indexOf('function choose(i){'))

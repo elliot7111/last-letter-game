@@ -3924,7 +3924,7 @@ const icons=[
 ]
 const badgeIcon=i=>'<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+icons[i]+'</svg>'
 const twists=[
- ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Rare. Recover one spent lifeline each.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','One eliminated player rejoins the game.'],
+ ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Rare. Recover one spent lifeline each.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','Only on the wheel while a connected player is out.'],
  ['Hot potato','A hidden bomb ticks. Lose a life if it explodes on your turn.'],
  ['Go long','Only answers with 10 or more letters count.'],
  ['Rewind','End with the given letter. Pass the first letter back.'],
@@ -4134,6 +4134,7 @@ let forbidden='',detour=-1,secondAnswer=false,blackoutJob,hideAt=0
 let luckCooldown=0
 let roundSeats=[],roundKeys=[],preGame=false
 function revivable(){
+ if(!live||teams29()||remaining()===players.length)return []
  return out.flatMap((why,i)=>why&&why!=='Disconnected'&&why!=='Left game'&&(i===0||guests.some(g=>g.seat===i&&g.c.open))?[i]:[])
 }
 function applySpin(){
@@ -4141,7 +4142,7 @@ function applySpin(){
  roundKeys=rules.wheel.filter(x=>{
   if(x===1)return other27().length
   if(x===16)return other27(true).length
-  if(x===8)return !teams29()&&eligible.length
+  if(x===8)return eligible.length>0
   if(x===19)return remaining()>=3
   if(x===2)return lives.some((l,i)=>!out[i]&&(l.skip||l.draw))
   if(x===6)return lives.some((l,i)=>!out[i]&&(l.skip<rules.uses||l.draw<rules.uses))
@@ -4273,7 +4274,11 @@ function runWheel(){
  launchJob=setTimeout(()=>{
   if(!opening)return
   closeDraw()
-  if(spin===8)eventText=boost+' '+eventText
+  if(spin===8){
+   eventText=boost+' '+eventText
+   // Revive is immediate. Never show it as an ongoing rule after the spin.
+   endRound()
+  }
   if(spin===9){clearInterval(fuseJob);fuseEnd=performance.now()+8000+randomIndex(14001);fuseJob=setInterval(fusePulse,70)}
   beginTurn();if(canAct())field.focus({preventScroll:true})
  },6250)
