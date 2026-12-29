@@ -80,6 +80,42 @@ test('Category changes stay within the pool and exclude the current category',()
   assert.deepEqual(options({},0,['a','b','c']),[[1,2],[]])
 })
 
+test('Win coins grow with streaks, promotions pay once, mastery counts own listed answers',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const ranks29='),h.indexOf('function progressPanel29'))
+  const {award,coins,season}=new Function('chain','rules','live','count24',src+
+    ';return {award:progress29,coins:winCoins29,season:season29}')(
+    [{cat:0,by:0,id:'A'},{cat:0,by:1,id:'B'},{cat:0,by:0}],{ranked:1},true,String)
+  assert.deepEqual([1,2,3,11,30].map(coins),[5,7,9,25,25])
+  const s={coins:0,owned:[],mastery:{0:24},run:1}
+  season(s).points=75
+  award(s,0,true)
+  assert.equal(s.coins,25)
+  assert.equal(s.mastery[0],25)
+  assert.deepEqual(s.owned,[6])
+  award(s,0,false)
+  assert.equal(s.coins,25)
+  assert.equal(s.season.points,90)
+  award(s,0,true)
+  assert.equal(s.coins,30)
+  s.season.month='2000-01'
+  assert.equal(season(s).points,0)
+})
+
+test('Rivalries compare elimination order and skip teammates and anonymous guests',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('function rivalResults29'),h.indexOf('let incoming26'))
+  const stats=new Function('teams','me',`
+    const players=['A','B','C','D','Guest'], roster24=players.map(id=>({id:id==='Guest'?'':id}))
+    const profile=true, live=true, winner=2, placements29=[3,4,0,1], contacts={}
+    const teams29=()=>teams, won29=i=>i%2===0, rival24=id=>contacts[id]??={}
+    ${src}
+    rivalResults29(me,roster24[me]);return contacts`)
+  assert.deepEqual(stats(false,0),{B:{w:0,l:1},C:{w:0,l:1},D:{w:1,l:0}})
+  assert.deepEqual(stats(true,0),{B:{w:1,l:0},D:{w:1,l:0}})
+  assert.deepEqual(stats(true,1),{A:{w:0,l:1},C:{w:0,l:1}})
+})
+
 test('Surnames identify the same person without creating extra guesses for bands',()=>{
   const html=readFileSync('site/index.html','utf8')
   const code=html.slice(html.indexOf('let artistFirstNames27'),html.indexOf('function choose(i){'))

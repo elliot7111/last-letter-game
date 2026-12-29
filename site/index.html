@@ -955,6 +955,23 @@ body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
  body nav #homeLogo div{display:none}
  body nav #homeLogo svg{width:46px}
 }
+#game #roulette.landed29 #drawResult{font-size:clamp(28px,min(9vw,6.6dvh),54px);line-height:1.04;text-wrap:balance;overflow-wrap:anywhere}
+#game #roulette.landed29 #drawDetail{font-size:clamp(17px,min(5.2vw,3.3dvh),24px);font-weight:750;color:var(--type);text-wrap:balance;line-height:1.24}
+#game #roulette:not(.starting) #rim{width:min(380px,74vw,43dvh)}
+@media(max-height:500px){
+ #game #roulette:not(.starting) #rim{width:34dvh;margin:24px auto}
+ #game #roulette.landed29 #drawResult{font-size:24px}
+ #game #roulette.landed29 #drawDetail{font-size:15px;max-width:50ch}
+}
+#extras29:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:12px auto}
+#extras29 :is(span,button,select){background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:13px;font-size:14px;padding:8px 12px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+#extras29 button{background:#bdadff;color:#181534}
+#extras29 span:first-child{background:#ffdf83;color:#181534}
+#club24 progress{width:100%;height:13px;accent-color:#89d82d}
+#club24 .tabs24,#club24 .stat24{flex-wrap:wrap}
+#club24 .stat24>div:first-child{flex:1 1 130px;overflow-wrap:anywhere}
+#teams .team.lime29{border-left:6px solid #a7ef4c}
+#teams .team.violet29{border-left:6px solid #b598ff}
 #coinBalance{display:flex;align-items:center;gap:6px;border:2px solid var(--edge);background:var(--panel);color:var(--type);box-shadow:0 3px var(--edge);border-radius:13px;height:44px;padding:0 11px;font-size:16px;font-variant-numeric:tabular-nums}
 #coinBalance i{display:grid;place-items:center;width:22px;aspect-ratio:1;border-radius:50%;border:2px solid #8e480b;background:#ffca30;box-shadow:inset 0 2px #fff499,0 2px #bc650a}
 #coinBalance i:before{content:'';width:5px;height:11px;border-radius:4px;background:#d67c09;box-shadow:1px 1px #fff296}
@@ -3339,6 +3356,7 @@ var qrcode = function() {
 <div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="cat8" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M12 8a2 3 0 1 0 0-6 2 3 0 1 0 0 6M19 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M5 17Q12 4 19 17Q21 23 12 20Q3 23 5 17Z"/></svg>Animals</button><button id="cat9" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V8h7v13m0-16 9-3v19M7 12h1m-1 4h1m7-8h1m-1 4h1m-1 4h1"/></svg>Cities</button><button id="cat10" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/></svg>Brands</button><button id="cat11" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6Zm1 3v5m-2-2.5h4m5 1h.1m2-2h.1"/></svg>Video games</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, name a song or album for the vote.</p><div class="lineup"><div class="slot"><label for="name1">Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2">Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
 <p role="status" id="hint"></p><button class="play" id="start">Start game</button></div><div id="game" hidden><div id="roulette" role="status" hidden><div><h2 id="drawCaption"></h2><div id="rim"><div id="disc"></div></div><h2 id="drawResult"></h2><p id="drawDetail"></p></div></div>
 <div class="matchInfo" id="gameInfo" aria-live="polite"><div>Game mode<strong id="currentMode"></strong></div><div>Category<strong id="currentCategory"></strong></div></div>
+<div id="extras29" aria-live="polite" hidden></div>
 <div id="switch27" hidden aria-live="polite"></div>
 <div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
 <section>
@@ -3811,7 +3829,7 @@ function selection(){
 }
 $('#randomCat').onclick=()=>{randomCategory=!randomCategory;selection();syncSetup()}
 function closeDraw(){
- preGame=false;$('#roulette').classList.remove('starting')
+ preGame=false;$('#roulette').classList.remove('starting','landed29')
  clearTimeout(drawJob);clearInterval(rollJob);opening=false
  $('#roulette').hidden=true
  for(const node of $('#game').children)node.inert=false
@@ -3855,7 +3873,7 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
  if(now!==prev){playFX(2);prev=now}
  },90)
  }
- drawJob=setTimeout(()=>{clearInterval(rollJob);result.textContent=effect?twists[index][0]:categories[index];$('#drawDetail').textContent=description;playFX(1)},reduced?30:2250)
+ drawJob=setTimeout(()=>{clearInterval(rollJob);$('#roulette').classList.add('landed29');result.textContent=effect?twists[index][0]:categories[index];$('#drawDetail').textContent=description;playFX(1)},reduced?30:2250)
 }
 const regionNames={"aw":"Aruba","af":"Afghanistan","ao":"Angola","ai":"Anguilla","ax":"Åland Islands","al":"Albania","ad":"Andorra","ae":"United Arab Emirates","ar":"Argentina","am":"Armenia","as":"American Samoa","aq":"Antarctica","tf":"French Southern and Antarctic Lands","ag":"Antigua and Barbuda","au":"Australia","at":"Austria","az":"Azerbaijan","bi":"Burundi","be":"Belgium","bj":"Benin","bf":"Burkina Faso","bd":"Bangladesh","bg":"Bulgaria","bh":"Bahrain","bs":"Bahamas","ba":"Bosnia and Herzegovina","bl":"Saint Barthélemy","sh":"Saint Helena, Ascension and Tristan da Cunha","by":"Belarus","bz":"Belize","bm":"Bermuda","bo":"Bolivia","bq":"Caribbean Netherlands","br":"Brazil","bb":"Barbados","bn":"Brunei","bt":"Bhutan","bv":"Bouvet Island","bw":"Botswana","cf":"Central African Republic","ca":"Canada","cc":"Cocos (Keeling) Islands","ch":"Switzerland","cl":"Chile","cn":"China","ci":"Ivory Coast","cm":"Cameroon","cd":"DR Congo","cg":"Congo","ck":"Cook Islands","co":"Colombia","km":"Comoros","cv":"Cape Verde","cr":"Costa Rica","cu":"Cuba","cw":"Curaçao","cx":"Christmas Island","ky":"Cayman Islands","cy":"Cyprus","cz":"Czechia","de":"Germany","dj":"Djibouti","dm":"Dominica","dk":"Denmark","do":"Dominican Republic","dz":"Algeria","ec":"Ecuador","eg":"Egypt","er":"Eritrea","eh":"Western Sahara","es":"Spain","ee":"Estonia","et":"Ethiopia","fi":"Finland","fj":"Fiji","fk":"Falkland Islands","fr":"France","fo":"Faroe Islands","fm":"Micronesia","ga":"Gabon","gb":"United Kingdom","ge":"Georgia","gg":"Guernsey","gh":"Ghana","gi":"Gibraltar","gn":"Guinea","gp":"Guadeloupe","gm":"Gambia","gw":"Guinea-Bissau","gq":"Equatorial Guinea","gr":"Greece","gd":"Grenada","gl":"Greenland","gt":"Guatemala","gf":"French Guiana","gu":"Guam","gy":"Guyana","hk":"Hong Kong","hm":"Heard Island and McDonald Islands","hn":"Honduras","hr":"Croatia","ht":"Haiti","hu":"Hungary","id":"Indonesia","im":"Isle of Man","in":"India","io":"British Indian Ocean Territory","ie":"Ireland","ir":"Iran","iq":"Iraq","is":"Iceland","il":"Israel","it":"Italy","jm":"Jamaica","je":"Jersey","jo":"Jordan","jp":"Japan","kz":"Kazakhstan","ke":"Kenya","kg":"Kyrgyzstan","kh":"Cambodia","ki":"Kiribati","kn":"Saint Kitts and Nevis","kr":"South Korea","xk":"Kosovo","kw":"Kuwait","la":"Laos","lb":"Lebanon","lr":"Liberia","ly":"Libya","lc":"Saint Lucia","li":"Liechtenstein","lk":"Sri Lanka","ls":"Lesotho","lt":"Lithuania","lu":"Luxembourg","lv":"Latvia","mo":"Macau","mf":"Saint Martin","ma":"Morocco","mc":"Monaco","md":"Moldova","mg":"Madagascar","mv":"Maldives","mx":"Mexico","mh":"Marshall Islands","mk":"North Macedonia","ml":"Mali","mt":"Malta","mm":"Myanmar","me":"Montenegro","mn":"Mongolia","mp":"Northern Mariana Islands","mz":"Mozambique","mr":"Mauritania","ms":"Montserrat","mq":"Martinique","mu":"Mauritius","mw":"Malawi","my":"Malaysia","yt":"Mayotte","na":"Namibia","nc":"New Caledonia","ne":"Niger","nf":"Norfolk Island","ng":"Nigeria","ni":"Nicaragua","nu":"Niue","nl":"Netherlands","no":"Norway","np":"Nepal","nr":"Nauru","nz":"New Zealand","om":"Oman","pk":"Pakistan","pa":"Panama","pn":"Pitcairn Islands","pe":"Peru","ph":"Philippines","pw":"Palau","pg":"Papua New Guinea","pl":"Poland","pr":"Puerto Rico","kp":"North Korea","pt":"Portugal","py":"Paraguay","ps":"Palestine","pf":"French Polynesia","qa":"Qatar","re":"Réunion","ro":"Romania","ru":"Russia","rw":"Rwanda","sa":"Saudi Arabia","sd":"Sudan","sn":"Senegal","sg":"Singapore","gs":"South Georgia","sj":"Svalbard and Jan Mayen","sb":"Solomon Islands","sl":"Sierra Leone","sv":"El Salvador","sm":"San Marino","so":"Somalia","pm":"Saint Pierre and Miquelon","rs":"Serbia","ss":"South Sudan","st":"São Tomé and Príncipe","sr":"Suriname","sk":"Slovakia","si":"Slovenia","se":"Sweden","sz":"Eswatini","sx":"Sint Maarten","sc":"Seychelles","sy":"Syria","tc":"Turks and Caicos Islands","td":"Chad","tg":"Togo","th":"Thailand","tj":"Tajikistan","tk":"Tokelau","tm":"Turkmenistan","tl":"Timor-Leste","to":"Tonga","tt":"Trinidad and Tobago","tn":"Tunisia","tr":"Türkiye","tv":"Tuvalu","tw":"Taiwan","tz":"Tanzania","ug":"Uganda","ua":"Ukraine","um":"United States Minor Outlying Islands","uy":"Uruguay","us":"United States","uz":"Uzbekistan","va":"Vatican City","vc":"Saint Vincent and the Grenadines","ve":"Venezuela","vg":"British Virgin Islands","vi":"United States Virgin Islands","vn":"Vietnam","vu":"Vanuatu","wf":"Wallis and Futuna","ws":"Samoa","ye":"Yemen","za":"South Africa","zm":"Zambia","zw":"Zimbabwe"}
 const artMaps=JSON.parse($('#artMaps').textContent)
@@ -3888,7 +3906,7 @@ function updateBoard(last,letter){
 }
 function lettersForDisplay(n){return clean(Array.from(n).at(-1)||'')}
 
-const classicRules=()=>({seconds:0,rounds:0,wheel:[0,1,2,3,4,5,6,7,8],hearts:1,uses:1,vote:1})
+const classicRules=()=>({seconds:0,rounds:0,teams:0,ranked:0,finale:0,bounty:0,ghost:0,wheel:[0,1,2,3,4,5,6,7,8],hearts:1,uses:1,vote:1})
 let rules={...classicRules(),seconds:60},cycleSeats=[],roundsLeft=0
 const modes=[
  ['Bomb','Pass it before it blows','A hidden 30–90 second fuse keeps burning. Pass the bomb with an answer or skip. Whoever holds it at zero loses.'],
@@ -3973,6 +3991,7 @@ function resetMode(){
  $('#twist').hidden=true
 }
 function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
+ finale29=-1;ghosts29=players.map(()=>null);reward29='';placements29=[]
  nav25(false)
  votes27=[];changedTurn27=-1
  roundStart24=Date.now();hostSnapshot24=null
@@ -3983,7 +4002,7 @@ function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
  const auto=mode===1||randomCategory
  if(auto)choose(pick27(pool27()))
  baseCat=category
- out=players.map(()=>null);hands=players.map(()=>deal());hintUsed=players.map(()=>false);lives=players.map(()=>({skip:rules.uses,draw:rules.uses,hp:rules.hearts}))
+ out=players.map(()=>null);hands=players.map(()=>deal());hintUsed=players.map(()=>false);lives=players.map(()=>({skip:rules.uses,draw:rules.uses,hp:rules.hearts*(teams29()?players.length/2:1)}))
  if(auto){
   showDraw(category)
   if(live)broadcast({t:'drawStart',category,players,mode})
@@ -3992,7 +4011,7 @@ function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
 }
 let launchJob
 function setTimeoutForPlay(){
- launchJob=setTimeout(()=>{if(!opening)return;closeDraw();startCountdown()},3300)
+ launchJob=setTimeout(()=>{if(!opening)return;closeDraw();startCountdown()},mode===1?5000:3300)
 }
 function launchRound(){
  if(mode===0){
@@ -4027,7 +4046,70 @@ function resumeFuse(){
 }
 function blitzSeconds(n=chain.length){return [60,30,20,15,10,7][Math.min(5,Math.floor(n/10))]}
 const pace=(seconds,n=chain.length)=>n>25?seconds/2:seconds
-function turnLimit(){return pace(baseLimit())}
+// The host owns team health, the final two clock and ghost votes.
+let finale29=-1,ghosts29=[],reward29=''
+const balanced29=n=>n>=4&&n<=8&&n%2===0
+const teams29=()=>live&&rules.teams&&balanced29(players.length)
+const side29=i=>i%2?'Violet':'Lime'
+const won29=i=>i===winner||!!(teams29()&&winner>=0&&i%2===winner%2&&!out[i])
+const victor29=()=>teams29()?side29(winner)+' team':players[winner]
+function damage29(i){
+ for(let j=0;j<lives.length;j++)if(j===i||teams29()&&j%2===i%2)lives[j].hp--
+}
+function finalCap29(){
+ if(!rules.finale||remaining()!==2||finale29<0)return Infinity
+ return Math.max(3,15-2*Math.floor((turnNumber-finale29)/2))
+}
+function bounty29(entry){
+ reward29=''
+ if(!rules.bounty||!entry.id||!requiredLetter||!/[JQXZ]/.test(requiredLetter))return
+ const l=lives[turn],kind=l.skip<=l.draw?'skip':'draw'
+ l[kind]++
+ entry.bounty=kind
+ reward29=players[turn]+' earned '+(kind==='skip'?'a skip':'a random letter')+' for '+requiredLetter
+}
+function ghost29(i,k){
+ if(!live||!hosting||ended||opening||wheelPending||mode!==1||!rules.ghost||!out[i]||ghosts29[i]!=null||!rules.wheel.includes(k))return
+ ghosts29[i]=k
+ if(hostSnapshot24)hostSnapshot24.ghosts29=ghosts29
+ broadcast({t:'ghosts29',ghosts29})
+ extras29()
+}
+function extras29(){
+ const el=$('#extras29')
+ el.replaceChildren()
+ const labels=[]
+ if(teams29())labels.push('Team battle · '+players.length/2+'v'+players.length/2)
+ if(live&&rules.ranked)labels.push('Ranked')
+ if(ended&&latest24?.progress)labels.push(latest24.progress)
+ if(!ended){
+  if(finalCap29()<Infinity)labels.push('Sudden death · '+turnLimit()+'s')
+  if(rules.bounty&&requiredLetter&&/[JQXZ]/.test(requiredLetter))labels.push('★ '+(spin===14?'':requiredLetter+' ')+'bounty · Earn a lifeline')
+  if(reward29)labels.push(reward29)
+  if(mode===1&&rules.ghost){
+   const votes=ghosts29.filter(k=>Number.isInteger(k)&&k>=0&&twists[k])
+   if(votes.length)labels.push('👻 Boosted · '+votes.map(k=>twists[k][0]).join(', '))
+  }
+ }
+ for(const s of labels){const b=document.createElement('span');b.textContent=s;el.append(b)}
+ if(!ended&&live&&mode===1&&rules.ghost&&out[seat]&&ghosts29[seat]==null&&!wheelPending){
+  const select=document.createElement('select'),b=document.createElement('button')
+  select.setAttribute('aria-label','Ghost effect')
+  for(const k of rules.wheel){
+   if(k===1&&pool27().length<2||k===16&&!pool27().some(i=>i===3||i===4)||k===8&&teams29()||k===19&&remaining()<3)continue
+   select.add(new Option(twists[k][0],k))
+  }
+  b.textContent='👻 Boost next eligible spin · once'
+  b.onclick=()=>send({t:'boost29',key:Number(select.value)})
+  if(select.length)el.append(select,b)
+ }
+ el.hidden=!el.childElementCount
+}
+let placements29=[]
+function turnLimit(){
+ const seconds=pace(baseLimit()),cap=finalCap29()
+ return cap===Infinity?seconds:Math.min(seconds||cap,cap)
+}
 function baseLimit(){
  if(mode===3)return blitzSeconds()
  if(mode===1&&spin===0)return 10
@@ -4039,6 +4121,8 @@ function beginTurn(){
  answerStart24=Date.now()
  const newTurn=!secondAnswer&&!incoming?.second
  if(newTurn)turnNumber++
+ if(remaining()!==2)finale29=-1
+ else if(finale29<0)finale29=turnNumber
  if(spin===14&&!chain.length)eventText='Start with any letter.'
  hideAt=spin===14?performance.now()+4000:0
  const seconds=turnLimit()
@@ -4057,7 +4141,7 @@ function applySpin(){
  roundKeys=rules.wheel.filter(x=>{
   if(x===1)return other27().length
   if(x===16)return other27(true).length
-  if(x===8)return eligible.length
+  if(x===8)return !teams29()&&eligible.length
   if(x===19)return remaining()>=3
   if(x===2)return lives.some((l,i)=>!out[i]&&(l.skip||l.draw))
   if(x===6)return lives.some((l,i)=>!out[i]&&(l.skip<rules.uses||l.draw<rules.uses))
@@ -4070,12 +4154,16 @@ function applySpin(){
  // Make Lucky break a rare bonus while keeping the visible wheel fair.
  if(roundKeys.length>1&&roundKeys.includes(6)&&(luckCooldown>0||randomIndex(4)!==0))
   roundKeys=roundKeys.filter(x=>x!==6)
+ // Ghosts add a second slice for their effect on its next eligible spin.
+ for(const [i,k] of ghosts29.entries()){
+  if(Number.isInteger(k)&&k>=0&&roundKeys.includes(k)){roundKeys.push(k);ghosts29[i]=-1}
+ }
  spin=roundKeys[randomIndex(roundKeys.length)]
  luckCooldown=spin===6?4:Math.max(0,luckCooldown-1)
  boost=''
  if(spin===8){
   const revived=eligible[randomIndex(eligible.length)]
-  out[revived]=null;lives[revived].hp=1
+  placements29=placements29.filter(i=>i!==revived);out[revived]=null;lives[revived].hp=1
   boost=players[revived]+' is back in the game!'
  }
  roundSeats=players.map((_,i)=>i).filter(i=>!out[i])
@@ -4188,7 +4276,7 @@ function runWheel(){
   if(spin===8)eventText=boost+' '+eventText
   if(spin===9){clearInterval(fuseJob);fuseEnd=performance.now()+8000+randomIndex(14001);fuseJob=setInterval(fusePulse,70)}
   beginTurn();if(canAct())field.focus({preventScroll:true})
- },4350)
+ },6250)
  return true
 }
 function countIn(){
@@ -4261,6 +4349,7 @@ function possibleStart(first){
 function nextAfterAnswer(entry){
  entry.ms=Math.max(1,Date.now()-answerStart24);entry.by=turn;entry.cat=category;entry.letters=letters(entry.name);entry.display=displayTitle(entry)
  entry.query=spellings.get(entry.id)||entry.name
+ bounty29(entry)
  chain.push(entry)
  requiredLetter=entry.end;eventText=''
  const twice=spin===17?!secondAnswer:incoming?.kind===2&&!incoming.second
@@ -4381,7 +4470,7 @@ function vote27(i,yes){
 function drawMode(){
  $('#currentMode').textContent=modes[mode][0]
  $('#currentCategory').textContent=categories[category]
- drawVote27()
+ drawVote27();extras29()
  const bar=$('#twist'),hand=$('#hand')
  bar.hidden=ended;hand.hidden=ended||mode!==2
  if(ended)return
@@ -4497,8 +4586,52 @@ function newClub(){
 const guestClub=newClub()
 try{Object.assign(guestClub,JSON.parse(localStorage.getItem('lastLetter.guestClub')||'{}'))}catch{}
 const club=()=>profile?.club||guestClub
-const titles24=['','Adept','Expert','Master','Grandmaster','Champion']
-const prices24=[0,10,20,30,40,50]
+const ranks29=['Bronze','Silver','Gold','Platinum','Diamond','Master','Grandmaster']
+const mastery29=['Football Master','Screen Star','Cinema Genius','World Explorer','Capital Expert','Hit Maker','Music Maestro','Rap Legend','Wildlife Expert','City Guide','Brand Baron','Game Master']
+const seasonKey29=()=>new Date().toISOString().slice(0,7)
+const rank29=n=>Math.min(ranks29.length-1,Math.floor(n/100))
+function season29(s){
+ const month=seasonKey29()
+ if(s.season?.month!==month)s.season={month,points:0,peak:0}
+ return s.season
+}
+const winCoins29=run=>Math.min(25,5+2*(run-1))
+function progress29(s,me,won){
+ const news=[]
+ s.mastery??={}
+ for(const e of chain){
+  if(e.by!==me||!e.id)continue
+  const n=s.mastery[e.cat]=(s.mastery[e.cat]||0)+1
+  if(n===25){s.owned.push(6+e.cat);news.push('Unlocked '+mastery29[e.cat])}
+ }
+ if(won){
+  const coins=winCoins29(s.run)
+  s.coins+=coins
+  news.push('🪙 +'+coins+' · '+count24(s.run,'win')+' in a row')
+ }
+ if(live&&rules.ranked){
+  const r=season29(s),old=r.points
+  r.points=Math.max(0,old+(won?25:-10))
+  const level=rank29(r.points)
+  news.push(ranks29[level]+' · '+(r.points>old?'+':'')+(r.points-old)+' RP')
+  if(level>r.peak){r.peak=level;s.coins+=20;news.push('Promotion · +20 coins')}
+ }
+ return news.join(' · ')
+}
+function progressPanel29(rows,s){
+ const r=season29(s),i=rank29(r.points)
+ line24(rows,ranks29[i]+' · '+r.points+' RP',r.month+' UTC · '+(i===6?'Top rank':((i+1)*100-r.points)+' RP to '+ranks29[i+1]))
+ const bar=document.createElement('progress')
+ bar.max=100;bar.value=i===6?100:r.points%100;bar.setAttribute('aria-label','Season progress');rows.append(bar)
+ line24(rows,'Monthly ranked season','Enable Ranked online. Win +25 RP, lose 10 RP. Earn 20 coins the first time you reach each new rank this month. Progress stays on your profile.')
+ line24(rows,'Category mastery','Play 25 listed answers in a category across completed games to unlock its title.')
+ mastery29.forEach((name,k)=>{
+  const id=k+6,owned=s.owned.includes(id),equipped=s.title===id
+  line24(rows,name,categories[k]+' · '+(s.mastery?.[k]||0)+' / 25',owned?(equipped?'Remove':'Equip'):'Locked',owned?()=>{s.title=equipped?0:id;persist20();openClub(3)}:null)
+ })
+}
+const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29]
+const prices24=[0,50,100,150,200,250]
 const goals24=[
  ['First victory','Win a game',s=>s.wins>=1],
  ['Hat trick','Win three games in a row',s=>s.best>=3],
@@ -4538,16 +4671,88 @@ function applyHandle26(){
  field.readOnly=!!profile?.club?.handle
  if(field.readOnly)field.value=profile.club.handle
 }
+let waitingChallenge29=null,incoming29=false
+async function challengeRPC29(s,action,target='',room=''){
+ const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_challenge',{
+  method:'POST',headers:{apikey:directory26.key,'Content-Type':'application/json'},
+  body:JSON.stringify({actor:s.id,ticket:s.ticket,action,target,room}),signal:AbortSignal.timeout(10000)
+ })
+ if(!r.ok)throw Error('Challenge unavailable')
+ const result=await r.json()
+ if(result.error)throw Error(result.error)
+ return result.inbox
+}
+async function sendChallenge29(p){
+ const s=club(),room=roomCode
+ net('Challenging '+p.name+'…')
+ try{
+  await challengeRPC29(s,'send',p.id,room)
+  if(room===roomCode)net('Challenge sent to '+p.name+' · Valid for 10 minutes')
+ }catch{net('Challenge unavailable. Share the invite link instead.')}
+}
+function challengeButton29(row,p){
+ if(live||matchActive)return
+ const b=document.createElement('button')
+ b.textContent='Challenge'
+ b.onclick=()=>{
+  modal.close()
+  if(inRoom25()){view('lobby');sendChallenge29(p);return}
+  lobby(true)
+  $('#anon').checked=false;$('#nickname').value=club().handle
+  waitingChallenge29=p;$('#connect').click()
+ }
+ row.append(b)
+}
+async function inbox29(rows){
+ const s=club()
+ if(!s.handle||live||matchActive)return
+ const box=document.createElement('div')
+ rows.prepend(box)
+ try{
+  const list=await challengeRPC29(s,'list')
+  if(!box.isConnected||s!==club())return
+  incoming29=!!list.length;alert26(incoming26)
+  for(const p of list){
+   if(!/^[A-HJ-NP-Z2-9]{8}$/.test(p.room))continue
+   const dismiss=()=>challengeRPC29(s,'dismiss',p.id,p.room).catch(()=>{})
+   const row=line24(box,'⚔ '+p.name+' challenged you','Room '+p.room,'Join',()=>{
+    if(inRoom25()&&roomCode!==p.room){net('Leave this room before joining another.');modal.close();view('lobby');return}
+    dismiss();modal.close();incoming29=list.length>1;alert26(incoming26)
+    if(inRoom25()){view('lobby');return}
+    lobby(false);$('#anon').checked=false;$('#nickname').value=s.handle;$('#code').value=p.room;$('#connect').click()
+   })
+   const b=document.createElement('button');b.textContent='Decline'
+   b.onclick=async()=>{await dismiss();openClub(2)}
+   row.append(b)
+  }
+ }catch{box.textContent='Challenges unavailable. Try again shortly.'}
+}
+function rivalResults29(me,s){
+ if(!profile||!live||roster24[me]?.id!==s.id)return ''
+ const seen=new Set([s.id]),lines=[]
+ for(let i=0;i<players.length;i++){
+  const id=roster24[i]?.id
+  if(!id||seen.has(id)||teams29()&&i%2===me%2)continue
+  seen.add(id)
+  const won=teams29()?won29(me):me===winner||i!==winner&&placements29.indexOf(me)>placements29.indexOf(i)
+  const x=rival24(id,players[i])
+  x.w=(x.w||0)+Number(won);x.l=(x.l||0)+Number(!won)
+  lines.push(x.name+' · '+x.w+' W / '+x.l+' L')
+ }
+ return lines.join(' • ')
+}
 let incoming26=false
 function alert26(on){
  incoming26=on
- $('#friends25').classList.toggle('pending25',on||inRoom25()&&roster24.some(c=>requests24.has(c?.id)))
+ $('#friends25').classList.toggle('pending25',on||incoming29||inRoom25()&&roster24.some(c=>requests24.has(c?.id)))
 }
 async function pending26(){
  const s=profile?.club
  if(!s?.handle||document.hidden||live||modal.open)return
  try{
   const result=await request26(s,'list')
+  const inbox=await challengeRPC29(s,'list').catch(()=>[])
+  if(s===profile?.club)incoming29=!!inbox.length
   if(s===profile?.club&&result.players&&!modal.open)alert26(result.players.some(x=>x.status==='received'))
  }catch{}
 }
@@ -4618,6 +4823,7 @@ function playerSearch26(rows){
     const details=p.status==='friend'?'Friends · '+(c?.w||0)+' W / '+(c?.l||0)+' L':p.status==='received'?'Incoming request':p.status==='sent'?'Request sent':'Player'
     const label={friend:'Remove',received:'Accept',sent:'Cancel',available:'Add friend'}[p.status]
     const row=line24(list,'@'+p.name,details,label,()=>run(p.status==='available'?'request':p.status==='received'?'accept':'remove',p.id))
+    if(p.status==='friend')challengeButton29(row,p)
     if(p.status==='received'){
      const decline=document.createElement('button');decline.textContent='Decline';decline.onclick=()=>run('remove',p.id);row.append(decline)
     }
@@ -4627,7 +4833,14 @@ function playerSearch26(rows){
     const saved=document.createElement('div');list.append(saved)
 
     for(const c of s.contacts.filter(c=>!c.remote)){
-     line24(saved,(c.friend?'★ ':'')+c.name,(c.friend?'Lobby friend':'Rival')+' · '+c.w+' W / '+c.l+' L',c.friend?'Remove':'',()=>{c.friend=false;persist20();openClub(2)})
+     const row=line24(saved,(c.friend?'★ ':'')+c.name,(c.friend?'Lobby friend':'Rival')+' · '+c.w+' W / '+c.l+' L',c.friend?'Remove':'',()=>{c.friend=false;persist20();openClub(2)})
+     if(c.friend&&!result.players.some(p=>p.id===c.id)){
+      const link=document.createElement('button')
+      link.textContent='Send friend request'
+      link.title='Confirm your friendship in the directory to unlock challenges'
+      link.onclick=()=>run('request',c.id)
+      row.append(link)
+     }
     }
    }
   }catch{if(n===seq){status.textContent='Player directory unavailable. Try again shortly.';contacts()}}
@@ -4645,24 +4858,27 @@ function openClub(tab=0){
  ask('Player club','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
  const root=$('#club24'),rows=root.querySelector('.rows24')
  root.querySelector('.summary24').textContent='🔥 '+count24(s.run,'win')+' in a row · Best '+s.best+' · 🪙 '+s.coins
- ;['Rewards','Badges','Friends'].forEach((label,i)=>{
+ ;['Rewards','Badges','Friends','Progress'].forEach((label,i)=>{
   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(tab===i));b.onclick=()=>openClub(i);root.querySelector('.tabs24').append(b)
  })
  if(!profile)line24(rows,'Playing as a guest','Sign in to save progress and add friends. Guest rewards stay in this browser.','Account',()=>account20())
  if(tab===0){
+  line24(rows,'Win rewards','5 coins for a win, then 2 more for each win in a row, up to 25 per win. A loss resets the streak.')
   const claimed=s.claimed===todayIndex()
   line24(rows,'Daily gift','10 coins each day · Resets at midnight UTC',claimed?'Claimed':'Claim +10',claimed?null:()=>{
    if(s.claimed===todayIndex())return
    s.claimed=todayIndex();s.coins+=10;playFX(1);persist20();home20();openClub()
   })
   line24(rows,'Player titles','Equip one to show it beside your name in matches.')
-  titles24.slice(1).forEach((name,i)=>{
+  titles24.slice(1,6).forEach((name,i)=>{
    const n=i+1,cost=prices24[n],owned=s.owned.includes(n)
    line24(rows,name,s.title===n?'Equipped':owned?'Owned':'',s.title===n?'Remove':owned?'Equip':'Buy · '+cost,owned||s.coins>=cost?()=>{
     if(!owned){s.coins-=cost;s.owned.push(n)}
     s.title=s.title===n?0:n;persist20();openClub()
    }:null)
   })
+ }else if(tab===3){
+  progressPanel29(rows,s)
  }else if(tab===1){
   line24(rows,s.badges.length+' of '+goals24.length+' achievements',count24(s.wins,'win')+' in '+count24(s.games,'game')+' · Earn 5 coins per badge')
   goals24.forEach(([name,desc],i)=>line24(rows,(s.badges.includes(i)?'🏅 ':'○ ')+name,desc))
@@ -4671,15 +4887,15 @@ function openClub(tab=0){
    if(!requests24.has(card?.id))return
    line24(rows,lobbyNames24[i],'Friend request · Open the lobby to decline','Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24);openClub(2)})
   })
-  line24(rows,'Friends & rivalries','Search by username or add friends in a lobby. Open Friends to refresh requests and head-to-head records.')
-  if(profile)playerSearch26(rows)
+  line24(rows,'Friends & rivalries','Challenge a confirmed directory friend to a 10-minute invite. W / L shows who outlasted whom in completed games. Teammates are excluded.')
+  if(profile){playerSearch26(rows);inbox29(rows)}
  }
 }
 $('#clubOpen').onclick=()=>openClub()
 function updateClub(){
  const s=club()
  $('#coinBalance b').textContent=s.coins.toLocaleString('en-US')
- $('#clubOpen').textContent='🏆 Player club  ·  🔥 '+s.run+'  ·  🪙 '+s.coins+(s.claimed===todayIndex()?'':'  ·  Gift ready')
+ $('#clubOpen').textContent='🏆 Player club  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Gift ready')
 }
 function rival24(id,name){
  let x=club().contacts.find(c=>c.id===id)
@@ -4739,27 +4955,20 @@ function friendButton24(div,i){
  else add('Add friend',()=>{sent24.add(id);friendMessage(i,'ask');roster(lobbyNames24)})
 }
 function finishStats24(){
- const me=live?seat:0,s=club(),won=winner===me
+ const me=live?seat:0,s=club(),won=won29(me)
  s.games++;s.wins+=Number(won);s.run=won?s.run+1:0;s.best=Math.max(s.best,s.run);s.longest=Math.max(s.longest,chain.length)
  if(live&&hosting){
   for(const g of guests){
-   g.card.run=g.seat===winner?g.card.run+1:0
+   g.card.run=won29(g.seat)?g.card.run+1:0
    if(roster24[g.seat])roster24[g.seat].run=g.card.run
   }
  }
  if(roster24[me])roster24[me].run=s.run
- let rivalry=''
- if(profile&&live&&players.length===2&&roster24[me]?.id===s.id){
-  const i=1-me,id=roster24[i]?.id
-  if(id&&id!==s.id){
-   const x=rival24(id,players[i]);x[won?'w':'l']++
-   rivalry='Against '+x.name+' · '+count24(x.w,'win')+', '+x.l+(x.l===1?' loss':' losses')
-  }
- }
+ const rivalry=rivalResults29(me,s),progress=progress29(s,me,won)
  const earned=unlock24()
  const longest=chain.reduce((a,e)=>!a||e.letters.length>a.letters.length?e:a,null)
  const fast=chain.filter(e=>e.ms>0).sort((a,b)=>a.ms-b.ms)[0]
- latest24={duration:Math.floor((Date.now()-roundStart24)/1000),rivalry,earned,run:s.run,
+ latest24={duration:Math.floor((Date.now()-roundStart24)/1000),rivalry,progress,earned,run:s.run,
   counts:players.map((name,i)=>[name,chain.filter(e=>e.by===i).length]),
   longest:longest?longest.name+' · '+players[longest.by]:'',
   fastest:fast?players[fast.by]+' · '+Math.max(.1,fast.ms/1000).toFixed(1)+'s · '+fast.name:''}
@@ -4770,6 +4979,7 @@ function recap24(r){
  const box=$('#recap24'),a=r.recap
  line24(box,r.winner+' won · '+r.reason,r.mode+' · '+r.category)
  line24(box,count24(r.length,'link')+' · '+Math.floor(a.duration/60)+'m '+a.duration%60+'s',a.counts.map(([n,c])=>n+' × '+c).join('  ·  '))
+ if(a.progress)line24(box,'Progress',a.progress)
  if(a.longest)line24(box,'Longest answer',a.longest)
  if(a.fastest)line24(box,'Fastest answer',a.fastest)
  line24(box,'🔥 '+count24(a.run,'consecutive win'),a.rivalry)
@@ -4916,23 +5126,23 @@ function paintTeams(){
  const group=players.length>2
  $('#teams').classList.toggle('many',group)
  $('#teams').innerHTML=players.map((n,i)=>{
- const active=ended?i===winner:i===turn
- const status=out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?'Winner':active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting')
+ const active=ended?won29(i):i===turn
+ const status=(teams29()?side29(i)+' · ':'')+(out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?'Winner':active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting'))
  const hp=out[i]?0:lives[i].hp
  const heart='<span class="hearts" aria-label="'+hp+(hp===1?' life':' lives')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L3 13C-4 5 6-2 12 5C18-2 28 5 21 13Z"/></svg>'+hp+'</span>'
  const tools=['skip','draw'].map(kind=>{
   const count=lives[i][kind],label=(kind==='skip'?'Skip':'Random letter')+' · '+count+' left'
   return '<span class="toolIcon'+(count?'':' spent')+'" title="'+label+'" aria-label="'+label+'">'+$('#'+kind+' svg').outerHTML+(count>1?count:'')+'</span>'
  }).join('')
- return '<div class="team '+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b><small>'+status+'</small>'+tag24(i)+'</div><div class="available">'+tools+'</div></div>'
+ return '<div class="team '+(teams29()?side29(i).toLowerCase()+'29 ':'')+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b><small>'+status+'</small>'+tag24(i)+'</div><div class="available">'+tools+'</div></div>'
  }).join(group?'':'<div class="vs">VS</div>')
  $('#emotes').hidden=ended||!!(live&&out[seat])
  for(const i of bubbles.keys())reactionBubble(i)
 }
 function saveResult(){
  finishStats24()
- const losers=players.filter((_,i)=>i!==winner).join(', ')
- recent(lastGame24={recap:latest24,time:Date.now(),winner:players[winner],loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
+ const losers=players.filter((_,i)=>teams29()?i%2!==winner%2:i!==winner).join(', ')
+ recent(lastGame24={recap:latest24,time:Date.now(),winner:victor29(),loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
 }
 function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  if(ended||out[who]||live&&!hosting)return
@@ -4945,16 +5155,21 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
   if(live)broadcast({t:'lostLife'})
  }
  if(lifeLost&&lives[who].hp>1){
-  lives[who].hp--;clearClock();expireEffect();turn=advanceSeat();armed=null
+  damage29(who);clearClock();expireEffect();turn=advanceSeat();armed=null
   eventText=players[who]+' lost a life · '+why
   if(mode===0&&why==='Bomb exploded'){fuseEnd=performance.now()+30000+randomIndex(60001);lastBeep=0}
   if(!spinIfDue())beginTurn()
   return
  }
  out[who]=why
+ placements29.push(who)
+ if(teams29()&&lifeLost){
+  damage29(who)
+  for(let i=0;i<players.length;i++)if(i%2===who%2&&!out[i]){out[i]='Team out';placements29.push(i)}
+ }
  votes27=[]
  if(who===seat)playFX(4)
- if(remaining()>1){
+ if(remaining()>1&&(!teams29()||out.some((x,i)=>!x&&i%2===who%2))){
   if(who===turn){
    clearClock();expireEffect();turn=advanceSeat();armed=null
    eventText=players[who]+' is out · '+why
@@ -4968,7 +5183,7 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  }
  reason=why;timedOut=timeout;clearClock();clearInterval(fuseJob);fuseEnd=0
  wheelPending=false;winner=out.findIndex(x=>!x);turn=who;ended=true
- if(solo&&winner===1)playFX(4);else if(!live||seat===winner)playFX(3)
+ if(solo&&winner===1)playFX(4);else if(!live||won29(seat))playFX(3)
  saveResult();render()
 }
 function trySend(c,m){
@@ -5019,7 +5234,7 @@ function roster(names){
  $('#members').replaceChildren()
  names.forEach((n,i)=>{
   const div=document.createElement('div')
-  div.textContent=(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':'')
+  div.textContent=(rules.teams?side29(i)+' · ':'')+(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':'')
   div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));if(roster24[i]?.offline){
     div.append(' · Reconnecting…')
     if(hosting){
@@ -5032,8 +5247,8 @@ function roster(names){
    $('#members').append(div)
  })
  $('#hostStart').hidden=!hosting;const reconnecting=roster24.some(c=>c.offline)
- $('#hostStart').disabled=reconnecting||names.length<2||setupBlocked27()
- $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
+ $('#hostStart').disabled=reconnecting||names.length<2||rules.teams&&!balanced29(names.length)||setupBlocked27()
+ $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':rules.teams&&!balanced29(names.length)?'Teams need 4, 6 or 8 players':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
  net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
 function updateLobby(){
@@ -5044,7 +5259,7 @@ function updateLobby(){
  guests.forEach((g,i)=>{g.seat=i+1;trySend(g.c,{t:'lobby',roster24,key:g.key,rules,names,faces,category,mode,randomCategory,seat:g.seat})})
 }
 $('#hostStart').onclick=()=>{
- if(!hosting||live||!guests.length||guests.some(g=>g.offline)||setupBlocked27())return
+ if(!hosting||live||!guests.length||rules.teams&&!balanced29(guests.length+1)||guests.some(g=>g.offline)||setupBlocked27())return
  players=roomNames();live=true;seat=0;view('game');startMode()
 }
 function send(m){
@@ -5057,7 +5272,7 @@ function sendState(){
  if(opening||!hosting||!live)return
  serial++
  const now=performance.now()
- const snapshot={t:'state',randomCategory,votes27,changedTurn27,roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
+ const snapshot={t:'state',finale29,ghosts29,reward29,placements29,randomCategory,votes27,changedTurn27,roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
   forbidden,secondAnswer,hideFor:Math.max(0,hideAt-now),clock:deadline?Math.max(1,deadline-now):0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):0,
   chain:chain.map(({art,...entry})=>entry)}
  hostSnapshot24=snapshot
@@ -5066,6 +5281,7 @@ function sendState(){
 function takeState(m){
  if(m.serial<=serial||ended)return
  roundStart24=m.roundStart24
+ finale29=m.finale29??-1;ghosts29=m.ghosts29||[];reward29=m.reward29||'';placements29=m.placements29||[]
  randomCategory=!!m.randomCategory;votes27=m.votes27||[];changedTurn27=m.changedTurn27??-1
  roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}))
  const changed=m.turnNumber!==turnNumber
@@ -5087,7 +5303,7 @@ function takeState(m){
  fuseEnd=m.fuse?performance.now()+m.fuse:0
  if(fuseEnd)fuseJob=setInterval(fusePulse,70)
  if(!eliminated&&out[seat])playFX(4)
- else if(ended&&winner===seat)playFX(3)
+ else if(ended&&won29(seat))playFX(3)
  else if(chain.length>oldLen)playFX(1)
  if(ended)saveResult()
  render()
@@ -5147,6 +5363,7 @@ function settle(ok){
 function cancelReview(){settle(false)}
 
 function command(from,m){
+ if(m?.t==='boost29'&&(from===0||m.serial===serial)){ghost29(from,m.key);return}
  if(live&&ended&&m?.t==='again'&&from>0&&m.serial===serial){
   $('#notice').textContent=players[from]+(m.change?' wants to change the rematch settings.':' wants a rematch.')
   return
@@ -5194,6 +5411,7 @@ function command(from,m){
  }
 }
 function receive(m){
+ if(m?.t==='ghosts29'&&live&&!ended){ghosts29=m.ghosts29;extras29();return}
  if(m?.t==='categoryTally'){if(live&&category===m.category&&!ended){votes27=m.votes;drawVote27()}return}
  if(m?.t==='ping'){trySend(wire,{t:'pong'});return}
  if(!m||typeof m!=='object')return
@@ -5734,6 +5952,10 @@ function replay(settings){
  }
  const available=live?guests.filter(g=>g.c.open):[]
  if(live&&!available.length){$('#notice').textContent='Everyone else left. Start a new room to play again.';return}
+ if(live&&rules.teams&&!balanced29(available.length+1)){
+  ask('Team sizes changed','<p>Teams need 4, 6 or 8 players. Switch to individual play with the remaining players?</p>','Play individually',()=>{rules.teams=0;replay(settings)})
+  return
+ }
  const seats=live?[0,...available.map(g=>g.seat)]:[0,1]
  const next=seats.findIndex(s=>s>starter)
  const names=seats.map(i=>players[i]),avatars=seats.map(i=>faces[i])
@@ -5766,7 +5988,7 @@ const p=current(),last=chain.at(-1),letter=requiredLetter
 paintTeams();drawMode()
 $('#turn').textContent=ended?(timedOut?'0 · Time’s up':'Game over'):players[p]+'’s turn'
 $('#game section').classList.toggle('finished',ended)
-$('#heading').innerHTML=ended?safeName(winner)+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
+$('#heading').innerHTML=ended?(teams29()?victor29():safeName(winner))+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
 $('#prompt').textContent=ended?players[p]+' · '+reason+'. Game over.':eventText?eventText:last?'“'+last.display+'” ends in '+letter+'. Your turn!':'Start with '+items[category]+'.'
 const song=last?.cat===5&&!ended&&!eventText
 $('#songCredit').hidden=!song
@@ -5899,7 +6121,7 @@ function nav25(inRoom){
  b.querySelector('span').firstChild.textContent=inRoom?'Return to lobby':'Online'
  b.querySelector('small').textContent=inRoom?roomCode+' · '+lobbyNames24.length+'/8 players':'Create or join · 2–8 players'
  b.setAttribute('aria-label',inRoom?'Return to lobby':'Online')
- $('#friends25').classList.toggle('pending25',incoming26||inRoom&&roster24.some(c=>requests24.has(c?.id)))
+ $('#friends25').classList.toggle('pending25',incoming26||incoming29||inRoom&&roster24.some(c=>requests24.has(c?.id)))
 }
 function roomMenu25(){
  view('welcome');nav25(true);window.scrollTo(0,0)
@@ -5954,6 +6176,7 @@ const view=id=>{
  $('#reset').hidden=id!=='game'
 }
 function stopPeer(){
+ waitingChallenge29=null
  nav25(false)
  requests24.clear();sent24.clear();seatKey24='';hostSnapshot24=null
  for(const g of guests)clearTimeout(g.expiry)
@@ -6179,7 +6402,12 @@ const rows=[
  ['rounds','Chaos wheel',[0,1,2,3],['Off','Every round','2 rounds','3 rounds']],
  ['hearts','Lives',[1,2,3,5]],
  ['uses','Skips and random letters',[0,1,2,3],['None','1','2','3']],
- ['vote','Unknown answers',[1,0],['Vote','Don’t count']]
+ ['vote','Unknown answers',[1,0],['Vote','Don’t count']],
+ ['teams','Team battle',[0,1],['Off','On']],
+ ['ranked','Ranked season',[0,1],['Off','On']],
+ ['bounty','Bounty letters',[0,1],['Off','On']],
+ ['finale','Sudden death',[0,1],['Off','On']],
+ ['ghost','Ghost mode',[0,1],['Off','On']]
 ]
 const panel=document.createElement('div')
 panel.id='rulePanel'
@@ -6227,6 +6455,9 @@ twists.forEach(([name,desc],i)=>{
 })
 let previousWheel=false
 function paintRules(readOnly){
+ for(const key of ['teams','ranked','ghost']){
+  $('#hint-'+key).closest('.ruleLine').hidden=localSetup()||key==='ghost'&&mode!==1
+ }
  picker.hidden=mode!==1
  if(mode===1&&!previousWheel)picker.open=!readOnly
  previousWheel=mode===1
@@ -6247,7 +6478,12 @@ function paintRules(readOnly){
   mode===1?'Random category, then full-round twists':readOnly?'No wheel effects':'Choose a frequency to play Chaos Wheel',
   rules.hearts===1?'One timeout and you’re out':'Timeouts cost a life. Giving up ends your game.',
   'How many of each per player',
-  rules.vote?'Back them up and the others decide':'Only listed answers count'
+  rules.vote?'Back them up and the others decide':'Only listed answers count',
+  '4, 6 or 8 players · Alternate teams share lives. Revive sits out.',
+  'Monthly ranks · Win 25 RP or lose 10 RP',
+  'Listed answers on J, Q, X or Z earn a lifeline',
+  'Final two start at 15s or less. Every two turns the cap drops 2s to 3s.',
+  'Eliminated players can add one extra wheel slice per game'
  ]
  rows.forEach(([key,,values],i)=>{
   $('#hint-'+key).textContent=notes[i]
@@ -6410,6 +6646,7 @@ $('#connect').onclick=()=>{
    clearTimeout(timeoutId);$('#prefs').hidden=true;$('#waiting').hidden=false
     if(retry24?.host){const data=retry24;retry24=null;recoverHost24(data)}
     else updateLobby()
+    if(waitingChallenge29){const p=waitingChallenge29;waitingChallenge29=null;sendChallenge29(p)}
    }else attach(client.connect(prefix+room,{reliable:true,serialization:'binary'}))
  })
  client.on('error',e=>{if(!live&&$('#waiting').hidden)fail(e.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Unable to reach the room service. Check your connection or try again.')})
@@ -6504,7 +6741,7 @@ function useProfile20(p,v){
  if($('#name1').disabled)$('#guest1').click()
  $('#anon').checked=false;$('#nickname').disabled=false
  $('#name1').value=$('#nickname').value=p?.name||''
- applyHandle26();alert26(false);setTimeout(pending26,400)
+ applyHandle26();incoming29=false;alert26(false);setTimeout(pending26,400)
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }
