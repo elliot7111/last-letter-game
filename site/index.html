@@ -717,6 +717,20 @@ body.dark #gamePicker #tileGrid button[aria-pressed=true]{background:#443b78;col
  #game #teams:not(.many) .team:last-child .available{justify-content:center}
  #game #teams:not(.many) .team{text-align:center}
 }
+
+body #welcome .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body #welcome .modes #solo{background:#ffb75a}
+body #welcome .modes button{min-width:0;padding:20px 10px 24px;text-align:center;line-height:1.15;font-size:clamp(21px,2.6vw,27px)}
+body #welcome .modes small{font-size:clamp(13px,1.5vw,16px);letter-spacing:0}
+body #setup.soloPlay .lineup{grid-template-columns:minmax(0,1fr);max-width:380px}
+body #setup.soloPlay .lineup .slot:nth-child(2){display:none!important}
+@media(max-width:720px){
+ body #welcome .modes{grid-template-columns:1fr;gap:15px;max-width:410px}
+ body #welcome .modes button{display:flex;align-items:center;gap:14px;padding:15px 20px;text-align:left}
+ body #welcome .modes svg{margin:0;flex-shrink:0}
+ body #welcome .modes button i{position:static;margin-left:auto}
+ body #welcome .modes small{font-size:14px;margin-top:3px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="ball" stroke="#131a32" stroke-width="3" stroke-linejoin="round"><circle r="98" fill="#fffdf0" stroke-width="5"/><path fill="#d2d7e4" stroke="none" d="M-91 29Q-10 118 68 23Q87 0 81-51A96 96 0 0 1-91 29"/>
@@ -749,6 +763,7 @@ body.dark #gamePicker #tileGrid button[aria-pressed=true]{background:#443b78;col
 <main>
 <div id="welcome"><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example"><span>Swede<b>n</b></span><i>→</i><span><b>N</b>epa<b>l</b></span><i>→</i><span><b>L</b>aos</span></div><div class="modes">
 <button id="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>Online<small>Create or join · 2–8 players</small></span><i>→</i></button>
+<button id="solo"><svg viewBox="0 0 24 24"><path d="M12 7V3m-1 0h2M4 13H2v3h2m16-3h2v3h-2"/><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 12v1m6-1v1m-6 3q3 3 6 0"/></svg><span>Solo<small>Play the computer</small></span><i>→</i></button>
 <button id="local"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 9h.1m7.9 0h.1M9 12q3 3 6 0"/></svg><span>Same screen<small>Take turns · 2 players</small></span><i>→</i></button>
 </div>
 
@@ -1024,7 +1039,7 @@ function reviewProof(n,proof,done){
  modal.addEventListener('close',closed)
 }
 function propose(n){
- if(!rules.vote)return
+ if(solo||!rules.vote)return
  const check=category>=6
  const title='Prove “'+n+'”'
  const extra=check?'<label>Spotify artist link<input id="profile" type="url" placeholder="https://open.spotify.com/artist/…"></label><label>Monthly listeners (minimum 50,000)<input id="listenersInput" inputmode="numeric" placeholder="50,000"></label>':''
@@ -1050,7 +1065,7 @@ function propose(n){
    syncTurn();send({t:'request',n,artist,proof})
   }else{
    reviewProof(n,proof,ok=>{
-    if(ok){resumeClock();applyRemote(n,undefined,artist)}
+    if(ok){resumeClock();applyRemote(n,undefined,artist,detail)}
     else{resumeClock();$('#notice').textContent='Answer declined. Try again.';field.select()}
    })
   }
@@ -1191,6 +1206,13 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
  }
  drawJob=setTimeout(()=>{clearInterval(rollJob);result.textContent=effect?twists[index][0]:categories[index];$('#drawDetail').textContent=description;playFX(1)},reduced?30:2250)
 }
+const regionNames={"aw":"Aruba","af":"Afghanistan","ao":"Angola","ai":"Anguilla","ax":"Åland Islands","al":"Albania","ad":"Andorra","ae":"United Arab Emirates","ar":"Argentina","am":"Armenia","as":"American Samoa","aq":"Antarctica","tf":"French Southern and Antarctic Lands","ag":"Antigua and Barbuda","au":"Australia","at":"Austria","az":"Azerbaijan","bi":"Burundi","be":"Belgium","bj":"Benin","bf":"Burkina Faso","bd":"Bangladesh","bg":"Bulgaria","bh":"Bahrain","bs":"Bahamas","ba":"Bosnia and Herzegovina","bl":"Saint Barthélemy","sh":"Saint Helena, Ascension and Tristan da Cunha","by":"Belarus","bz":"Belize","bm":"Bermuda","bo":"Bolivia","bq":"Caribbean Netherlands","br":"Brazil","bb":"Barbados","bn":"Brunei","bt":"Bhutan","bv":"Bouvet Island","bw":"Botswana","cf":"Central African Republic","ca":"Canada","cc":"Cocos (Keeling) Islands","ch":"Switzerland","cl":"Chile","cn":"China","ci":"Ivory Coast","cm":"Cameroon","cd":"DR Congo","cg":"Congo","ck":"Cook Islands","co":"Colombia","km":"Comoros","cv":"Cape Verde","cr":"Costa Rica","cu":"Cuba","cw":"Curaçao","cx":"Christmas Island","ky":"Cayman Islands","cy":"Cyprus","cz":"Czechia","de":"Germany","dj":"Djibouti","dm":"Dominica","dk":"Denmark","do":"Dominican Republic","dz":"Algeria","ec":"Ecuador","eg":"Egypt","er":"Eritrea","eh":"Western Sahara","es":"Spain","ee":"Estonia","et":"Ethiopia","fi":"Finland","fj":"Fiji","fk":"Falkland Islands","fr":"France","fo":"Faroe Islands","fm":"Micronesia","ga":"Gabon","gb":"United Kingdom","ge":"Georgia","gg":"Guernsey","gh":"Ghana","gi":"Gibraltar","gn":"Guinea","gp":"Guadeloupe","gm":"Gambia","gw":"Guinea-Bissau","gq":"Equatorial Guinea","gr":"Greece","gd":"Grenada","gl":"Greenland","gt":"Guatemala","gf":"French Guiana","gu":"Guam","gy":"Guyana","hk":"Hong Kong","hm":"Heard Island and McDonald Islands","hn":"Honduras","hr":"Croatia","ht":"Haiti","hu":"Hungary","id":"Indonesia","im":"Isle of Man","in":"India","io":"British Indian Ocean Territory","ie":"Ireland","ir":"Iran","iq":"Iraq","is":"Iceland","il":"Israel","it":"Italy","jm":"Jamaica","je":"Jersey","jo":"Jordan","jp":"Japan","kz":"Kazakhstan","ke":"Kenya","kg":"Kyrgyzstan","kh":"Cambodia","ki":"Kiribati","kn":"Saint Kitts and Nevis","kr":"South Korea","xk":"Kosovo","kw":"Kuwait","la":"Laos","lb":"Lebanon","lr":"Liberia","ly":"Libya","lc":"Saint Lucia","li":"Liechtenstein","lk":"Sri Lanka","ls":"Lesotho","lt":"Lithuania","lu":"Luxembourg","lv":"Latvia","mo":"Macau","mf":"Saint Martin","ma":"Morocco","mc":"Monaco","md":"Moldova","mg":"Madagascar","mv":"Maldives","mx":"Mexico","mh":"Marshall Islands","mk":"North Macedonia","ml":"Mali","mt":"Malta","mm":"Myanmar","me":"Montenegro","mn":"Mongolia","mp":"Northern Mariana Islands","mz":"Mozambique","mr":"Mauritania","ms":"Montserrat","mq":"Martinique","mu":"Mauritius","mw":"Malawi","my":"Malaysia","yt":"Mayotte","na":"Namibia","nc":"New Caledonia","ne":"Niger","nf":"Norfolk Island","ng":"Nigeria","ni":"Nicaragua","nu":"Niue","nl":"Netherlands","no":"Norway","np":"Nepal","nr":"Nauru","nz":"New Zealand","om":"Oman","pk":"Pakistan","pa":"Panama","pn":"Pitcairn Islands","pe":"Peru","ph":"Philippines","pw":"Palau","pg":"Papua New Guinea","pl":"Poland","pr":"Puerto Rico","kp":"North Korea","pt":"Portugal","py":"Paraguay","ps":"Palestine","pf":"French Polynesia","qa":"Qatar","re":"Réunion","ro":"Romania","ru":"Russia","rw":"Rwanda","sa":"Saudi Arabia","sd":"Sudan","sn":"Senegal","sg":"Singapore","gs":"South Georgia","sj":"Svalbard and Jan Mayen","sb":"Solomon Islands","sl":"Sierra Leone","sv":"El Salvador","sm":"San Marino","so":"Somalia","pm":"Saint Pierre and Miquelon","rs":"Serbia","ss":"South Sudan","st":"São Tomé and Príncipe","sr":"Suriname","sk":"Slovakia","si":"Slovenia","se":"Sweden","sz":"Eswatini","sx":"Sint Maarten","sc":"Seychelles","sy":"Syria","tc":"Turks and Caicos Islands","td":"Chad","tg":"Togo","th":"Thailand","tj":"Tajikistan","tk":"Tokelau","tm":"Turkmenistan","tl":"Timor-Leste","to":"Tonga","tt":"Trinidad and Tobago","tn":"Tunisia","tr":"Türkiye","tv":"Tuvalu","tw":"Taiwan","tz":"Tanzania","ug":"Uganda","ua":"Ukraine","um":"United States Minor Outlying Islands","uy":"Uruguay","us":"United States","uz":"Uzbekistan","va":"Vatican City","vc":"Saint Vincent and the Grenadines","ve":"Venezuela","vg":"British Virgin Islands","vi":"United States Virgin Islands","vn":"Vietnam","vu":"Vanuatu","wf":"Wallis and Futuna","ws":"Samoa","ye":"Yemen","za":"South Africa","zm":"Zambia","zw":"Zimbabwe"}
+const artMaps=JSON.parse($('#artMaps').textContent)
+Object.assign(artMaps[4],{KINGSTON:'jm',ULAANBAATAR:'mn',SRIJAYAWARDENEPURAKOTTE:'lk'})
+function capitalCountry(entry){
+ const code=artMaps[4][entry.id]||artMaps[4][clean(entry.query||entry.name)]||artMaps[4][clean(entry.name)]
+ return regionNames[code]||entry.country||''
+}
 function updateBoard(last,letter){
  const visible=!!last&&!ended
  $('#game section').classList.toggle('hasLast',visible)
@@ -1209,7 +1231,7 @@ function updateBoard(last,letter){
    mark.textContent=a[i];title.textContent=a.slice(0,i).join('');title.append(mark,a.slice(i+1).join(''))
   }
  }
- $('#prevSub').textContent=last.cat===5?showCredit(last):(last.version?last.version[1]+' · '+last.version[2]:categories[last.cat])
+ $('#prevSub').textContent=last.cat===4?capitalCountry(last):last.cat===5?showCredit(last):(last.version?last.version[1]+' · '+last.version[2]:categories[last.cat])
  if(foreign.test(last.name)&&last.query&&last.query!==last.name)$('#prevSub').textContent=last.query+' · '+$('#prevSub').textContent
  $('#prompt').textContent=eventText
 }
@@ -1233,7 +1255,7 @@ const icons=[
 ]
 const badgeIcon=i=>'<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+icons[i]+'</svg>'
 const twists=[
- ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Everyone recovers one spent lifeline.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','One eliminated player rejoins the game.'],
+ ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Rare. Recover one spent lifeline each.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','One eliminated player rejoins the game.'],
  ['Hot potato','A hidden bomb ticks. Lose a life if it explodes on your turn.'],
  ['Go long','Only answers with 10 or more letters count.'],
  ['Rewind','End with the given letter. Pass the first letter back.'],
@@ -1293,7 +1315,7 @@ function resetMode(){
  $('#twist').hidden=true
 }
 function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
- seed=key;matchActive=true
+ seed=key;matchActive=true;luckCooldown=0
  cycleSeats=players.map((_,i)=>i);roundsLeft=rules.rounds
  const auto=mode===1||randomCategory
  if(auto)choose(randomIndex(categories.length))
@@ -1341,7 +1363,9 @@ function resumeFuse(){
  if(fuseHeld){fuseEnd+=performance.now()-fuseHeld;fuseHeld=0}
 }
 function blitzSeconds(n=chain.length){return [60,30,20,15,10,7][Math.min(5,Math.floor(n/10))]}
-function turnLimit(){
+const pace=(seconds,n=chain.length)=>n>25?seconds/2:seconds
+function turnLimit(){return pace(baseLimit())}
+function baseLimit(){
  if(mode===3)return blitzSeconds()
  if(mode===1&&spin===0)return 10
  if(spin===13)return rules.seconds?rules.seconds/2:10
@@ -1353,10 +1377,11 @@ function beginTurn(){
  hideAt=spin===14?performance.now()+4000:0
  const seconds=turnLimit()
  if(seconds)startClock(seconds*1000,seconds*1000)
- render()
+ render();queueBot()
 }
 function sameCategory(x){return x.cat===category}
 let forbidden='',detour=-1,secondAnswer=false,blackoutJob,hideAt=0
+let luckCooldown=0
 let roundSeats=[],roundKeys=[],preGame=false
 function revivable(){
  return out.flatMap((why,i)=>why&&why!=='Disconnected'&&why!=='Left game'&&(i===0||guests.some(g=>g.seat===i&&g.c.open))?[i]:[])
@@ -1374,7 +1399,11 @@ function applySpin(){
   roundsLeft=rules.rounds;eventText='No selected effects are available this round.'
   return false
  }
+ // Make Lucky break a rare bonus while keeping the visible wheel fair.
+ if(roundKeys.length>1&&roundKeys.includes(6)&&(luckCooldown>0||randomIndex(4)!==0))
+  roundKeys=roundKeys.filter(x=>x!==6)
  spin=roundKeys[randomIndex(roundKeys.length)]
+ luckCooldown=spin===6?4:Math.max(0,luckCooldown-1)
  boost=''
  if(spin===8){
   const revived=eligible[randomIndex(eligible.length)]
@@ -1585,7 +1614,7 @@ function cardAction(slot,value,remote=false){
  if(live&&!hosting&&!remote){send({t:'card',slot,value});return}
  if(kind===4){
   if(!incoming||incoming.second)return
-  if(incoming.kind===0&&misses<3){const keep=misses,left=Math.max(1,deadline-performance.now()+rules.seconds*1000-7000);clearClock();misses=keep;if(rules.seconds)startClock(left,rules.seconds*1000)}
+  if(incoming.kind===0&&misses<3){const keep=misses,left=Math.max(1,deadline-performance.now()+pace(rules.seconds-7)*1000);clearClock();misses=keep;if(rules.seconds)startClock(left,pace(rules.seconds)*1000)}
   expireEffect();hands[turn][slot]=null
   eventText='Shield blocked the attack.'
   if(!possibleStart(requiredLetter))applyRoundLetter()
@@ -1624,7 +1653,7 @@ function drawMode(){
   desc=spin===1?'Stays until the next category swap':spin>=0?(boost||twists[spin][1])+' · '+swapLeft+(swapLeft===1?' turn left':' turns left'):'Next spin in '+roundsLeft+(roundsLeft===1?' round':' rounds')
  }
  if(mode===2){
-  if(incoming){title=cards[incoming.kind][0];desc=['Seven seconds to answer!','No letter '+incoming.value+' in your answer.',incoming.second?'One more answer!':'Give two answers in a row.','One turn in '+categories[category]+'.'][incoming.kind]}
+  if(incoming){title=cards[incoming.kind][0];desc=[turnLimit()+' seconds to answer!','No letter '+incoming.value+' in your answer.',incoming.second?'One more answer!':'Give two answers in a row.','One turn in '+categories[category]+'.'][incoming.kind]}
   else desc='Arm a card before you play to attack on the next turn.'
   const owner=live?seat:turn
   hand.replaceChildren()
@@ -1638,12 +1667,15 @@ function drawMode(){
   })
  }
  if(mode===3){
-  const t=blitzSeconds(),next=(Math.floor(chain.length/10)+1)*10
-  desc=(t?t+'s per turn':'Warm-up')+(next<=50?' · '+blitzSeconds(next)+'s after '+next+' answers':' · Final speed')
+  const t=turnLimit(),next=chain.length>=20&&chain.length<26?26:(Math.floor(chain.length/10)+1)*10
+  desc=(t?t+'s per turn':'Warm-up')+(next<=50?' · '+pace(blitzSeconds(next),next)+'s after '+next+' answers':' · Final speed')
  }
- if(mode===4)desc=(rules.seconds?rules.seconds+' seconds per turn':'Untimed')+' · Three misses trigger a 10-second limit.'
+ if(mode===4)desc=(rules.seconds?turnLimit()+' seconds per turn':'Untimed')+' · Three misses trigger a '+pace(10)+'-second limit.'
  bar.className='style'+mode
  bar.innerHTML=icon+'<div><strong></strong><span></span></div>'
+ if(spin===0)desc=turnLimit()+' seconds per turn · '+swapLeft+' left'
+ if(spin===13)desc=turnLimit()+' seconds per turn · '+swapLeft+' left'
+ if(chain.length>25)title+=' · ½ time'
  if(spin===17)desc=(secondAnswer?'Second answer':'First answer')+' · '+desc
  bar.querySelector('strong').textContent=title
  bar.querySelector('span').textContent=desc
@@ -1687,13 +1719,14 @@ function paintTeams(){
 }
 function saveResult(){
  const losers=players.filter((_,i)=>i!==winner).join(', ')
- recent({time:Date.now(),winner:players[winner],loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':'Same screen'),length:chain.length,timedOut,reason})
+ recent({time:Date.now(),winner:players[winner],loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
 }
 function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  if(ended||out[who]||live&&!hosting)return
  if(modal.open)modal.close()
+ clearTimeout(botJob)
  if(review)cancelReview()
- const lifeLost=timeout||why==='Sudden death'
+ const lifeLost=timeout||why==='Sudden death'||why==='Computer stuck'
  if(lifeLost){
   lifeDrop()
   if(live)broadcast({t:'lostLife'})
@@ -1721,7 +1754,7 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  }
  reason=why;timedOut=timeout;clearClock();clearInterval(fuseJob);fuseEnd=0
  winner=out.findIndex(x=>!x);turn=who;ended=true
- if(!live||seat===winner)playFX(3)
+ if(solo&&winner===1)playFX(4);else if(!live||seat===winner)playFX(3)
  saveResult();render()
 }
 function trySend(c,m){
@@ -1875,7 +1908,7 @@ function settle(ok){
  if(modal.open&&$('#proposed'))modal.close()
  resumeClock();broadcast({t:'resume'})
  sendTo(turn,{t:'approval',ok})
- if(ok)applyRemote(r.n,undefined,category===5?r.proof.detail:'')
+ if(ok)applyRemote(r.n,undefined,category===5?r.proof.detail:'',r.proof.detail)
  else {if(turn!==seat)syncTurn();broadcast({t:'voteEnd'})}
 }
 function cancelReview(){settle(false)}
@@ -2009,8 +2042,9 @@ function pulse(){
  }
 }
 function pressureClock(){
- if(deadline&&deadline-performance.now()<=10000)return
- clearInterval(clockJob);deadline=0;startClock()
+ const cap=pace(10)*1000
+ if(deadline&&deadline-performance.now()<=cap)return
+ clearInterval(clockJob);deadline=0;startClock(cap,cap)
 }
 function expired(){
  if(fuseEnd&&!fuseHeld&&performance.now()>=fuseEnd){fusePulse();return true}
@@ -2050,6 +2084,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
 
 let hintUsed
 function freshGame(){
+ clearTimeout(botJob)
  resetMode();out=[];winner=-1;serial=0;review=null;hintUsed=[false,false]
  clearClock();timedOut=false
  chain=[];ended=false;turn=0;requiredLetter='';eventText=''
@@ -2091,7 +2126,60 @@ function showHistory(){
 }
 $('#history').onclick=$('#historyEnd').onclick=showHistory
 recent()
-function canAct(){return !opening&&!ended&&(!live||seat===turn&&!pending)}
+let solo=false,botJob
+function botTurn(){return solo&&turn===1&&!ended&&matchActive&&!opening}
+function queueBot(){
+ clearTimeout(botJob)
+ if(!botTurn())return
+ botJob=setTimeout(computerMove,1200+randomIndex(1450))
+}
+function computerAnswer(){
+ const used=new Set(chain.filter(sameCategory).map(x=>x.id)),keys=new Set(chain.map(x=>x.key))
+ const names=category===3||category===4?catalog[category]:null
+ const choices=names?names.map(n=>[lookup(n),n]):spellings
+ const pool=[]
+ for(const [key,name] of choices){
+  const id=database.get(key)
+  if(!id||keys.has(key)||used.has(id)||name.length>90||foreign.test(name))continue
+  if(!names&&key!==id&&spellings.has(id))continue
+  const chars=letters(name)
+  if(!chars||requiredLetter&&!matchesEdge(chars,requiredLetter)||limited(name)||previousFilm(name))continue
+  pool.push(name)
+  if(pool.length>=140)break
+ }
+ return pool[randomIndex(pool.length||1)]
+}
+function computerMove(){
+ if(!botTurn()||expired())return
+ if(modal.open){botJob=setTimeout(computerMove,300);return}
+ if(mode===2&&!armed){
+  const shield=hands[1].indexOf(4)
+  if(incoming&&!incoming.second&&shield>=0)cardAction(shield,null,true)
+  else if(randomIndex(3)===0){
+   const slot=hands[1].findIndex(x=>x!=null&&x!==4)
+   if(slot>=0){
+    const kind=hands[1][slot]
+    const value=kind===1?'XZQ'[randomIndex(3)]:kind===3?(baseCat+1+randomIndex(categories.length-1))%categories.length:null
+    cardAction(slot,value,true)
+   }
+  }
+ }
+ // The computer can get stuck, especially in longer games.
+ const name=chain.length>5&&randomIndex(100)<Math.min(16,3+Math.floor(chain.length/5))?null:computerAnswer()
+ if(!botTurn()||expired())return
+ if(!name){
+  if(requiredLetter&&spin!==2&&lives[1].skip){useLife('skip',null,true);return}
+  if(spin!==2&&lives[1].draw){
+   const next=drawLetter()
+   if(next){useLife('draw',next,true);queueBot();return}
+  }
+  finish(false,'Computer stuck')
+  return
+ }
+ const k=lookup(name)
+ applyRemote(name,category===2?versions.get(database.get(k))?.[0]:undefined,credits(k)[0])
+}
+function canAct(){return !botTurn()&&!opening&&!ended&&(!live||seat===turn&&!pending)}
 function drawLetter(){
  const pool=Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').filter(l=>l!==requiredLetter)
  while(pool.length){
@@ -2194,7 +2282,7 @@ async function pictureFor(name,cat,version){
  }
  }catch{}finally{clearTimeout(timer)}
 }
-const artMaps=JSON.parse($('#artMaps').textContent)
+
 for(const [title,artists] of additionalSongs){
  const k=songKey(title)
  artMaps[5][k]=[...new Set([...(artMaps[5][k]||[]),...artists])]
@@ -2428,9 +2516,9 @@ row.querySelector('b').textContent=chain[i].display+(chain[i].id?' ✓':' *')
 if(chain[i].cat!==baseCat){
  const tag=document.createElement('span');tag.className='itemCategory';tag.textContent=categories[chain[i].cat];row.querySelector('b').append(tag)
 }
-if(chain[i].cat===5){
+if(chain[i].cat===5||chain[i].cat===4){
  const credit=document.createElement('span')
- credit.className='trackCredit';credit.textContent=showCredit(chain[i])
+ credit.className='trackCredit';credit.textContent=chain[i].cat===4?capitalCountry(chain[i]):showCredit(chain[i])
  row.querySelector('b').append(credit)
 }
 $('#list').prepend(row)
@@ -2484,8 +2572,8 @@ function unlisted(){
  miss()
  $('#spelling').hidden=false
  $('#spelling').textContent='Did you spell this correctly?'
- $('#notice').textContent=misses===2?(!deadline?'One more wrong answer and a timer starts':deadline-performance.now()>10000?'One more miss cuts your time to 10 seconds.':'The clock is running.'):'Answer not found'
- $('#appeal').hidden=!rules.vote
+ $('#notice').textContent=misses===2?(!deadline?'One more wrong answer and a timer starts':deadline-performance.now()>pace(10)*1000?'One more miss cuts your time to '+pace(10)+' seconds.':'The clock is running.'):'Answer not found'
+ $('#appeal').hidden=solo||!rules.vote
  $('#appeal').onclick=()=>{if(canAct()&&!expired())propose(name)}
  field.focus({preventScroll:true});field.setSelectionRange(0,field.value.length)
 }
@@ -2497,7 +2585,7 @@ $('#question').textContent=title;$('#details').innerHTML=body;$('#yes').textCont
 $('#yes').onclick=()=>{modal.close();if(fn)fn()};modal.showModal()
 }
 $('#cancel').onclick=()=>modal.close()
-$('#help').onclick=()=>ask('How to play','<p>Choose Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. Check the linked profile when voting. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
+$('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. Check the linked profile when voting. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
 $('#give').onclick=()=>ask('Give up?','<p>'+safeName(current())+' will be eliminated. '+(remaining()===2?safeName(nextSeat())+' wins immediately.':'The remaining players keep playing.')+'</p>','Give up',()=>{if(!canAct())return;if(live){send({t:'give'});return}finish()})
 
 $('#homeLogo').onclick=e=>{
@@ -2528,6 +2616,7 @@ for(const n of [1,2]){
 $('#start').onclick=()=>{
  faces=picks.slice(0,2)
  const names=[1,2].map(n=>$('#name'+n).value.trim())
+ if(solo){names[1]='Computer';faces[1]=faces[0]===0?1:0}
  const blank=names.indexOf('')
  if(blank>=0){
   $('#hint').textContent='Player '+(blank+1)+', enter a name or choose Play as guest.'
@@ -2553,6 +2642,7 @@ function stopPeer(){
  const old=peer;peer=null;wire=null;old?.destroy()
 }
 function home(){
+ solo=false
  starter=0
  stopPeer();view('welcome');window.scrollTo(0,0)
  freshGame()
@@ -2611,7 +2701,16 @@ const categoryBox=document.createElement('div');categoryBox.id='gamePicker'
 $('.lineup').before(categoryBox)
 categoryBox.append($('#variants'),$('.choose'),$('#catDesc'),$('.cats'),$('#listenerNote'))
 $('#online').onclick=()=>{selection();$('#catHolder').append(categoryBox);lobby(true)}
-$('#local').onclick=()=>{$('.lineup').before(categoryBox);setup();view('setup');stageSetup(0)}
+function offlineSetup(againstBot){
+ solo=againstBot
+ $('#setup').classList.toggle('soloPlay',solo)
+ $('#setup .badge').textContent=solo?'Solo · Computer opponent':'2 players · One screen'
+ $('#setup h1').textContent=solo?'Play solo':'Who’s playing?'
+ $('#setup .copy p').textContent=solo?'Enter your name or play as a guest. The computer uses the same answer list.':'Enter your names or choose to play as a guest.'
+ $('.lineup').before(categoryBox);setup();view('setup');stageSetup(0)
+}
+$('#solo').onclick=()=>offlineSetup(true)
+$('#local').onclick=()=>offlineSetup(false)
 const international=document.createElement('p');international.id='intl'
  international.textContent='Other languages welcome! Sverige and Sweden count as one answer. For other scripts, follow the Latin spelling shown.'
  categoryBox.append(international)
@@ -2687,6 +2786,7 @@ function paintRules(readOnly){
  })
  $('#start').disabled=mode===1&&!rules.wheel.length
  $('.choose').dataset.mode=modes[mode][0]
+ $('#hint-vote').closest('.ruleLine').hidden=solo
  panel.hidden=false;panel.classList.toggle('watching',readOnly)
  $('#classicReset').hidden=readOnly
  const notes=[
@@ -2742,7 +2842,7 @@ function stageSetup(n){
 forward.onclick=()=>{
  if(!step){
  if(localSetup()){
-  for(const n of [1,2])if(!$('#name'+n).value.trim()){$('#hint').textContent='Player '+n+', enter a name or play as guest.';$('#name'+n).focus();return}
+  for(const n of (solo?[1]:[1,2]))if(!$('#name'+n).value.trim()){$('#hint').textContent='Player '+n+', enter a name or play as guest.';$('#name'+n).focus();return}
  }else if(!$('#anon').checked&&!$('#nickname').value.trim()){$('#nickname').focus();return net('Enter your name or choose Guest.')}
  }
  stageSetup(step+1)
@@ -2769,17 +2869,21 @@ function freeze(wait){
  $('#give').disabled=wait
 }
 function syncTurn(){
- const wait=!ended&&live&&(current()!==seat||!!pending)
+ const wait=botTurn()||(!ended&&live&&(current()!==seat||!!pending))
  freeze(wait);lifelineUI(wait)
+ if(solo&&!ended){
+  $('#notice').textContent=wait?'Computer is thinking…':'Your turn · Solo'
+  if(!wait)field.focus({preventScroll:true})
+ }
  if(live&&!ended){
   if(out[seat]){$('#notice').textContent='You’re out · Watching '+players[turn];return}
   $('#notice').textContent=pending?'Waiting for approval…':wait?'Waiting for '+players[current()]+'…':'Your turn · Online'
   if(!wait&&!ended)field.focus({preventScroll:true})
  }
 }
-function applyRemote(n,v,artist=''){
+function applyRemote(n,v,artist='',country=''){
  const k=lookup(n),id=database.get(k)
- recordAnswer({name:n,key:k,id,version:v,artist,end:letters(n).at(-1)})
+ recordAnswer({name:n,key:k,id,version:v,artist,country:category===4?country:'',end:letters(n).at(-1)})
 }
 let myName=''
 $('#connect').onclick=()=>{
