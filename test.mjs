@@ -69,3 +69,28 @@ test('Daily leaderboard filters stale and invalid scores and shares tied ranks',
   assert.deepEqual(rows.map(x=>x.rank),[1,1,3])
   assert.equal(rows[2].moves,6)
 })
+
+test('Category changes stay within the pool and exclude the current category',()=>{
+  const html=readFileSync('site/index.html','utf8')
+  const code=html.slice(html.indexOf('const allCategories27='),html.indexOf('function pick27('))
+  const options=new Function('rules','category','categories',code+';return [other27(),other27(true)]')
+  assert.deepEqual(options({pool:[1,3,7]},1),[[3,7],[3]])
+  assert.deepEqual(options({pool:[4]},4),[[],[]])
+  assert.deepEqual(options({pool:[0,1]},1),[[0],[]])
+  assert.deepEqual(options({},0,['a','b','c']),[[1,2],[]])
+})
+
+test('Surnames identify the same person without creating extra guesses for bands',()=>{
+  const html=readFileSync('site/index.html','utf8')
+  const code=html.slice(html.indexOf('let artistFirstNames27'),html.indexOf('function choose(i){'))
+  const add=new Function('cat','database','spellings','lookup','catalog',code+';surnameAliases27(cat)')
+  const lookup=s=>s.toUpperCase().replace(/[^A-Z]/g,'')
+  for(const [cat,full,short] of [[0,'Oleksandr Zinchenko','Zinchenko'],[1,'Robert Downey Jr.','Downey'],
+    [1,'Vanessa Kirby','Kirby'],[6,'Taylor Swift','Swift'],[7,'Kendrick Lamar','Lamar']]){
+    const names=cat>=6?[full,'Imagine Dragons','Wu-Tang Clan']:[full]
+    const db=new Map(names.map(n=>[lookup(n),lookup(n)]))
+    add(cat,db,new Map(names.map(n=>[lookup(n),n])),lookup,[[],['Vanessa Kirby']])
+    assert.equal(db.get(lookup(short)),lookup(full))
+    assert(!db.has('DRAGONS')&&!db.has('CLAN'))
+  }
+})

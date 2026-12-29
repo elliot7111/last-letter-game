@@ -883,6 +883,17 @@ dialog:has(#closet) #yes,dialog:has(#closet) #cancel{display:inline-block;width:
 @media(max-height:740px){#stage22 .avatar{width:100px}#closet #options22 .avatar{width:36px}}
 
 
+
+#poolTools27:not([hidden]),#switch27:not([hidden]),#rematchPool27:not([hidden]){display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
+#gamePicker:has(.cats[hidden]) #poolTools27,body #gamePicker .cats button[hidden]{display:none!important}
+#poolTools27 strong,#switch27 span{flex:1 1 160px;font-size:15px;text-align:left}
+#switch27{padding:9px 14px;background:var(--panel);border:2px solid var(--edge);border-radius:16px}
+body :is(#switch27,#poolTools27,#rematchPool27) button{padding:8px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--ui);color:var(--type);box-shadow:none;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+body #switch27 button,body :is(#rematchPool27,#switch27) button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+body #switch27 button[aria-pressed=true]{background:#bca6ff}
+#watchCategory{white-space:normal;overflow-wrap:anywhere}
+#rematchPool27{max-height:30vh;overflow:auto}
+
 #search26{min-width:0}
 .searchLine26{display:flex;gap:6px;align-items:center}
 #search26 input{font-size:16px;flex:1;min-width:0;padding:12px;background:var(--ui);color:var(--type);border-radius:12px;border:2px solid var(--line)}
@@ -3320,6 +3331,7 @@ var qrcode = function() {
 <div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="cat8" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M12 8a2 3 0 1 0 0-6 2 3 0 1 0 0 6M19 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M5 17Q12 4 19 17Q21 23 12 20Q3 23 5 17Z"/></svg>Animals</button><button id="cat9" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V8h7v13m0-16 9-3v19M7 12h1m-1 4h1m7-8h1m-1 4h1m-1 4h1"/></svg>Cities</button><button id="cat10" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/></svg>Brands</button><button id="cat11" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6Zm1 3v5m-2-2.5h4m5 1h.1m2-2h.1"/></svg>Video games</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, name a song or album for the vote.</p><div class="lineup"><div class="slot"><label for="name1">Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2">Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
 <p role="status" id="hint"></p><button class="play" id="start">Start game</button></div><div id="game" hidden><div id="roulette" role="status" hidden><div><h2 id="drawCaption"></h2><div id="rim"><div id="disc"></div></div><h2 id="drawResult"></h2><p id="drawDetail"></p></div></div>
 <div class="matchInfo" id="gameInfo" aria-live="polite"><div>Game mode<strong id="currentMode"></strong></div><div>Category<strong id="currentCategory"></strong></div></div>
+<div id="switch27" hidden aria-live="polite"></div>
 <div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
 <section>
 <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
@@ -3471,13 +3483,13 @@ const versions=new Map(JSON.parse($('#versions').textContent))
 const categories=["Footballers","Actors & actresses","Movies & series","Countries","Capital cities","Songs","Music artists","Rappers & rap groups"],items=['a footballer','an actor or actress','a movie or series','a country','a capital city','a song','a music artist or band','a rapper or rap group']
 const catNotes=[
  'Name a current or former footballer. Famous nicknames and surnames like Kanté count.',
- 'Name a film or TV actor from any country. Use their full name or stage name.',
+ 'Name a film or TV actor from any country. Full names, surnames and stage names count.',
  'Enter a movie or series title. Shared titles use the top-ranked version. Numbered sequels count together.',
  'Name a country. Common names and their aliases count as one answer.',
  'Name a national capital city. Use the city name alone, such as Tokyo.',
  'Enter a released song title. Shared titles use the top-ranked artist. Read number-only titles digit by digit.',
  'Name a solo artist or group with at least 50,000 monthly Spotify listeners.',
- 'Name a rapper or rap group with 50,000+ monthly Spotify listeners. Stage names and common aliases count.'
+ 'Name a rapper or rap group with 50,000+ monthly Spotify listeners. Stage names, surnames and common aliases count.'
 ]
 categories.push('Animals','Cities','Brands','Video games')
 items.push('an animal','a city','a brand','a video game')
@@ -3633,6 +3645,44 @@ function linkTranslations(i){
   }
  }
 }
+// Keep the played surname for the chain, but link it to the full identity for art and repeats.
+let artistFirstNames27
+function surnameAliases27(cat){
+ if(![0,1,6,7].includes(cat))return
+ const preferred=[
+  'Lionel Messi','Cristiano Ronaldo','Zlatan Ibrahimović','Oleksandr Zinchenko','N’Golo Kanté','Erling Haaland','Kylian Mbappé','Harry Kane','Jude Bellingham','Cole Palmer','Mohamed Salah','Virgil van Dijk','Kevin De Bruyne','Bruno Fernandes','Bukayo Saka','Luis Suárez','Luka Modrić','Robert Lewandowski','Antoine Griezmann','Lamine Yamal','Martin Ødegaard','David Beckham','Thierry Henry','Wayne Rooney','Sergio Ramos','Trent Alexander-Arnold','Andrés Iniesta','Karim Benzema','Son Heung-min','Alexis Sánchez',
+  'Tom Hanks','Leonardo DiCaprio','Brad Pitt','Tom Cruise','Denzel Washington','Meryl Streep','Julia Roberts','Margot Robbie','Jennifer Lawrence','Harrison Ford','Samuel L. Jackson','Ryan Gosling','Ryan Reynolds','Dwayne Johnson','Johnny Depp','Scarlett Johansson','Robert Downey Jr.','Robert De Niro','Al Pacino','Will Smith','Emma Stone','Emma Watson','Christian Bale','Matt Damon','Tom Holland','Morgan Freeman','Natalie Portman','Michael B. Jordan','Chris Evans','Chris Hemsworth','Anne Hathaway','Keanu Reeves','Angelina Jolie','Daniel Craig','Jack Nicholson','Robin Williams','Jim Carrey','Clint Eastwood','Jason Statham','Sydney Sweeney','Florence Pugh','Pedro Pascal','Timothée Chalamet','Benedict Cumberbatch','Arnold Schwarzenegger','Adam Sandler','Michael Fassbender','Jake Gyllenhaal','Cillian Murphy','Heath Ledger','Matthew McConaughey','Joaquin Phoenix','Chris Pratt','Ben Affleck','Matt LeBlanc','Jennifer Aniston','Hugh Jackman',
+  'Taylor Swift','Ariana Grande','Kendrick Lamar','Justin Bieber','Michael Jackson','Kanye West','Travis Scott','Ed Sheeran','Elvis Presley','Bruno Mars','Billie Eilish','Sabrina Carpenter','Harry Styles','Dua Lipa','Frank Ocean','Nicki Minaj','Post Malone','Katy Perry','Lady Gaga','Justin Timberlake','Lana Del Rey','Olivia Rodrigo','Bob Dylan','David Bowie','Elton John','Freddie Mercury','Paul McCartney','Snoop Dogg','Tupac Shakur','Tyler Okonma','Childish Gambino','J. Cole','Marshall Mathers','Biggie Smalls','Shawn Carter','Curtis Jackson','Andre Young','Aubrey Graham','Calvin Broadus','Donald Glover','Abel Tesfaye','Ludwig van Beethoven','Wolfgang Amadeus Mozart','Johann Sebastian Bach','Juice WRLD','Wiz Khalifa','Mac Miller','Dr. Dre'
+ ]
+ // Music lists mix bands and individuals. Use known given names as a signal.
+ if(cat>=6&&!artistFirstNames27){
+  artistFirstNames27=new Set()
+  for(const full of catalog[1]){
+   const space=full.indexOf(' ')
+   if(space>1)artistFirstNames27.add(lookup(full.slice(0,space)))
+  }
+ }
+ const used=new Set()
+ function add(full,priority=false){
+  const main=lookup(full),id=database.get(main)
+  if(!id||(!priority&&main!==id))return
+  const words=full.trim().replace(/\s+(?:Jr|Sr|II|III|IV)\.?$/i,'').split(/\s+/)
+  if(words.length<2||!words.every(w=>/^[\p{L}\p{M}’'.-]+$/u.test(w)))return
+  if(cat>=6&&!priority&&(!artistFirstNames27.has(lookup(words[0]))||/^(the|a|an|los|las|el|la|dj|mc|big|lil|young|black|red|blue|pink|one|two|three|all|new|my|of|no|imagine|twenty|arctic|maroon|green|linkin|foo|iron|fall|fleetwood|daft|panic|ice|run|wu-tang|beastie|public|deep|dire|led|little|bring|tame|pearl|system|dead|clean|major|simple|bad|boy|savage|massive|glass|smashing)\b/i.test(full)||/\b(and|or|of|feat|band|boys|girls|kids|brothers|sisters|crew|clan|gang|records|orchestra|club|project|group|collective|sound|music|studios|choir|kings|sounds|squad|trio|quartet|ensemble|banda|duo|inc|beats|world|team)\b/i.test(full)))return
+  let j=words.length-1
+  const last=j
+  while(j>1&&/^(van|von|de|di|da|dos|del|der|den|la|le|du|des|el|al|ter|ten)$/i.test(words[j-1]))j--
+  for(const name of new Set([words.slice(j).join(' '),words[last]])){
+   const k=lookup(name)
+   if(k.length<2||used.has(k)||k===main||(!priority&&database.has(k)))continue
+   if(database.has(k)&&database.get(k)!==k&&database.get(k)!==id)continue
+   if(cat>=6&&database.has(k)&&database.get(k)!==id)continue
+   used.add(k);database.set(k,id);spellings.set(k,name)
+  }
+ }
+ for(const name of preferred)add(name,true)
+ for(const name of [...spellings.values()])add(name)
+}
 function choose(i){
  $('#catDesc').textContent=catNotes[i]
  $('#cat'+category).setAttribute('aria-pressed','false')
@@ -3655,6 +3705,8 @@ function choose(i){
   }
  }
  linkTranslations(i)
+
+ surnameAliases27(i)
  $('#source').innerHTML=i?(sources[i]||sources[i-1])+' + selected entries':defaultSource
  if(i>=8)$('#source').innerHTML=['Animal names','<a href="https://www.geonames.org/">GeoNames</a> · selected city names (CC BY 4.0)','Brand names · <a href="https://simpleicons.org/">Simple Icons</a>','Game titles · <a href="https://www.kaggle.com/datasets/gregorut/videogamesales">Video Game Sales</a>'][i-8]
  if(i===1||i===2)$('#source').innerHTML+=' · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset">The Movies Dataset</a>'
@@ -3674,7 +3726,7 @@ function choose(i){
  field.placeholder='Enter '+items[i]
  field.setAttribute('aria-label',field.placeholder)
 }
-categories.forEach((c,i)=>$('#cat'+i).onclick=()=>{randomCategory=false;choose(i);selection();syncSetup()})
+categories.forEach((c,i)=>$('#cat'+i).onclick=()=>{if(auto27())return changePool27(i);randomCategory=false;choose(i);selection();syncSetup()})
 choose(0)
 function theme(dark){
  document.body.classList.toggle('dark',dark)
@@ -3687,19 +3739,69 @@ let dark=true
 try{dark=localStorage.getItem('lastLetterCandyTheme')!=='light'}catch{}
 theme(dark)
 $('#theme').onclick=()=>theme(!document.body.classList.contains('dark'))
+const allCategories27=()=>categories.map((_,i)=>i)
+function pool27(){
+ return Array.isArray(rules.pool)?rules.pool:allCategories27()
+}
+function other27(geo=false){
+ return pool27().filter(i=>i!==category&&(!geo||i===3||i===4))
+}
+function pick27(pool){
+ return pool[randomIndex(pool.length)]
+}
+function changePool27(i){
+ const chosen=pool27()
+ rules.pool=chosen.includes(i)?chosen.filter(n=>n!==i):[...chosen,i].sort((a,b)=>a-b)
+ selection();syncSetup()
+}
+function poolTools27(){
+ const tools=document.createElement('div')
+ tools.id='poolTools27'
+ tools.innerHTML='<strong></strong><button>All</button><button>Clear</button>'
+ $('.cats').before(tools)
+ tools.children[1].onclick=()=>{rules.pool=allCategories27();selection();syncSetup()}
+ tools.children[2].onclick=()=>{rules.pool=[];selection();syncSetup()}
+}
+function auto27(){return mode===1||randomCategory}
+function setupBlocked27(){
+ return (mode===1&&!rules.wheel.length)||(auto27()&&!pool27().length)
+}
+function rematchPool27(box,chosen,modeField,categoryField){
+ function paint(){
+  box.replaceChildren()
+  box.hidden=+modeField.value!==1&&+categoryField.value!==categories.length
+  $('#yes').disabled=!box.hidden&&!chosen.size
+  if(box.hidden)return
+  categories.forEach((name,i)=>{
+   const b=document.createElement('button');b.textContent=name
+   b.setAttribute('aria-pressed',String(chosen.has(i)))
+   b.onclick=()=>{if(chosen.has(i))chosen.delete(i);else chosen.add(i);paint()}
+   box.append(b)
+  })
+ }
+ modeField.addEventListener('change',paint)
+ categoryField.addEventListener('change',paint)
+ paint()
+}
 let randomCategory=false,opening=false,drawJob,rollJob
 function selection(){
  const auto=randomCategory||mode===1
  $('#randomCat').setAttribute('aria-pressed',String(auto))
+ $('#randomCat').hidden=mode===1
+ const tools=$('#poolTools27')
+ if(tools){
+  tools.hidden=!auto
+  tools.firstChild.textContent=(pool27().length?pool27().length+' of '+categories.length+' selected':'Select at least one category')+(mode===1?' · Tap to include or remove':' · Tap Random again to exit')
+ }
  categories.forEach((_,i)=>{
   const b=$('#cat'+i)
-  b.setAttribute('aria-pressed',String(!auto&&category===i))
-  b.disabled=mode===1
+  b.setAttribute('aria-pressed',String(auto?pool27().includes(i):category===i))
+  b.disabled=false
  })
  $('#listenerNote').hidden=auto||category!==6
- $('#catDesc').textContent=mode===1?'The wheel picks your starting category. Category swaps stay until the next swap.':auto?'Spin for one of twelve categories when the game begins.':catNotes[category]
+ $('#catDesc').textContent=mode===1?'The wheel picks your starting category. Category swaps stay until the next swap.':auto?'The wheel picks from your selected categories.':catNotes[category]
 }
-$('#randomCat').onclick=()=>{randomCategory=true;selection();syncSetup()}
+$('#randomCat').onclick=()=>{randomCategory=!randomCategory;selection();syncSetup()}
 function closeDraw(){
  preGame=false;$('#roulette').classList.remove('starting')
  clearTimeout(drawJob);clearInterval(rollJob);opening=false
@@ -3707,7 +3809,7 @@ function closeDraw(){
  for(const node of $('#game').children)node.inert=false
 }
 function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
- const count=effect?keys.length:categories.length
+ const slices=effect?keys:pool27(),count=slices.length
  closeDraw();opening=true
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const disc=$('#disc'),result=$('#drawResult')
@@ -3716,7 +3818,7 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
  const palette=['#ad91ff','#99e649','#ffac52','#ff829b','#78ddf0','#ffe07a','#bcafff','#ffacdf','#68e1aa']
  const colors=Array.from({length:count},(_,i)=>palette[i%palette.length])
  disc.style.background=count===1?colors[0]:'conic-gradient(from '+(-180/count)+'deg,'+colors.map((c,i)=>c+' '+i*360/count+'deg '+(i+1)*360/count+'deg').join(',')+')'
- ;(effect?keys:categories).forEach((n,i)=>{
+ ;slices.forEach((n,i)=>{
   const item=document.createElement('span')
   item.style.transform='rotate('+i*360/count+'deg)'
   if(effect){
@@ -3724,10 +3826,10 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
    label.textContent=['Speed','Swap','Lock','Wild','8+','KO','Luck','Reverse','Revive','Bomb','10+','Back','Bonus','Rush','Dark','Ban','Trip','×2','≤5','Mix','2nd','Dip'][n]
    if(count>10){label.textContent=wheelGlyph[n];label.style.fontSize='min(3vw,2vh,15px)'}
    item.append(label)
-  }else item.append($('#cat'+i+' svg').cloneNode(true))
+  }else item.append($('#cat'+n+' svg').cloneNode(true))
   disc.append(item)
  })
- const angle=1800-(effect?keys.indexOf(index):index)*360/count
+ const angle=1800-slices.indexOf(index)*360/count
  const upright=Array.from(disc.querySelectorAll('span > *')).map((el,i)=>{
  const start=-i*360/count,finish=start-angle
  el.style.transform='rotate('+finish+'deg)'
@@ -3782,7 +3884,7 @@ const classicRules=()=>({seconds:0,rounds:0,wheel:[0,1,2,3,4,5,6,7,8],hearts:1,u
 let rules={...classicRules(),seconds:60},cycleSeats=[],roundsLeft=0
 const modes=[
  ['Bomb','Pass it before it blows','A hidden 30–90 second fuse keeps burning. Pass the bomb with an answer or skip. Whoever holds it at zero loses.'],
- ['Chaos Wheel','Full-round twists','Spin for a category to start. Choose how often to spin after a full round. Category swaps stay until another swap. Turn effects last a full round. Revive can bring back one eliminated player.'],
+ ['Chaos Wheel','Full-round twists','Pick which categories can land to start. Choose how often to spin after a full round. Category swaps stay until another swap. Turn effects last a full round. Revive can bring back one eliminated player.'],
  ['Attack Cards','Two cards each','Arm an attack before you answer. It hits the next player. A Shield cancels an incoming attack.'],
  ['Blitz','Faster every 10 answers','The first 10 turns get 60 seconds each. Then each turn gets 30, 20, 15, 10 and finally 7 seconds.'],
  ['Classic','Original rules','No extra twists. Pick a timer or play untimed. Three misses trigger a 10-second limit.']
@@ -3840,7 +3942,14 @@ modes.forEach(([title,sub],i)=>{
  $('#modeGrid').append(btn)
 })
 selectMode(0)
+function cardTargets27(){
+ return (randomCategory?pool27():allCategories27()).filter(i=>i!==baseCat)
+}
 function deal(){
+ if(mode===2&&!cardTargets27().length){
+  const deck=[0,1,2,4]
+  return [deck.splice(randomIndex(4),1)[0],deck[randomIndex(3)]]
+ }
  const a=randomIndex(5),b=randomIndex(4)
  return [a,b>=a?b+1:b]
 }
@@ -3857,13 +3966,14 @@ function resetMode(){
 }
 function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
  nav25(false)
+ votes27=[];changedTurn27=-1
  roundStart24=Date.now();hostSnapshot24=null
  if(!live)roster24=[safeCard24(playerCard24()),null]
  else roster24=[safeCard24(roster24[0]),...guests.map(g=>safeCard24(g.card))]
  seed=key;matchActive=true;luckCooldown=0
  cycleSeats=players.map((_,i)=>i);roundsLeft=rules.rounds
  const auto=mode===1||randomCategory
- if(auto)choose(randomIndex(categories.length))
+ if(auto)choose(pick27(pool27()))
  baseCat=category
  out=players.map(()=>null);hands=players.map(()=>deal());hintUsed=players.map(()=>false);lives=players.map(()=>({skip:rules.uses,draw:rules.uses,hp:rules.hearts}))
  if(auto){
@@ -3937,6 +4047,8 @@ function revivable(){
 function applySpin(){
  const eligible=revivable()
  roundKeys=rules.wheel.filter(x=>{
+  if(x===1)return other27().length
+  if(x===16)return other27(true).length
   if(x===8)return eligible.length
   if(x===19)return remaining()>=3
   if(x===2)return lives.some((l,i)=>!out[i]&&(l.skip||l.draw))
@@ -3961,7 +4073,7 @@ function applySpin(){
  roundSeats=players.map((_,i)=>i).filter(i=>!out[i])
  swapLeft=roundSeats.length
  roundsLeft=rules.rounds;cycleSeats=roundSeats.slice()
- if(spin===1)choose((category+1+randomIndex(categories.length-1))%categories.length)
+ if(spin===1){votes27=[];choose(pick27(other27()))}
  if(spin===12){
   for(const i of roundSeats){lives[i].skip++;lives[i].draw++}
  }
@@ -3971,7 +4083,7 @@ function applySpin(){
   boost='Do not use '+forbidden+' anywhere in your answer.'
  }
  if(spin===16){
-  detour=category;choose(category===3?4:category===4?3:3+randomIndex(2))
+  votes27=[];detour=category;choose(pick27(other27(true)))
   boost=categories[category]+' for one round.'
  }
  if(spin===6){
@@ -4013,7 +4125,7 @@ function applyRoundLetter(){
  else if(entry.cat!==category)eventText='Switch to '+categories[category]+'. Start with '+requiredLetter+'.'
 }
 function endRound(){
- if(spin===16&&detour>=0){choose(detour);detour=-1}
+ if(spin===16&&detour>=0){votes27=[];choose(detour);detour=-1}
  if(spin===9){clearInterval(fuseJob);fuseEnd=fuseHeld=0}
  forbidden=''
  spin=-1;boost='';swapLeft=0;roundSeats=[]
@@ -4099,8 +4211,10 @@ function rematchDialog(){
  $('#sameRules').onclick=()=>{modal.close();replay()}
  $('#newRules').onclick=()=>{
   if(guest){modal.close();send({t:'again',change:true});$('#notice').textContent='Asked the host to change settings.';return}
-  ask('Rematch settings','<div id="againSettings"><label>Game mode<select id="againMode"></select></label><p id="againDesc"></p><label>Category<select id="againCat"></select></label></div>','Start rematch',()=>{
+  const chosen27=new Set(pool27())
+  ask('Rematch settings','<div id="againSettings"><label>Game mode<select id="againMode"></select></label><p id="againDesc"></p><label>Category<select id="againCat"></select></label><div id="rematchPool27"></div></div>','Start rematch',()=>{
    const m=Number($('#againMode').value),c=Number($('#againCat').value)
+   rules.pool=[...chosen27]
    replay({mode:m,cat:c})
   })
   modes.forEach(([n],i)=>$('#againMode').add(new Option(n,i)))
@@ -4116,6 +4230,7 @@ function rematchDialog(){
    $('#againCat').value=m===1?categories.length:chosen
   }
   $('#againMode').onchange=update;update()
+  rematchPool27($('#rematchPool27'),chosen27,$('#againMode'),$('#againCat'))
  }
 }
 
@@ -4182,7 +4297,7 @@ function cardAction(slot,value,remote=false){
  }else if(armed?.slot===slot)armed=null
  else{
   if(kind===1&&(typeof value!=='string'||!/^[A-Z]$/.test(value)))return
-  if(kind===3&&(!Number.isInteger(value)||!categories[value]||value===baseCat))return
+  if(kind===3&&(!Number.isInteger(value)||!cardTargets27().includes(value)))return
   armed={slot,value,kind}
  }
  
@@ -4193,16 +4308,72 @@ function cardAction(slot,value,remote=false){
 function showCard(slot){
  const kind=hands[turn][slot]
  if(kind===4||armed?.slot===slot){cardAction(slot);return}
- const options=kind===1?[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']:kind===3?categories.filter((_,i)=>i!==baseCat):[]
+ const options=kind===1?[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']:kind===3?cardTargets27().map(i=>categories[i]):[]
  const select=options.length?'<select id="cardChoice" aria-label="Choose target">'+options.map(v=>'<option>'+v+'</option>').join('')+'</select>':''
  ask(cards[kind][0],'<p>'+cards[kind][1]+'</p>'+select,'Arm card',()=>{
   const val=$('#cardChoice')?.value
   cardAction(slot,kind===3?categories.indexOf(val):val)
  })
 }
+// Category votes use a separate message so voting never interrupts another player's typing.
+let votes27=[],changedTurn27=-1
+function eligible27(){
+ return players.map((_,i)=>i).filter(i=>!out[i]&&(!solo||i===0))
+}
+function voteReady27(){
+ return mode===1&&!ended&&!opening&&!wheelPending&&!review&&matchActive&&changedTurn27!==turnNumber&&other27().length>0
+}
+function drawVote27(){
+ const box=$('#switch27')
+ box.hidden=mode!==1||ended||pool27().length<2
+ box.replaceChildren()
+ if(box.hidden)return
+ const active=eligible27(),needed=Math.floor(active.length/2)+1
+ const count=votes27.filter(i=>active.includes(i)).length
+ const label=document.createElement('span')
+ label.textContent=changedTurn27===turnNumber?'Category changed · '+categories[category]:solo?'Switch to another selected category':'Change category · '+count+'/'+needed+' votes'
+ box.append(label)
+ if(changedTurn27===turnNumber)return
+ for(const i of live?[seat]:active){
+  if(!active.includes(i))continue
+  const b=document.createElement('button'),voted=votes27.includes(i)
+  b.setAttribute('aria-pressed',String(voted))
+  b.disabled=wheelPending
+  b.textContent=solo?'Change category':(live?'':players[i]+' · ')+(voted?'Undo vote':'Vote to change')
+  b.onclick=()=>{
+   if(!voteReady27())return
+   if(live)send({t:'categoryVote',category,yes:!voted})
+   else vote27(i,!voted)
+  }
+  box.append(b)
+ }
+}
+function vote27(i,yes){
+ const active=eligible27()
+ if(!voteReady27()||!active.includes(i)||typeof yes!=='boolean'||yes===votes27.includes(i))return
+ votes27=votes27.filter(n=>n!==i&&active.includes(n))
+ if(yes)votes27.push(i)
+ if(votes27.length<=active.length/2){
+  drawVote27()
+  if(hostSnapshot24)hostSnapshot24.votes27=votes27
+  if(live)broadcast({t:'categoryTally',votes:votes27,category})
+  return
+ }
+ votes27=[];changedTurn27=turnNumber
+ if(spin===16){detour=-1;endRound()}
+ choose(pick27(other27()))
+ eventText='Vote passed · '+categories[category]
+ if(requiredLetter&&!possibleStart(requiredLetter)){
+  if(chain.length)applyRoundLetter()
+  else requiredLetter=''
+ }
+ if(modal.open)modal.close()
+ playFX(1);render()
+}
 function drawMode(){
  $('#currentMode').textContent=modes[mode][0]
  $('#currentCategory').textContent=categories[category]
+ drawVote27()
  const bar=$('#twist'),hand=$('#hand')
  bar.hidden=ended;hand.hidden=ended||mode!==2
  if(ended)return
@@ -4318,7 +4489,7 @@ function newClub(){
 const guestClub=newClub()
 try{Object.assign(guestClub,JSON.parse(localStorage.getItem('lastLetter.guestClub')||'{}'))}catch{}
 const club=()=>profile?.club||guestClub
-const titles24=['','Wildcard','Chain wizard','Night owl','Supernova','Legend']
+const titles24=['','Adept','Expert','Master','Grandmaster','Champion']
 const prices24=[0,10,20,30,40,50]
 const goals24=[
  ['First victory','Win a game',s=>s.wins>=1],
@@ -4772,6 +4943,7 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
   return
  }
  out[who]=why
+ votes27=[]
  if(who===seat)playFX(4)
  if(remaining()>1){
   if(who===turn){
@@ -4824,7 +4996,7 @@ function roomSettings(){
  roomMode.value=mode;roomCategory.value=auto?categories.length:category
  roomCategory.disabled=mode===1
  $('#watchMode').textContent=modes[mode][0]
- $('#watchCategory').textContent=auto?'Random':categories[category]
+ $('#watchCategory').textContent=auto?(pool27().map(i=>categories[i]).join(' · ')||'None selected'):categories[category]
  $('#roomRules').textContent=modes[mode][2]
  $('#roomTopic').hidden=hosting;$('#roomTopic').textContent=auto?'The wheel picks a category when the game starts.':catNotes[category]
 }
@@ -4851,7 +5023,7 @@ function roster(names){
    $('#members').append(div)
  })
  $('#hostStart').hidden=!hosting;const reconnecting=roster24.some(c=>c.offline)
- $('#hostStart').disabled=reconnecting||names.length<2||mode===1&&!rules.wheel.length
+ $('#hostStart').disabled=reconnecting||names.length<2||setupBlocked27()
  $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
  net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
@@ -4863,7 +5035,7 @@ function updateLobby(){
  guests.forEach((g,i)=>{g.seat=i+1;trySend(g.c,{t:'lobby',roster24,key:g.key,rules,names,faces,category,mode,randomCategory,seat:g.seat})})
 }
 $('#hostStart').onclick=()=>{
- if(!hosting||live||!guests.length||guests.some(g=>g.offline)||mode===1&&!rules.wheel.length)return
+ if(!hosting||live||!guests.length||guests.some(g=>g.offline)||setupBlocked27())return
  players=roomNames();live=true;seat=0;view('game');startMode()
 }
 function send(m){
@@ -4876,7 +5048,7 @@ function sendState(){
  if(opening||!hosting||!live)return
  serial++
  const now=performance.now()
- const snapshot={t:'state',roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
+ const snapshot={t:'state',randomCategory,votes27,changedTurn27,roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
   forbidden,secondAnswer,hideFor:Math.max(0,hideAt-now),clock:deadline?Math.max(1,deadline-now):0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):0,
   chain:chain.map(({art,...entry})=>entry)}
  hostSnapshot24=snapshot
@@ -4885,11 +5057,12 @@ function sendState(){
 function takeState(m){
  if(m.serial<=serial||ended)return
  roundStart24=m.roundStart24
+ randomCategory=!!m.randomCategory;votes27=m.votes27||[];changedTurn27=m.changedTurn27??-1
  roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}))
  const changed=m.turnNumber!==turnNumber
  wheelPending=!!m.wheelPending;turnNumber=m.turnNumber;cycleSeats=m.cycleSeats
  const prev=turn,oldLen=chain.length,oldField=field.value,wasLive=live,eliminated=!!out[seat],usedHint=hintUsed[seat]
- const continuing=wasLive&&prev===m.turn&&oldLen===m.chain.length&&!m.ended
+ const continuing=wasLive&&category===m.category&&prev===m.turn&&oldLen===m.chain.length&&!m.ended
  if(!continuing&&modal.open)modal.close()
  clearClock();clearInterval(fuseJob);fuseHeld=0;live=true;matchActive=true
  if(!continuing)pending=null
@@ -4970,6 +5143,7 @@ function command(from,m){
   return
  }
  if(opening||!live||ended||!m||typeof m!=='object'||out[from])return
+ if(m.t==='categoryVote'){if(m.category===category&&(from===0||m.serial===serial))vote27(from,m.yes);return}
  if(m.t==='emote'){
   if(react(from,m.index))broadcast({t:'emote',from,index:m.index})
   return
@@ -5011,6 +5185,7 @@ function command(from,m){
  }
 }
 function receive(m){
+ if(m?.t==='categoryTally'){if(live&&category===m.category&&!ended){votes27=m.votes;drawVote27()}return}
  if(m?.t==='ping'){trySend(wire,{t:'pong'});return}
  if(!m||typeof m!=='object')return
  if(m.t==='closed'||m.t==='full'){retry24=null;seatKey24='';lost(m.t==='full'?'Room full or game already started.':'The host closed the room.');return}
@@ -5167,6 +5342,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
 
 let hintUsed
 function freshGame(){
+ votes27=[];changedTurn27=-1
  wheelPending=false
  clearTimeout(turnCueJob);turnNumber=0;lastDrop=-Infinity
  bubbles.clear();$('.reactionStatus').textContent=''
@@ -5249,7 +5425,7 @@ function computerMove(){
    const slot=hands[1].findIndex(x=>x!=null&&x!==4)
    if(slot>=0){
     const kind=hands[1][slot]
-    const value=kind===1?'XZQ'[randomIndex(3)]:kind===3?(baseCat+1+randomIndex(categories.length-1))%categories.length:null
+    const value=kind===1?'XZQ'[randomIndex(3)]:kind===3?pick27(cardTargets27()):null
     cardAction(slot,value,true)
    }
   }
@@ -5698,6 +5874,7 @@ function unlisted(){
 
 }
 function ask(title,body,label,fn){
+ $('#yes').disabled=false
 $('#yes').hidden=false
 $('#question').textContent=title;$('#details').innerHTML=body;$('#yes').textContent=label;$('#cancel').hidden=!fn
 $('#yes').onclick=()=>{modal.close();if(fn)fn()};modal.showModal()
@@ -5746,6 +5923,7 @@ for(const n of [1,2]){
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();forward.click()}}
 }
 $('#start').onclick=()=>{
+ if(setupBlocked27())return
  faces=picks.slice(0,2)
  const names=[1,2].map(n=>$('#name'+n).value.trim())
  if(solo){names[1]='Computer';faces[1]=faces[0]===0?1:0}
@@ -5959,6 +6137,7 @@ facePicker($('.who'),2)
 const categoryBox=document.createElement('div');categoryBox.id='gamePicker'
 $('.lineup').before(categoryBox)
 categoryBox.append($('#variants'),$('.choose'),$('#catDesc'),$('.cats'),$('#listenerNote'))
+poolTools27();selection()
 $('#online').onclick=()=>{
  if(inRoom25()){view('lobby');window.scrollTo(0,0);return}
  selection();$('#catHolder').append(categoryBox);lobby(true)}
@@ -5979,7 +6158,7 @@ $('#local').onclick=()=>offlineSetup(false)
 const international=document.createElement('p');international.id='intl'
  international.textContent='Other languages welcome! Sverige and Sweden count as one answer. For other scripts, follow the Latin spelling shown.'
  categoryBox.append(international)
-const hints=['Past and present, nicknames too','Film and TV, worldwide','Original and translated titles','Countries in many languages','National capitals only','The title sets the next letter','50,000+ monthly Spotify listeners','Solo MCs and groups worldwide','Wild animals and pets','Worldwide, including capitals','Food, fashion, tech and more','Console, PC and mobile','Spin for a category']
+const hints=['Surnames and nicknames count','Full names or surnames','Original and translated titles','Countries in many languages','National capitals only','The title sets the next letter','50,000+ monthly Spotify listeners','Solo MCs and groups worldwide','Wild animals and pets','Worldwide, including capitals','Food, fashion, tech and more','Console, PC and mobile','Spin for a category']
 ;[...$('.cats').children].forEach((b,i)=>{
  const text=document.createElement('span'),sub=document.createElement('small')
  text.textContent=b.textContent.trim();sub.textContent=hints[i];text.append(sub)
@@ -6001,7 +6180,7 @@ function syncSetup(){
  if(localSetup())paintRules(false)
  else if(hosting&&!live&&!$('#waiting').hidden)updateLobby()
 }
-$('#classicReset').onclick=()=>{rules=classicRules();selectMode(4);syncSetup()}
+$('#classicReset').onclick=()=>{randomCategory=false;rules=classicRules();selectMode(4);syncSetup()}
 for(const [key,title,values,labels] of rows){
  const row=document.createElement('div')
  row.className='ruleLine'
@@ -6049,7 +6228,7 @@ function paintRules(readOnly){
   b.setAttribute('aria-pressed',String(rules.wheel.includes(i)))
   b.disabled=readOnly
  })
- $('#start').disabled=mode===1&&!rules.wheel.length
+ $('#start').disabled=setupBlocked27()
  $('.choose').dataset.mode=modes[mode][0]
  $('#hint-vote').closest('.ruleLine').hidden=solo
  panel.hidden=false;panel.classList.toggle('watching',readOnly)
