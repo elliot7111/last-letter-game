@@ -5089,7 +5089,28 @@ $('#list').prepend(row)
 field.value=''
 showPictures();syncTurn();sendState()
 }
-// Adjacent swapped letters count as one edit. Reuse rows across candidates.
+// Compare normalized names without generating a list of possible answers.
+function oneFootballEdit(a,b){
+ if(Math.abs(a.length-b.length)>1)return false
+ if(a.length>b.length)[a,b]=[b,a]
+ let i=0
+ while(i<a.length&&a[i]===b[i])i++
+ if(a.length<b.length)return a.slice(i)===b.slice(i+1)
+ if(i===a.length)return false
+ return a.slice(i+1)===b.slice(i+1)||
+  (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+}
+function footballKey(key,names){
+ if(names.has(key)||key.length<6||!/^\p{Lu}+$/u.test(key))return key
+ let match
+ for(const candidate of names.keys()){
+  if(candidate.length<6||!oneFootballEdit(key,candidate))continue
+  // Even a used player counts toward ambiguity. Never guess between two names.
+  if(match)return key
+  match=candidate
+ }
+ return match||key
+}
 $('form').onsubmit=async e=>{
 e.preventDefault()
 if(ended){home();return}
@@ -5098,6 +5119,13 @@ resetFeedback()
 let name=field.value.trim().replace(/\s+/g,' '),key=lookup(name),required=requiredLetter
 function error(msg){if(suddenLoss())return;$('#notice').textContent=msg;field.select()}
 if(!name)return
+if(category===0){
+ const corrected=footballKey(key,database)
+ if(corrected!==key){
+  key=corrected
+  name=spellings.get(key)
+ }
+}
 if(limited(name))return error(limited(name))
 if(!letters(name))return error('Include at least one letter.')
 

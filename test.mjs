@@ -45,3 +45,16 @@ test('Daily Links has a single six-tile solution for every day in a year',()=>{
     assert.deepEqual(solutions,[path])
   }
 })
+test('Football autocorrect accepts only a unique single edit',()=>{
+  const html=readFileSync('site/index.html','utf8')
+  const code=html.slice(html.indexOf('function oneFootballEdit('),html.indexOf("$('form').onsubmit="))
+  const check=new Function(code+';return footballKey')()
+  const original='OLEKSANDRZINCHENKO'
+  const names=new Set([original,'RONALDO','RIVALDO','MESSI','KANTE','HAALAND','HAALEND'])
+  for(const typo of ['OLEKSANDERZINCHENKO','OLEKSANDZINCHENKO','OLEKSANDRZINCHENKOX','OLEKSANDRZINCHENK','OLEKSANDRZINCHNEKO','OLEKSANDRZINCHENKA']){
+    assert.equal(check(typo,names),original)
+  }
+  for(const input of ['HAALAND','HAALIND','MESS','KANTER','RANDOM','OLEKSANDERZINCHENKA']){
+    assert.equal(check(input,names),input)
+  }
+})
