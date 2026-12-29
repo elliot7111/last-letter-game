@@ -882,6 +882,14 @@ dialog:has(#closet) #yes,dialog:has(#closet) #cancel{display:inline-block;width:
 #closet #options22,#closet #tabs22,#closet #swatches22{gap:6px}
 @media(max-height:740px){#stage22 .avatar{width:100px}#closet #options22 .avatar{width:36px}}
 
+
+#search26{min-width:0}
+.searchLine26{display:flex;gap:6px;align-items:center}
+#search26 input{font-size:16px;flex:1;min-width:0;padding:12px;background:var(--ui);color:var(--type);border-radius:12px;border:2px solid var(--line)}
+#search26 input::placeholder{color:var(--muted)}
+.searchLine26 button{color:#181534;background:#a7f34a;border:2px solid var(--edge);border-radius:12px;padding:12px}
+#search26 small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin:6px 0}
+#search26 .stat24{margin:6px 0}
 #welcome #clubOpen{display:block;margin:0 auto 15px;background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:15px;box-shadow:0 3px var(--edge);padding:11px 16px;font-size:15px}
 #club24,.rows24{display:grid;gap:8px;min-width:0}
 .rows24{margin:12px 0;max-height:53dvh;overflow:auto;text-align:left}
@@ -4336,6 +4344,123 @@ function line24(parent,main,detail='',action='',fn){
  if(action){const b=document.createElement('button');b.textContent=action;b.disabled=!fn;b.onclick=fn;row.append(b)}
  return row
 }
+// The public directory is optional. Only public handles, random IDs and relationships are shared.
+const directory26={"key":"sb_publishable_JSyRVvlE836uAZuuexL3-A_J4iwkwku","url":"https://aqqkgkzkhoflmowhcvwj.supabase.co"}
+async function request26(s,action,value=''){
+ const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_directory',{
+  method:'POST',headers:{apikey:directory26.key,'Content-Type':'application/json'},
+  body:JSON.stringify({actor:s.id,ticket:s.ticket,action,value}),signal:AbortSignal.timeout(10000)
+ })
+ if(!r.ok)throw Error('Directory unavailable')
+ return r.json()
+}
+function applyHandle26(){
+ const field=$('#nickname')
+ field.readOnly=!!profile?.club?.handle
+ if(field.readOnly)field.value=profile.club.handle
+}
+let incoming26=false
+function alert26(on){
+ incoming26=on
+ $('#friends25').classList.toggle('pending25',on||inRoom25()&&roster24.some(c=>requests24.has(c?.id)))
+}
+async function pending26(){
+ const s=profile?.club
+ if(!s?.handle||document.hidden||live||modal.open)return
+ try{
+  const result=await request26(s,'list')
+  if(s===profile?.club&&result.players&&!modal.open)alert26(result.players.some(x=>x.status==='received'))
+ }catch{}
+}
+setInterval(pending26,60000)
+function playerSearch26(rows){
+ const owner=profile,s=club()
+ const remote=!!directory26
+ const wrap=document.createElement('div')
+ wrap.id='search26'
+ wrap.innerHTML='<div class="searchLine26"><input type="search" maxlength="18" autocomplete="off" aria-label="Player search"><button>Search</button></div><small role="status"></small><div class="matches26"></div>'
+ rows.prepend(wrap)
+ const input=wrap.querySelector('input'),go=wrap.querySelector('button'),status=wrap.querySelector('small'),list=wrap.querySelector('.matches26')
+ function contacts(q=''){
+  list.replaceChildren()
+  const inLobby=inRoom25()?roster24:[]
+
+  inLobby.forEach((card,i)=>{
+   if(!card?.id||card.id===s.id||!lobbyNames24[i].toLowerCase().includes(q))return
+   if(requests24.has(card.id)||s.contacts.some(x=>x.id===card.id&&x.friend))return
+   const row=line24(list,lobbyNames24[i],'In your lobby')
+   friendButton24(row,i)
+  })
+  for(const x of [...s.contacts].sort((a,b)=>Number(b.friend)-Number(a.friend))){
+   if(x.remote||!x.name.toLowerCase().includes(q))continue
+   const record=count24(x.w,'win')+' · '+x.l+(x.l===1?' loss':' losses')
+   line24(list,(x.friend?'★ ':'')+x.name,record+(x.friend?' · Friend':' · Rival'),x.friend?'Remove':'',()=>{x.friend=false;persist20();openClub(2)})
+  }
+  if(!list.children.length)line24(list,q?'No match here':'Find your friends','Join a lobby together to add a player. You can also search your friends and rivals.')
+ }
+ function setup(){
+  if(!remote){input.placeholder='Lobby, friends and rivals';contacts();return}
+  if(!s.handle){
+   input.placeholder='Choose a public username';input.value=owner.name;go.textContent='Claim'
+   status.textContent='Choose a unique, searchable username. Only your public name will be shown. Save a new backup after claiming.'
+   contacts()
+  }else{
+   input.placeholder='Search players';input.value='';go.textContent='Search'
+   status.textContent='Your username · @'+s.handle
+  }
+ }
+ let seq=0
+ async function run(action,value=''){
+  const n=++seq
+  if(!remote){contacts(input.value.trim().toLowerCase());return}
+  if(action==='search'&&value.length<2){status.textContent='Enter at least two characters.';return}
+  go.disabled=true;status.textContent='Connecting…'
+  try{
+   if(!s.ticket){s.ticket=token24()+token24();persist20();await writes20}
+   if(profile!==owner||vault20.failed)throw Error()
+   const result=await request26(s,action,value)
+   if(n!==seq||profile!==owner)return
+   if(result.error){status.textContent=result.error;return}
+   s.handle=result.handle;applyHandle26();home20()
+   if(action!=='search'){
+    alert26(result.players.some(p=>p.status==='received'))
+    const accepted=result.players.filter(p=>p.status==='friend')
+    for(const c of s.contacts)if(c.remote&&!accepted.some(x=>x.id===c.id)){c.friend=false;c.remote=false}
+    for(const p of accepted){
+     const x=rival24(p.id,p.name);x.friend=true;x.remote=true
+    }
+    unlock24();persist20();updateClub()
+   }
+   if(action!=='search'){const pending=input.value;setup();if(action==='list')input.value=pending}else status.textContent='Search results'
+   if(action==='claim')status.textContent='@'+s.handle+' is yours. Download a new backup from Profile.'
+   list.replaceChildren()
+   for(const p of result.players){
+    const c=s.contacts.find(x=>x.id===p.id)
+    const details=p.status==='friend'?'Friends · '+(c?.w||0)+' W / '+(c?.l||0)+' L':p.status==='received'?'Incoming request':p.status==='sent'?'Request sent':'Player'
+    const label={friend:'Remove',received:'Accept',sent:'Cancel',available:'Add friend'}[p.status]
+    const row=line24(list,'@'+p.name,details,label,()=>run(p.status==='available'?'request':p.status==='received'?'accept':'remove',p.id))
+    if(p.status==='received'){
+     const decline=document.createElement('button');decline.textContent='Decline';decline.onclick=()=>run('remove',p.id);row.append(decline)
+    }
+   }
+   if(action==='search'&&!result.players.length)line24(list,'No matches','Try another username.')
+   if(action!=='search'){
+    const saved=document.createElement('div');list.append(saved)
+
+    for(const c of s.contacts.filter(c=>!c.remote)){
+     line24(saved,(c.friend?'★ ':'')+c.name,(c.friend?'Lobby friend':'Rival')+' · '+c.w+' W / '+c.l+' L',c.friend?'Remove':'',()=>{c.friend=false;persist20();openClub(2)})
+    }
+   }
+  }catch{if(n===seq){status.textContent='Player directory unavailable. Try again shortly.';contacts()}}
+  finally{if(n===seq)go.disabled=false}
+ }
+ setup()
+ go.onclick=()=>run(!s.handle?'claim':input.value.trim()?'search':'list',input.value.trim())
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}}
+ input.oninput=()=>{if(!remote)contacts(input.value.trim().toLowerCase());else if(s.handle&&!input.value)run('list')}
+ if(remote&&s.handle)run('list')
+}
+
 function openClub(tab=0){
  const s=club()
  ask('Player club','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
@@ -4367,11 +4492,8 @@ function openClub(tab=0){
    if(!requests24.has(card?.id))return
    line24(rows,lobbyNames24[i],'Friend request · Open the lobby to decline','Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24);openClub(2)})
   })
-  line24(rows,'Friends & rivalries','Invite someone to an online room and press Add friend by their name. Head-to-head records count completed one-on-one games between accounts.')
-  if(profile)for(const x of [...s.contacts].sort((a,b)=>Number(b.friend)-Number(a.friend))){
-   line24(rows,(x.friend?'★ ':'')+x.name,count24(x.w,'win')+' · '+x.l+(x.l===1?' loss':' losses')+(x.friend?' · Friend':' · Rival'),x.friend?'Remove':'',()=>{x.friend=false;persist20();openClub(2)})
-  }
-  if(profile&&!s.contacts.length)line24(rows,'No rivals yet','Play your first online duel to get started.')
+  line24(rows,'Friends & rivalries','Search by username or add friends in a lobby. Open Friends to refresh requests and head-to-head records.')
+  if(profile)playerSearch26(rows)
  }
 }
 $('#clubOpen').onclick=()=>openClub()
@@ -5591,7 +5713,7 @@ function nav25(inRoom){
  b.querySelector('span').firstChild.textContent=inRoom?'Return to lobby':'Online'
  b.querySelector('small').textContent=inRoom?roomCode+' · '+lobbyNames24.length+'/8 players':'Create or join · 2–8 players'
  b.setAttribute('aria-label',inRoom?'Return to lobby':'Online')
- $('#friends25').classList.toggle('pending25',inRoom&&roster24.some(c=>requests24.has(c?.id)))
+ $('#friends25').classList.toggle('pending25',incoming26||inRoom&&roster24.some(c=>requests24.has(c?.id)))
 }
 function roomMenu25(){
  view('welcome');nav25(true);window.scrollTo(0,0)
@@ -6193,6 +6315,7 @@ function useProfile20(p,v){
  if($('#name1').disabled)$('#guest1').click()
  $('#anon').checked=false;$('#nickname').disabled=false
  $('#name1').value=$('#nickname').value=p?.name||''
+ applyHandle26();alert26(false);setTimeout(pending26,400)
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }
@@ -6206,6 +6329,7 @@ function account20(create=false,backup=null){
  }
  if(profile){
   ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Customize avatar</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
+  if(profile.club.handle)$('#question').textContent='@'+profile.club.handle
   $('#edit20').onclick=()=>wardrobe22(profile.face,j=>{saveFace(0,j);account20()})
   $('#logout20').onclick=async()=>{await writes20;await remember22(null);modal.close();useProfile20(null,null)}
   $('#export20').onclick=async()=>{
@@ -6220,6 +6344,7 @@ function account20(create=false,backup=null){
  const title=backup?'Restore backup':create?'Create account':'Sign in'
  ask(title,'<div class="accountBox"><p>Saved in this browser only. Use a backup to switch devices. Passwords cannot be recovered.</p><label>Player name<input id="user20" autocomplete="username" maxlength="18" placeholder="2–18 letters, spaces or numbers"></label><label>Password<input id="pass20" type="password" maxlength="128" autocomplete="'+(create?'new':'current')+'-password" placeholder="At least 8 characters"></label><label id="trust22"><input type="checkbox" checked id="keep22">Keep me signed in on this device</label><small id="msg20" role="alert"></small><button id="submit20">'+title+'</button><button id="switch20">'+(create||backup?'Back to sign in':'Create account')+'</button><label class="upload20">Import backup<input type="file" id="import20" accept=".json"></label></div>','Close')
  const err=$('#msg20'),submit=$('#submit20')
+ if(create)$('#details .accountBox p').textContent='Your unique username will be searchable. Your password and progress stay in this browser. Download a backup to keep access on another device.'
  $('#switch20').onclick=()=>account20(!create&&!backup)
  $('#import20').onchange=async e=>{
   const file=e.target.files[0];if(!file)return
@@ -6240,7 +6365,23 @@ function account20(create=false,backup=null){
    const p=create?{name,face:0,daily:{},results:[]}:await unlock22(key,raw)
    if(!validFace(p.face)||!Array.isArray(p.results)||!p.daily||typeof p.daily!=='object'||!backup&&vaultId(p.name)!==id)throw Error()
    if(!modal.open||!submit.isConnected)return
+   if(create){
+    p.club=newClub();p.club.ticket=token24()+token24()
+    await store20(v,JSON.stringify(p))
+    let result
+    try{result=await request26(p.club,'claim',name)}
+    catch{
+     err.textContent='Local account saved. Sign in and open Friends to finish reserving your username.'
+     return
+    }
+    if(result.error){
+     if(localStorage.getItem(id)===v.previous)localStorage.removeItem(id)
+     err.textContent=result.error;return
+    }
+    p.club.handle=result.handle
+   }
    if(create||backup){p.name=name;await store20(v,JSON.stringify(p))}
+   if(!modal.open||!submit.isConnected)return
    let failed=false
    try{await remember22(keep?v:null)}catch{failed=true}
    useProfile20(p,v);modal.close()
@@ -6299,7 +6440,7 @@ function home20(){
  const d=todayIndex(),stats=profile?.daily||guestDaily
  const account=$('#account20')
  account.innerHTML=(profile?iconFace(profile.face):'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>')+'<span></span>'
- account.querySelector('span').textContent=profile?profile.name:'Profile'
+ account.querySelector('span').textContent=profile?.club?.handle||profile?.name||'Profile'
  account.title=profile?'Profile · '+profile.name:'Profile · Sign in or create account'
  account.setAttribute('aria-label',account.title)
  $('#today20').textContent=stats.day===d&&stats.done?'Solved · '+stats.streak+' day streak':'Six links, three decoys'
