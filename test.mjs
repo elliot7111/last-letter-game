@@ -21,23 +21,6 @@ test('Public routes and game controls', {timeout:15000},async t=>{
   const html=await response.text()
   for (const id of ['local','online','rematch','game','roulette','pressure']) assert.ok(html.includes('id="'+id+'"'))
   assert.equal((await fetch(root+'/.env')).status,404)
-  const daily=root+'/api/daily'
-  const day=Math.floor(Date.now()/86400000)
-  const generator=html.slice(html.indexOf('const dailyBank='),html.indexOf('function home20('))
-  const route=new Function(generator+';return puzzle20')()(day).path
-  const submit=score=>fetch(daily,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(score)})
-  const entry={id:'a'.repeat(32),name:'Tester',moves:6,hints:1,route,day}
-  for(const bad of [{moves:5},{day:day-1},{route:[]},{name:'<em>'},{hints:-1}]){
-    assert.equal((await submit({...entry,...bad})).status,400)
-  }
-  await submit(entry)
-  await submit(entry)
-  await submit({...entry,id:'b'.repeat(32),name:'Second',hints:0,moves:8})
-  await submit({...entry,id:'c'.repeat(32),name:'Third',hints:0,moves:8})
-  const board=await (await fetch(daily)).json()
-  assert.equal(board.total,3)
-  assert.deepEqual(board.rows.map(r=>r.rank),[1,1,3])
-  assert.deepEqual(board.rows[2],{name:'Tester',moves:6,hints:1,rank:3})
 })
 
 test('Daily Links has a single six-tile solution for every day in a year',()=>{
@@ -74,4 +57,15 @@ test('Football autocorrect accepts only a unique single edit',()=>{
   for(const input of ['HAALAND','HAALIND','MESS','KANTER','RANDOM','OLEKSANDERZINCHENKA']){
     assert.equal(check(input,names),input)
   }
+})
+
+test('Daily leaderboard filters stale and invalid scores and shares tied ranks',()=>{
+  const html=readFileSync('site/index.html','utf8')
+  const code=html.slice(html.indexOf('function safeScore24'),html.indexOf('function rememberScores24'))
+  const rank=new Function('const todayIndex=()=>23;'+code+';return ranks24')()
+  const entry={day:23,moves:6,hints:1}
+  const rows=rank([entry,{...entry,day:22},{...entry,moves:5},{...entry,hints:-1},
+    {...entry,hints:0,moves:8},{...entry,hints:0,moves:8}])
+  assert.deepEqual(rows.map(x=>x.rank),[1,1,3])
+  assert.equal(rows[2].moves,6)
 })

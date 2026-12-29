@@ -935,7 +935,7 @@ dialog:has(#closet) #yes,dialog:has(#closet) #cancel{display:inline-block;width:
 #puzzle20 button:disabled{opacity:.36;cursor:default}
 .tools20{margin-top:12px}
 #qr20{display:block;margin:10px auto;width:min(100%,290px);image-rendering:pixelated;border-radius:14px}
-#inviteActions #qrOpen{background:var(--panel);color:var(--type)}
+#inviteActions #lobbyBoard24,#inviteActions #qrOpen{background:var(--panel);color:var(--type)}
 @media(max-width:720px){#welcome #daily20{max-width:410px;font-size:19px;padding:13px}#daily20 small{font-size:13px}#welcome .foot20 button{padding:9px;font-size:14px}.path20 span,#puzzle20 .tiles20 button{font-size:13px}.path20 span{padding:4px;gap:3px}}
 
 #roomAccount{display:block;color:var(--type);background:transparent;text-decoration:underline;margin:-15px auto 16px;font-size:15px}
@@ -3267,7 +3267,7 @@ var qrcode = function() {
 <button type="button" id="roomAccount">Sign in</button><div id="catHolder"></div>
 <input id="code" maxlength="10" placeholder="Room code" aria-label="Room code" autocomplete="off" hidden>
 <button class="play" id="connect">Create room</button></div>
-<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><div id="inviteActions"><button id="copyCode">Copy code</button><button id="copyInvite"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M13 6l2-2a5 5 0 017 7l-4 4a5 5 0 01-7 0M11 18l-2 2a5 5 0 01-7-7l4-4a5 5 0 017 0"/></svg><span>Copy invite link</span></button><button id="qrOpen">QR code</button></div><input hidden id="inviteText" aria-label="Room invite link" readonly><div class="matchInfo" id="roomInfo" aria-live="polite">
+<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><div id="inviteActions"><button id="lobbyBoard24">Daily scores</button><button id="copyCode">Copy code</button><button id="copyInvite"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M13 6l2-2a5 5 0 017 7l-4 4a5 5 0 01-7 0M11 18l-2 2a5 5 0 01-7-7l4-4a5 5 0 017 0"/></svg><span>Copy invite link</span></button><button id="qrOpen">QR code</button></div><input hidden id="inviteText" aria-label="Room invite link" readonly><div class="matchInfo" id="roomInfo" aria-live="polite">
  <div><label for="roomMode">Game mode</label><select id="roomMode"></select><strong id="watchMode"></strong></div>
  <div><label for="roomCategory">Category</label><select id="roomCategory"></select><strong id="watchCategory"></strong></div>
 </div>
@@ -4355,10 +4355,10 @@ function rival24(id,name){
 let roster24=[],roundStart24=0,answerStart24=0,latest24=null
 function playerCard24(){
  const s=club()
- return {id:profile&&!$('#anon').checked?s.id:'',title:s.title,run:s.run}
+ return {id:profile&&!$('#anon').checked?s.id:'',score:profile?.daily.shared&&profile.daily.done&&!$('#anon').checked?safeScore24(profile.daily):null,title:s.title,run:s.run}
 }
 function safeCard24(c){
- return {id:validId24(c?.id)?c.id:'',title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
+ return {id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
 }
 function tag24(i){
  const c=roster24[i]
@@ -4443,31 +4443,47 @@ function recap24(r){
 }
 let lastGame24
 $('#recapOpen').onclick=()=>recap24(lastGame24)
-async function showBoard24(post=false){
- const s=profile?.daily||guestDaily,day=todayIndex()
- ask('Daily leaderboard','<div id="board24" class="rows24"></div>','Back to puzzle',openDaily20)
- const box=$('#board24')
- line24(box,'Top 100 · Today UTC','Fewest hints, then fewest picks. Ties share a rank. The board resets daily and may clear on server restarts.')
- if(location.protocol==='file:'){line24(box,'Online only','Open the live website to see the leaderboard.');return}
- if(s.done&&s.day===day&&profile&&!post)line24(box,'Post as '+profile.name+'?','Your player name, hints and picks will be public.','Post score',()=>showBoard24(true))
- else if(!profile)line24(box,'Guest mode','Sign in before solving to post your result.')
- const status=line24(box,'Loading…')
- try{
-  let options={}
-  if(post){
-   if(!profile||s.day!==day||!s.done)throw Error()
-   s.postId??=token24();persist20()
-   options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:profile.name,id:s.postId,day,hints:s.hints,moves:s.moves,route:s.route})}
-  }
-  const resp=await fetch('/api/daily',options)
-  if(!resp.ok)throw Error()
-  const data=await resp.json()
-  status.remove()
-  line24(box,(post?'Score posted · ':'')+count24(data.total,'player'),data.total?'':'Be the first to post a solve.')
-  for(const x of data.rows)line24(box,'#'+x.rank+'  '+x.name,x.hints+' hints · '+x.moves+' picks')
- }catch{status.textContent='Leaderboard unavailable. Try again shortly.'}
+function safeScore24(s){
+ if(s?.day!==todayIndex()||!Number.isInteger(s.moves)||s.moves<6||s.moves>9999||!Number.isInteger(s.hints)||s.hints<0||s.hints>9999)return null
+ return {day:s.day,hints:s.hints,moves:s.moves}
 }
-
+function ranks24(scores){
+ const today=scores.filter(s=>safeScore24(s)).sort((a,b)=>a.hints-b.hints||a.moves-b.moves)
+ let rank=0
+ return today.map((x,i)=>{
+  if(!i||x.moves!==today[i-1].moves||x.hints!==today[i-1].hints)rank=i+1
+  return {...x,rank}
+ })
+}
+function rememberScores24(names){
+ if(!profile)return
+ const s=club(),rows=(s.board||[]).filter(x=>x.day===todayIndex())
+ for(const [i,c] of roster24.entries()){
+  if(!c?.id||c.id===s.id||!safeScore24(c.score)||rows.some(x=>x.id===c.id))continue
+  rows.push({...safeScore24(c.score),id:c.id,name:String(names[i]).slice(0,28)})
+ }
+ if(rows.length!==(s.board||[]).length||rows[0]?.day!==s.board?.[0]?.day){s.board=rows.slice(-100);persist20()}
+}
+function showBoard24(room=false){
+ const s=profile?.daily||guestDaily,day=todayIndex()
+ ask('Daily leaderboard','<div id="board24" class="rows24"></div>',room?'Close':'Back to puzzle',room?undefined:openDaily20)
+ const box=$('#board24')
+ line24(box,'Today · Lobby players','Fewest hints, then fewest picks. Ties share a rank. Join a room together to exchange results. Resets at midnight UTC.')
+ if(s.done&&s.day===day&&profile&&!room){
+  line24(box,s.shared?'Sharing today’s result':'Share today’s result?','Future lobbies can see your room name, hints and picks. Previous copies stay until reset.',s.shared?'Stop sharing':'Share in rooms',()=>{
+   s.shared=!s.shared;persist20();showBoard24()
+  })
+ }else if(!profile)line24(box,'Guest mode','Sign in before solving to share your result.')
+ const scores=[...(club().board||[])]
+ if(s.done&&s.day===day)scores.push({...safeScore24(s),name:'You',id:club().id})
+ for(const [i,c] of (room?roster24:[]).entries()){
+  if(c?.id&&safeScore24(c.score)&&!scores.some(x=>x.id===c.id))scores.push({...safeScore24(c.score),name:lobbyNames24[i],id:c.id})
+ }
+ const rows=ranks24(scores)
+ if(!rows.length)line24(box,'No results yet','Solve Daily Links or join a room with a player who shared their result.')
+ for(const x of rows)line24(box,'#'+x.rank+'  '+x.name+(club().contacts.some(c=>c.id===x.id&&c.friend)?' ★':''),count24(x.hints,'hint')+' · '+count24(x.moves,'pick'))
+}
+$('#lobbyBoard24').onclick=()=>showBoard24(true)
 const count24=(n,word)=>n+' '+word+(n===1?'':'s')
 let seatKey24='',retry24=null,retryJob24,hostSnapshot24=null
 const resumeKey24='lastLetter.rejoin24'
@@ -4637,7 +4653,7 @@ function roomSettings(){
  $('#roomTopic').hidden=hosting;$('#roomTopic').textContent=auto?'The wheel picks a category when the game starts.':catNotes[category]
 }
 function roster(names){
- lobbyNames24=names
+ lobbyNames24=names;rememberScores24(names)
  $('#lobby h2').textContent='Game lobby'
  roomSettings()
  clearTimeout(timeoutId)
@@ -4816,7 +4832,7 @@ function receive(m){
  if(m.t==='lostLife'&&live){lifeDrop();return}
   if(m.t==='friend'&&!live){friendReceive(m);return}
  if(m.t==='lobby'&&!live){roster24=m.roster24.map(safeCard24);seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
- if((m.t==='countIn'||m.t==='drawStart')&&modal.open&&$('#qr20'))modal.close()
+ if((m.t==='countIn'||m.t==='drawStart')&&modal.open&&($('#qr20')||$('#board24')))modal.close()
  if(m.t==='countIn'&&!ended){
   players=m.players;turn=m.turn;mode=m.mode
   if(category!==m.category)choose(m.category)
@@ -6160,7 +6176,7 @@ function openDaily20(){
  const {tiles,start,end,path}=puzzle20(day),s=profile?.daily||guestDaily
  if(s.day!==day){
   if(s.last!==day-1||!s.streak)s.streak=0
-  Object.assign(s,{day,postId:null,route:[],hints:0,done:false,moves:0})
+  Object.assign(s,{day,shared:false,route:[],hints:0,done:false,moves:0})
  }
  const route=s.route
  ask('Daily Links','<div id="puzzle20"></div>','Close')
