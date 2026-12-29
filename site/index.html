@@ -851,6 +851,37 @@ svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
 <style>
 #daily20,.foot20,.foot20 button,.accountBox button,.tools20,.upload20{display:flex;align-items:center;justify-content:center;gap:12px}
 #welcome #daily20{margin:0 auto 20px;max-width:620px;width:100%;padding:14px 20px;background:#80d7ff;color:#181534;border:3px solid #13112d;box-shadow:0 5px #13112d;font-size:21px;text-align:left;border-radius:20px;line-height:1.2}
+
+body dialog:has(#closet){width:min(94vw,480px);padding:18px;text-align:center}
+dialog:has(#closet) #question{margin:0 0 10px;text-align:center}
+#trust22{display:flex;align-items:center;gap:8px;font-size:14px}#trust22 input{width:19px;height:19px;accent-color:#83d239;margin:0;padding:0;flex:none}
+#stage22{border-radius:18px;background:radial-gradient(circle,#65549a,#272048);display:grid;place-items:center;overflow:hidden;padding:7px;border:2px solid #181634}
+#stage22 .avatar{width:clamp(94px,19vh,166px);height:auto;filter:drop-shadow(0 5px 0 #14102860)}
+#closet button{background:var(--panel);color:var(--type);border-radius:12px;border:2px solid var(--edge);font-size:14px;line-height:1.15;padding:8px 4px;min-width:0;box-shadow:none}
+#closet button[aria-pressed=true]{background:#aff254;color:#16122e}
+#tabs22,#options22,#swatches22{display:grid;gap:6px;margin:10px 0}
+#tabs22{grid-template-columns:repeat(3,1fr)}
+#options22{grid-template-columns:repeat(4,1fr)}
+#options22:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}
+#options22 .avatar{display:block;width:clamp(38px,6.6vh,59px);height:auto;margin:0 auto 2px}
+#options22 button{font-size:13px;padding:4px 1px}
+#tone22{font-weight:bold;font-size:14px}
+#swatches22{grid-template-columns:repeat(8,1fr);justify-items:center}
+#swatches22 button{border-radius:50%;width:100%;max-width:38px;aspect-ratio:1;padding:0}
+#swatches22 span{display:none}
+#swatches22 [aria-pressed=true]:after{content:'✓';font-size:18px;color:#171331;font-weight:bold}
+#closet #photo22,#closet #mix22{background:transparent;border:0;text-decoration:underline;margin:0 6px 6px}
+#closet button:focus-visible,#closet button:hover{outline:2px solid var(--type);outline-offset:1px}
+dialog:has(#closet) #yes,dialog:has(#closet) #cancel{display:inline-block;width:auto;margin:4px;padding:12px 16px;font-size:16px}
+#edit20 .avatar{flex-shrink:0}
+@media(max-width:400px){body dialog:has(#closet){padding:12px}#options22 button{font-size:12px}}
+
+#closet #options22 button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;line-height:1.15;padding:5px 0}
+#closet #options22 .avatar{margin:0;width:clamp(34px,6vh,54px);max-width:90%}
+#closet #options22 span{margin:0;max-width:100%;overflow-wrap:anywhere}
+#closet #options22,#closet #tabs22,#closet #swatches22{gap:6px}
+@media(max-height:740px){#stage22 .avatar{width:100px}#closet #options22 .avatar{width:36px}}
+
 #daily20 .dailyTimer,#puzzle20 .dailyTimer{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:700;line-height:1.3;padding:4px 9px;border-radius:9px;margin-top:6px;background:#1b1939;color:#faf7ff}
 .dailyTimer b{color:#aff552;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 #daily20 small{display:block;font-size:14px;font-weight:600;margin-top:3px}
@@ -5193,7 +5224,74 @@ const mascotNames=['Orbit','Pixel','Blaze','Bubbles','Frost','Pip','Mochi','Sunn
 const hues=[['#edff9e','#a6f452','#51ba70'],['#f5cbff','#bb95ff','#7850cc'],['#ffb468','#ff725a','#ce344f'],['#bafaff','#55d7fa','#4474ea'],['#d2daff','#818be8','#424781'],['#ffe2f2','#ffa5cc','#ee6198'],['#dfffe6','#7ae7c7','#2aa393'],['#fff28d','#ffbf48','#f27436']]
 $('#mascotPaint').innerHTML=hues.map(([top,mid,base],i)=>'<linearGradient id="pop'+i+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset=".52" stop-color="'+mid+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient>').join('')
 const photo=i=>typeof i==='string'&&i.length<24000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(i)
-const validFace=i=>Number.isInteger(i)&&i>=0&&i<8||photo(i)
+// Only small, bounded option indices travel between players. All artwork is local.
+const styledFace=n=>typeof n==='string'&&/^m[0-7][0-7][0-5][0-5][0-7]$/.test(n)
+const faceName=n=>photo(n)?'Photo':mascotNames[styledFace(n)?+n[1]:n]
+const outfitNames=['None','Hoodie','Varsity','Sailor','Scarf','Tuxedo']
+const extraNames=['None','Crown','Cap','Shades','Headset','Bow']
+const dyeNames=['Lime','Lilac','Coral','Sky','Indigo','Rose','Mint','Gold']
+function clothes22(style,dye){
+ const [light,mid,shadow]=hues[dye]
+ const jacket='<path d="M34 73Q18 74 13 95L25 99L29 94V103H67V94L71 99L83 95Q78 74 62 73L48 82Z" fill="'+mid+'"/>'
+ const art=[
+  '',
+  jacket+'<path d="M23 77Q13 63 29 69Q48 81 67 69Q83 63 73 77Q49 93 23 77Z" fill="'+shadow+'"/><path d="M41 83v8m14-8v8" stroke="#fff" stroke-width="3"/><path d="M37 101l5-6h12l5 6" fill="'+light+'" stroke-width="2"/>',
+  jacket+'<path fill="white" d="M34 74Q23 70 13 95L25 99Z M62 74Q73 70 83 95L71 99Z"/><path d="M34 74Q48 92 62 74M48 84v18"/><path d="M57 83l2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" stroke-width="1.5" fill="#fff"/>',
+  jacket+'<path d="M26 73L48 95L70 73Q48 82 26 73Z" fill="white"/><path d="M36 80L48 89L60 80" stroke="'+shadow+'" stroke-width="3"/><path fill="#ff6379" d="M48 88l-6 10 6 4 6-4Z"/>',
+  '<path fill="'+shadow+'" d="M30 80l-8 19 15 4 6-21Z"/><path d="M26 94l11 3" stroke="'+light+'"/><path fill="'+mid+'" d="M21 71Q48 80 75 71Q86 78 76 86Q48 96 20 86Q10 78 21 71Z"/><path d="M30 76l-3 10m16-8-1 10m14-10 2 10m10-13 3 10" stroke="'+light+'"/>',
+  jacket+'<path fill="#fff" d="M32 74L48 102L64 74Z"/><path fill="'+shadow+'" d="M48 82Q29 68 34 88Q37 92 48 84Q66 96 62 77Q58 74 48 82Z"/><circle cx="48" cy="83" r="4" fill="'+light+'"/>'
+ ]
+ return '<g stroke-width="3.5">'+art[style]+'</g>'
+}
+function gear22(style,dye){
+ const [light,mid,shadow]=hues[dye]
+ return '<g stroke-width="3.5">'+[
+  '',
+  '<path fill="'+mid+'" d="M26 30L22 7L37 17L48 2L59 17L74 7L70 30Z"/><path d="M29 24h38" stroke="'+light+'"/><path fill="white" d="M48 13l5 6-5 5-5-5Z" stroke-width="2"/>',
+  '<path fill="'+mid+'" d="M19 32Q17 5 47 5Q75 5 75 32Z"/><path d="M47 6Q60 9 59 30" stroke="'+shadow+'"/><path fill="'+light+'" d="M19 32Q77 23 89 36Q87 44 51 35H20Z"/><circle cx="40" cy="18" r="6" fill="white" stroke-width="2"/>',
+  '<path d="M10 48H86"/><path fill="#231f46" stroke="'+mid+'" d="M16 45H45Q46 66 30 65Q17 65 16 45Z M51 45H80Q79 65 66 65Q50 66 51 45Z"/><path d="M26 55l5-5m1 9 8-8m21 4 5-5m1 9 8-8" stroke="white" stroke-width="2.5"/>',
+  '<path d="M9 49Q8 10 48 10T87 49" stroke-width="10"/><path d="M9 49Q8 10 48 10T87 49" stroke="'+mid+'" stroke-width="4"/><g fill="'+mid+'"><rect x="3" y="41" width="15" height="27" rx="7"/><rect x="78" y="41" width="15" height="27" rx="7"/></g><path d="M85 66Q85 76 63 72"/><rect x="56" y="69" width="10" height="6" rx="3" fill="'+light+'"/>',
+  '<g transform="rotate(18 65 24)" fill="'+mid+'"><path d="M65 24Q42 2 45 28Q46 44 65 26Q86 46 86 22Q84 7 65 24Z"/><circle cx="65" cy="25" r="7" fill="'+light+'"/></g>'
+ ][style]+'</g>'
+}
+function wardrobe22(selected,onpick){
+ let parts=styledFace(selected)?selected.slice(1).split('').map(Number):[0,0,0,0,1]
+ if(Number.isInteger(selected))parts=[selected,selected,0,0,selected===1?7:1]
+ let page=0
+ const code=()=>'m'+parts.join('')
+ ask('Customize avatar','<div id="closet"><div id="stage22"></div><div id="tabs22"></div><div id="options22"></div><div id="tone22"></div><div id="swatches22"></div><button id="mix22">Surprise me</button><button id="photo22">Use a photo</button></div>','Save avatar',()=>onpick(code()))
+ const stage=$('#stage22')
+ function option(parent,label,pressed,action,art=''){
+  const b=document.createElement('button')
+  b.type='button';b.setAttribute('aria-pressed',String(pressed));b.setAttribute('aria-label',label)
+  b.innerHTML=art+'<span>'+label+'</span>';b.onclick=action;parent.append(b)
+  return b
+ }
+ function paint(){
+  stage.innerHTML=iconFace(code())
+  const tabs=$('#tabs22'),grid=$('#options22'),colors=$('#swatches22')
+  tabs.replaceChildren();grid.replaceChildren();colors.replaceChildren()
+  const key=[0,2,3][page],dye=page?4:1
+  function redraw(parent,index){paint();parent.children[index].focus({preventScroll:true})}
+  ;['Avatar','Clothes','Extras'].forEach((label,i)=>option(tabs,label,page===i,()=>{page=i;redraw(tabs,i)}))
+  ;[mascotNames,outfitNames,extraNames][page].forEach((label,i)=>{
+   const next=parts.slice();next[key]=i
+   if(page===0&&parts[0]===parts[1])next[1]=i
+   option(grid,label,parts[key]===i,()=>{parts=next;redraw(grid,i)},iconFace('m'+next.join('')))
+  })
+  $('#tone22').textContent=(page?'Outfit & extras':'Avatar colour')+' · '+dyeNames[parts[dye]]
+  dyeNames.forEach((name,i)=>{
+   const b=option(colors,name,i===parts[dye],()=>{parts[dye]=i;redraw(colors,i)})
+   b.style.backgroundColor=hues[i][1]
+  })
+ }
+ $('#mix22').onclick=()=>{parts=[randomIndex(8),randomIndex(8),1+randomIndex(5),1+randomIndex(5),randomIndex(8)];paint();playFX(1)}
+ $('#photo22').onclick=()=>pickAvatar(selected,onpick)
+ paint()
+}
+
+
+const validFace=i=>styledFace(i)||Number.isInteger(i)&&i>=0&&i<8||photo(i)
 const designs=[
  ['M10 60Q10 25 48 25T86 60L89 73Q90 90 74 87L63 83Q48 95 33 83L22 87Q6 91 7 73Z',
  '<g class="antenna"><path d="M47 29Q44 13 30 12" fill="none" stroke-width="6"/><circle cx="27" cy="12" r="8" fill="#ffdc55"/><circle cx="25" cy="10" r="2.5" stroke="none" fill="white"/></g>',
@@ -5218,11 +5316,20 @@ const designs=[
 ]
 function iconFace(n){
  if(photo(n))return '<img class="avatar customPhoto" alt="" src="'+n+'">'
- const i=validFace(n)?n:0,[shape,back,front]=designs[i]
+ const custom=styledFace(n)
+ const [i,tone,style,extra,dye]=custom?n.slice(1).split('').map(Number):[validFace(n)?n:0,validFace(n)?n:0,0,0,0]
+ const [shape,back,detail]=designs[i]
+ let front=detail
+ if(custom){
+  if(i===4&&(extra===1||extra===2))front=front.split('<g class="antenna">')[0]
+  if(i===5&&extra===5)front=front.split('<path class="spark"')[0]
+  if(i===2&&tone!==i)front=front.replace('#ffda76',hues[tone][0])
+  if(i===7&&tone!==i)front=front.replace('#ffe888',hues[tone][0]).replace('#ee8931',hues[tone][2])
+ }
  const ink=i===0?'#d8ffac':'#211936'
- const eye=(x,wink)=>wink?'<path d="M'+(x-5)+' 56q5-7 10 0" fill="none" stroke="'+ink+'" stroke-width="4"/>':'<g stroke="none"><ellipse cx="'+x+'" cy="54" rx="5.6" ry="7.5" fill="'+(i===6?'#100f25':ink)+'"/><circle cx="'+(x-1.6)+'" cy="51" r="2.3" fill="white"/><circle cx="'+(x+2)+'" cy="57" r="1.25" fill="'+(i===0?'#fff':hues[i][1])+'"/></g>'
+ const eye=(x,wink)=>wink?'<path d="M'+(x-5)+' 56q5-7 10 0" fill="none" stroke="'+ink+'" stroke-width="4"/>':'<g stroke="none"><ellipse cx="'+x+'" cy="54" rx="5.6" ry="7.5" fill="'+(i===6?'#100f25':ink)+'"/><circle cx="'+(x-1.6)+'" cy="51" r="2.3" fill="white"/><circle cx="'+(x+2)+'" cy="57" r="1.25" fill="'+(i===0?'#fff':hues[tone][1])+'"/></g>'
  const mouths=['M43 62q5 7 10 0','M40 63q4 6 8 0q4 6 8 0','M40 62Q48 66 56 62Q48 79 40 62Z','M42 63q6 7 12 0','M41 63L48 59L55 63L48 69Z','M43 62q5 7 10 0','M44 62q4 5 8 0M48 65v3','M41 62Q48 65 55 62Q48 78 41 62Z']
- return '<svg class="avatar face'+i+'" viewBox="0 0 96 96" aria-hidden="true" style="--phase:-'+(i*.47)+'s;--tilt:'+(i%2?3:-3)+'deg"><g class="buddy" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">'+back+'<path d="'+shape+'" fill="url(#pop'+i+')"/>'+front+'<g stroke="none" fill="#ff8098" opacity=".8"><ellipse cx="24" cy="64" rx="5.5" ry="3"/><ellipse cx="72" cy="64" rx="5.5" ry="3"/></g><g class="blink">'+eye(33,i===7)+eye(63,i===1||i===7)+'</g><path d="'+mouths[i]+'" stroke="'+ink+'" stroke-width="3" fill="'+(i===4?'#ffac34':i===2||i===7?'#fa6d89':'none')+'"/></g></svg>'
+ return '<svg class="avatar face'+i+'" viewBox="'+(style?'-6 -3 108 108':'0 0 96 96')+'" aria-hidden="true" style="--phase:-'+(i*.47)+'s;--tilt:'+(i%2?3:-3)+'deg"><g class="buddy" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">'+back+'<path d="'+shape+'" fill="url(#pop'+tone+')"/>'+front+'<g stroke="none" fill="#ff8098" opacity=".8"><ellipse cx="24" cy="64" rx="5.5" ry="3"/><ellipse cx="72" cy="64" rx="5.5" ry="3"/></g><g class="blink">'+eye(33,i===7)+eye(63,i===1||i===7)+'</g><path d="'+mouths[i]+'" stroke="'+ink+'" stroke-width="3" fill="'+(i===4?'#ffac34':i===2||i===7?'#fa6d89':'none')+'"/>'+(style?clothes22(style,dye):'')+(extra?gear22(extra,dye):'')+'</g></svg>'
 }
 let faces=[0,1],picks=[0,1,0]
 try{const saved=JSON.parse(localStorage.getItem('lastLetter.mascots'));if(saved?.length===3&&saved.every(validFace))picks=saved}catch{}
@@ -5230,11 +5337,12 @@ const refreshFaces=[]
 function facePicker(container,i){
  const b=document.createElement('button')
  b.type='button';b.id='face'+i;b.className='pickFace'
- function update(){b.innerHTML=iconFace(picks[i])+'<span>Change avatar</span>';b.setAttribute('aria-label','Change avatar, '+(mascotNames[picks[i]]||'Photo'))}
+ function update(){b.innerHTML=iconFace(picks[i])+'<span>Change avatar</span>';b.setAttribute('aria-label','Change avatar, '+faceName(picks[i]))}
  update()
   refreshFaces[i]=update
  b.onclick=()=>{
-  pickAvatar(picks[i],j=>saveFace(i,j))
+  if(profile&&i!==1)wardrobe22(picks[i],j=>saveFace(i,j))
+  else pickAvatar(picks[i],j=>saveFace(i,j))
  }
  container.prepend(b)
 }
@@ -5531,7 +5639,48 @@ $('#connect').onclick=()=>{
  client.on('error',e=>{if(!live&&!guests.length)fail(e.type==='peer-unavailable'?'Room not found. Check the code and try again.':'Unable to reach the room service. Check your connection or try again.')})
  client.on('disconnected',()=>{if(!live&&!guests.length)fail('Disconnected from the room service. Try again.')})
 }
-// Encrypted accounts belong to this browser. The key stays in memory until sign-out.
+// Remember a non-exportable CryptoKey in IndexedDB only for trusted browsers.
+const rememberId='lastLetter.remember'
+function deviceKey(action,key){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('lastLetter.device',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('session')
+  req.onerror=req.onblocked=()=>reject(Error('Device storage unavailable'))
+  req.onsuccess=()=>{
+   const db=req.result
+   try{
+    const tx=db.transaction('session',action==='read'?'readonly':'readwrite')
+    const table=tx.objectStore('session')
+    const op=action==='read'?table.get('key'):action==='write'?table.put(key,'key'):table.delete('key')
+    tx.oncomplete=()=>resolve(op.result)
+    tx.onabort=()=>reject(tx.error)
+   }catch(e){reject(e)}
+   finally{db.close()}
+  }
+ })
+}
+async function remember22(v){
+ localStorage.removeItem(rememberId)
+ if(v){
+  await deviceKey('write',v.key)
+  localStorage.setItem(rememberId,v.id)
+ }else await deviceKey('clear').catch(()=>{})
+}
+async function restore22(){
+ const id=localStorage.getItem(rememberId)
+ if(!id||!id.startsWith('lastLetter.account.'))return
+ const previous=localStorage.getItem(id),raw=JSON.parse(previous)
+ const key=await deviceKey('read')
+ const p=await unlock22(key,raw)
+ if(localStorage.getItem(rememberId)!==id||!validFace(p.face)||vaultId(p.name)!==id||!Array.isArray(p.results)||!p.daily)return
+ useProfile20(p,{id,key,previous,salt:decode20(raw.salt)})
+}
+async function unlock22(key,raw){
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode20(raw.iv)},key,decode20(raw.data))
+ return JSON.parse(new TextDecoder().decode(bytes))
+}
+
+
 let vault20=null,writes20=Promise.resolve()
 const guestFaces=picks.slice(),guestDaily={}
 try{Object.assign(guestDaily,JSON.parse(localStorage.getItem('lastLetter.daily')||'{}'))}catch{}
@@ -5578,9 +5727,9 @@ function useProfile20(p,v){
 }
 function account20(create=false,backup=null){
  if(profile){
-  ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Change avatar</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
-  $('#edit20').onclick=()=>pickAvatar(profile.face,j=>{saveFace(0,j);account20()})
-  $('#logout20').onclick=async()=>{await writes20;modal.close();useProfile20(null,null)}
+  ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Customize avatar</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
+  $('#edit20').onclick=()=>wardrobe22(profile.face,j=>{saveFace(0,j);account20()})
+  $('#logout20').onclick=async()=>{await writes20;await remember22(null);modal.close();useProfile20(null,null)}
   $('#export20').onclick=async()=>{
    await writes20
    if(vault20.failed){$('#msg20').textContent='Changes could not be saved. Check storage and other tabs.';return}
@@ -5591,7 +5740,7 @@ function account20(create=false,backup=null){
   return
  }
  const title=backup?'Restore backup':create?'Create account':'Sign in'
- ask(title,'<div class="accountBox"><p>Saved in this browser only. Use a backup to switch devices. Passwords cannot be recovered.</p><label>Player name<input id="user20" autocomplete="username" maxlength="18" placeholder="2–18 letters, spaces or numbers"></label><label>Password<input id="pass20" type="password" maxlength="128" autocomplete="'+(create?'new':'current')+'-password" placeholder="At least 8 characters"></label><small id="msg20" role="alert"></small><button id="submit20">'+title+'</button><button id="switch20">'+(create||backup?'Back to sign in':'Create account')+'</button><label class="upload20">Import backup<input type="file" id="import20" accept=".json"></label></div>','Close')
+ ask(title,'<div class="accountBox"><p>Saved in this browser only. Use a backup to switch devices. Passwords cannot be recovered.</p><label>Player name<input id="user20" autocomplete="username" maxlength="18" placeholder="2–18 letters, spaces or numbers"></label><label>Password<input id="pass20" type="password" maxlength="128" autocomplete="'+(create?'new':'current')+'-password" placeholder="At least 8 characters"></label><label id="trust22"><input type="checkbox" checked id="keep22">Keep me signed in on this device</label><small id="msg20" role="alert"></small><button id="submit20">'+title+'</button><button id="switch20">'+(create||backup?'Back to sign in':'Create account')+'</button><label class="upload20">Import backup<input type="file" id="import20" accept=".json"></label></div>','Close')
  const err=$('#msg20'),submit=$('#submit20')
  $('#switch20').onclick=()=>account20(!create&&!backup)
  $('#import20').onchange=async e=>{
@@ -5601,7 +5750,7 @@ function account20(create=false,backup=null){
  }
  $('#pass20').onkeydown=e=>{if(e.key==='Enter')submit.click()}
  submit.onclick=async()=>{
-  const name=$('#user20').value.trim(),password=$('#pass20').value
+  const keep=$('#keep22').checked,name=$('#user20').value.trim(),password=$('#pass20').value
   if(!/^[\p{L}\p{N} _.-]{2,18}$/u.test(name)||password.length<8){err.textContent='Enter a valid player name and at least 8 password characters.';return}
   submit.disabled=true;err.textContent='Opening…'
   try{
@@ -5610,11 +5759,14 @@ function account20(create=false,backup=null){
    if(previous&&(create||backup)){err.textContent='Name already saved here. '+(backup?'Choose a different name for the imported copy.':'Try signing in.');return}
    const raw=backup||JSON.parse(previous),salt=create?bytes20(16):decode20(raw.salt)
    const key=await key20(password,salt),v={id,key,salt,previous}
-   const p=create?{name,face:0,daily:{},results:[]}:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode20(raw.iv)},key,decode20(raw.data))))
+   const p=create?{name,face:0,daily:{},results:[]}:await unlock22(key,raw)
    if(!validFace(p.face)||!Array.isArray(p.results)||!p.daily||typeof p.daily!=='object'||!backup&&vaultId(p.name)!==id)throw Error()
    if(!modal.open||!submit.isConnected)return
    if(create||backup){p.name=name;await store20(v,JSON.stringify(p))}
+   let failed=false
+   try{await remember22(keep?v:null)}catch{failed=true}
    useProfile20(p,v);modal.close()
+   if(failed)ask('Signed in for now','<p>Device storage is unavailable. You may need to sign in again after refreshing.</p>','OK')
   }catch{err.textContent=create?'Unable to save. Check browser storage.':'Check your name, password and backup.'}
   finally{submit.disabled=false}
  }
@@ -5738,6 +5890,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDail
 window.addEventListener('pageshow',updateDailyClock)
 $('#daily20').onclick=openDaily20
 home20()
+async function startWithAccount(){
+ try{
+  if(localStorage.getItem(rememberId)){
+   document.body.inert=true
+   await restore22()
+  }
+ }catch{/* Leave the encrypted account intact for manual sign-in. */}
+ finally{document.body.inert=false}
 if(new URLSearchParams(location.search).has('daily')&&!new URLSearchParams(location.search).has('room'))openDaily20()
 
 
@@ -5754,6 +5914,8 @@ if(invitedRoom){
  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('room')
  try{history.replaceState(null,'',cleanUrl)}catch{}
 }
+}
+startWithAccount()
 $('#code').onkeydown=event=>{if(event.key==='Enter')$('#connect').click()}
 $('#nickname').onkeydown=event=>{if(event.key==='Enter'){if(hosting)$('#connect').click();else $('#code').focus()}}
 
