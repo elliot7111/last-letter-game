@@ -22,3 +22,26 @@ test('Public routes and game controls', {timeout:15000},async t=>{
   for (const id of ['local','online','rematch','game','roulette','pressure']) assert.ok(html.includes('id="'+id+'"'))
   assert.equal((await fetch(root+'/.env')).status,404)
 })
+
+test('Daily Links has a single six-tile solution for every day in a year',()=>{
+  const html=readFileSync('site/index.html','utf8')
+  const bank=html.slice(html.indexOf('const dailyBank='),html.indexOf('function home20('))
+  const puzzle=new Function(bank+';return puzzle20')()
+  for(let day=21000;day<21365;day++){
+    const {tiles,start,end,path}=puzzle(day)
+    assert.equal(new Set(tiles).size,9)
+    assert.deepEqual(tiles,puzzle(day).tiles)
+    const solutions=[]
+    function search(letter,route){
+      if(route.length===6){
+        if(letter===end)solutions.push(route)
+        return
+      }
+      for(const tile of tiles)if(tile.startsWith(letter)&&!route.includes(tile)){
+        search(tile.at(-1).normalize('NFD')[0].toUpperCase(),[...route,tile])
+      }
+    }
+    search(start,[])
+    assert.deepEqual(solutions,[path])
+  }
+})
