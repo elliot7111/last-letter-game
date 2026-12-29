@@ -500,7 +500,7 @@ body #welcome h1{font-size:clamp(54px,8vw,92px);font-weight:900;margin:0 0 16px;
 #welcome h1+p{font-size:clamp(15px,2.4vw,20px);color:var(--muted);font-weight:550;margin:0 auto}
 #example{display:flex;justify-content:center;align-items:center;gap:14px;margin:24px auto 42px;font-size:clamp(16px,2.5vw,25px);font-weight:750}
 #example b{display:inline-block;background:var(--lime);color:var(--ink);border-radius:7px;padding:1px 4px;box-shadow:0 3px var(--ink)}
-#example span:nth-child(3) b:last-child,#example span:last-child b{background:var(--violet)}
+
 #example i{font-style:normal;color:var(--muted)}
 #welcome .modes{margin:0 auto 32px}
 #stepnav{display:flex;gap:14px;align-items:center;justify-content:center;margin:0 auto 34px}
@@ -731,37 +731,69 @@ body #setup.soloPlay .lineup .slot:nth-child(2){display:none!important}
  body #welcome .modes button i{position:static;margin-left:auto}
  body #welcome .modes small{font-size:14px;margin-top:3px}
 }
+
+body #example{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:27px auto 42px;font-size:clamp(15px,2.1vw,20px)}
+#example span{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;min-height:50px;white-space:pre;background:var(--panel);border:2px solid var(--edge);border-radius:14px;box-shadow:0 4px var(--edge);font-weight:800;line-height:1.2}
+.dark #example span{background:#39335f}
+#example span:nth-child(1){--beat:0s}
+#example span:nth-child(2){--beat:1.35s}
+#example span:nth-child(3){--beat:2.7s}
+#example span:nth-child(4){--beat:4.05s}
+#example span b{line-height:1.1;margin:0 1px;padding:2px 3px;border-radius:6px;box-shadow:none}
+body #example span:not(:first-child) b:first-child{background:var(--violet)}
+body #example span:not(:last-child) b:last-child{background:var(--lime)}
+#example span:first-child b{background:var(--lime)}
+#example span:last-child b{background:var(--violet)}
+svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
+.buddy,.blink,.spark,.antenna{transform-box:fill-box;transform-origin:center}
+.antenna{transform-origin:bottom center}
+#teams .team{position:relative;overflow:visible}
+#emotes{display:flex;align-items:center;justify-content:center;gap:5px;margin:14px auto 0}
+#game #emotes button{display:inline-flex;align-items:center;justify-content:center;background:var(--panel);font:22px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif;border:2px solid var(--edge);border-radius:13px;width:43px;height:40px;padding:0;box-shadow:0 2px var(--edge);touch-action:manipulation}
+#game #emotes[hidden]{display:none!important}
+#game #emotes button:hover,#game #emotes button:focus-visible{background:var(--second);border-color:var(--violet)}
+.reactionStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#teams .reaction{display:grid;place-items:center;position:absolute;z-index:5;right:5px;top:-13px;background:#fff9ef;color:#17132d;box-shadow:0 3px var(--edge);border:3px solid var(--edge);border-radius:22px 22px 22px 5px;width:52px;height:48px;font:29px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif;pointer-events:none}
+#teams:not(.many) .team:last-child .reaction{left:6px;right:auto;border-radius:22px 22px 5px}
+@keyframes passName{0%,21%,100%{transform:none}6%,13%{transform:translateY(-6px);border-color:var(--violet);box-shadow:0 5px var(--edge),0 0 16px #ab86ff48}}
+@keyframes letterPop{0%,15%,100%{transform:none}7%{transform:scale(1.23) rotate(-6deg)}}
+@keyframes bounceBuddy{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px) rotate(var(--tilt))}}
+@keyframes blinkBuddy{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes flick{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+@keyframes shine{0%,75%,100%{transform:scale(1)}88%{transform:scale(1.2) rotate(25deg)}}
+@keyframes cheer{0%{opacity:0;transform:scale(.3) rotate(-18deg)}12%{opacity:1;transform:scale(1.17) rotate(7deg)}22%,76%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-18px) scale(.8)}}
+@media(prefers-reduced-motion:no-preference){
+ #example span{animation:passName 6s var(--beat) ease-in-out infinite}
+ #example span:not(:first-child) b:first-child{animation:letterPop 6s var(--beat) ease-in-out infinite}
+ #example span:not(:last-child) b:last-child{animation:letterPop 6s calc(var(--beat) + .85s) ease-in-out infinite}
+ .avatar .buddy{animation:bounceBuddy 3.2s ease-in-out var(--phase) infinite}
+ .avatar .blink{animation:blinkBuddy 4.7s linear var(--phase) infinite}
+ .avatar .antenna{animation:flick 2.8s ease-in-out var(--phase) infinite}
+ .avatar .spark{animation:shine 3s var(--phase) infinite}
+ #faces button:hover .buddy,.pickFace:hover .buddy,.team:has(.reaction) .buddy{animation-duration:.48s}
+ #teams .reaction{animation:cheer 2.45s ease both}
+ #game #emotes button:hover{transform:translateY(-3px)}
+}
+@media(max-width:740px){
+ body #example{gap:7px;margin:20px auto 26px;font-size:14px}
+ #example span{padding:7px 9px;min-height:38px;border-radius:11px}
+ #emotes{gap:3px;margin-top:12px}
+ #game #emotes button{width:min(10.3vw,41px);height:36px;font-size:clamp(17px,5.1vw,21px);border-radius:11px}
+ #teams .reaction{top:-12px;width:38px;height:37px;font-size:21px;border-width:2px;right:-4px}
+}
+@media(max-width:520px){body #example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:348px;font-size:clamp(12px,3.8vw,15px)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="ball" stroke="#131a32" stroke-width="3" stroke-linejoin="round"><circle r="98" fill="#fffdf0" stroke-width="5"/><path fill="#d2d7e4" stroke="none" d="M-91 29Q-10 118 68 23Q87 0 81-51A96 96 0 0 1-91 29"/>
 <path fill="none" d="M0-78V-32M-30-10L-69-22M-19 26L-43 60M19 26L43 60M30-10L69-22M-80-43L-32-82M80-43L32-82M-83 7L-69 53M83 7L69 53M-26 77H26"/>
 <path fill="#131a32" d="M0-33L32-10 20 27H-20L-32-10Z M-34-84L0-69 34-84 23-94H-23Z M-85-46L-65-25-77 9-97 5Q-98-28-85-46 M85-46L65-25 77 9 97 5Q98-28 85-46 M-73 61L-70 49-40 56-23 80-30 92Q-56 83-73 61 M73 61L70 49 40 56 23 80 30 92Q56 83 73 61"/></g>
-<symbol id="mystery0" viewBox="0 0 80 80">
-<g stroke="#13112d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M37 24Q35 12 23 10" fill="none" stroke="#99e649" stroke-width="5"/><circle cx="21" cy="10" r="7" fill="#ffdd70"/>
-<path fill="#99e649" d="M8 49Q8 17 40 17T72 49Q78 69 61 72Q55 73 49 69Q40 78 31 69Q26 73 18 72Q3 69 8 49Z"/>
-<path fill="#13112d" d="M16 46Q16 32 40 32T64 46Q64 59 40 59T16 46Z"/>
-<path stroke="#eaffcc" stroke-width="6" d="M29 42v6m22-6v6"/>
-<path d="M36 50q4 5 8 0" fill="none" stroke="#fff" stroke-width="2.6"/>
-<path d="M19 62h6m30 0h6" stroke="#ff898b" stroke-width="4"/>
-<path d="M19 30q4-5 10-6" fill="none" stroke="#eaffc2"/>
-</g></symbol>
-<symbol id="mystery1" viewBox="0 0 80 80">
-<g stroke="#13112d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M10 35Q3 4 13 9L32 20Q40 18 48 20L67 9Q77 4 70 35Q84 71 40 73Q-4 71 10 35Z" fill="#ad91ff"/>
-<path d="M15 27L13 16 24 23M65 27L67 16 56 23" fill="#ffb5db" stroke="none"/>
-<rect x="14" y="33" width="52" height="27" rx="14" fill="#13112d"/>
-<path d="M29 42v7m18-1 5-5 5 5" fill="none" stroke="#fff0fa" stroke-width="5"/>
-<path d="M36 50q4 4 8 0" stroke="#fff" fill="none" stroke-width="2.6"/>
-<path d="M20 62h6m28 0h6" stroke="#ff9fc8" stroke-width="4"/>
-<path d="M39 7 42 17 52 20 42 23 39 33 36 23 26 20 36 17Z" fill="#ffdf73" stroke-width="2.2"/>
-</g></symbol>
-
-</defs></svg>
+<g id="mascotPaint"></g></defs></svg>
 <header><nav><a class="title" id="homeLogo" href="#welcome" aria-label="Last Letter home" title="Return to main screen"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#13112d" stroke-width="3"><rect x="5" y="6" width="36" height="43" rx="8" fill="#ad91ff" transform="rotate(-9 22 26)"/><rect x="27" y="16" width="32" height="42" rx="8" fill="#99e649" transform="rotate(9 45 37)"/></g><g font-family="Arial Black" font-size="24" fill="#13112d"><text x="8" y="36">A</text><text x="35" y="46">Z</text></g></svg><div>Last <span>Letter</span></div></a>
 <div><button id="sound" aria-label="Mute sounds" title="Mute sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span>How to play</span></button><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>New game</span></button></div></nav></header>
 <main>
-<div id="welcome"><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example"><span>Swede<b>n</b></span><i>→</i><span><b>N</b>epa<b>l</b></span><i>→</i><span><b>L</b>aos</span></div><div class="modes">
+<div id="welcome"><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example" aria-label="Andrea Pirlo to Omar Rekik to Kanté to Erling Haaland">
+<span>Andrea Pirl<b>o</b></span><span><b>O</b>mar Reki<b>k</b></span><span><b>K</b>ant<b>é</b></span><span><b>E</b>rling Haaland</span>
+</div><div class="modes">
 <button id="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>Online<small>Create or join · 2–8 players</small></span><i>→</i></button>
 <button id="solo"><svg viewBox="0 0 24 24"><path d="M12 7V3m-1 0h2M4 13H2v3h2m16-3h2v3h-2"/><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 12v1m6-1v1m-6 3q3 3 6 0"/></svg><span>Solo<small>Play the computer</small></span><i>→</i></button>
 <button id="local"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 9h.1m7.9 0h.1M9 12q3 3 6 0"/></svg><span>Same screen<small>Take turns · 2 players</small></span><i>→</i></button>
@@ -790,10 +822,10 @@ body #setup.soloPlay .lineup .slot:nth-child(2){display:none!important}
 <path fill="#fff" d="M55 138L230 115V127ZM104 64L257 44V54ZM122 229L278 208V218Z"/>
 <circle cx="263" cy="146" r="101" fill="#152fa8"/><g transform="translate(258 135) rotate(7)" font-family="Arial" font-weight="1000" font-size="96" text-anchor="middle" fill="#141824"><rect x="-110" y="-89" width="122" height="132" rx="20" fill="#fffdf0" stroke="#141824" stroke-width="5"/><text x="-49" y="11">A</text><g transform="rotate(19 56 33)"><rect x="-4" y="-34" width="120" height="132" rx="20" fill="#99e649" stroke="#141824" stroke-width="5"/><text x="56" y="65">Z</text></g></g></g>
 <path fill="#99e649" d="M124 38q2 21 21 22-19 2-21 22-2-20-21-22 19-1 21-22M356 158q3 26 26 28-23 2-26 27-3-25-26-27 23-2 26-28"/><path fill="white" d="M369 39l4 12 12 4-12 4-4 12-4-12-12-4 12-4ZM130 211l4 10 10 4-10 3-4 11-3-11-11-3 11-4Z"/></svg><div class="copy"><div class="badge label">2 players · One screen</div><h1>Who’s playing?</h1><p>Enter your names or choose to play as a guest.</p></div></section>
-<div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, provide a Spotify profile for your opponent to check.</p><div class="lineup"><div class="slot"><label for="name1"><svg class="avatar" viewBox="0 0 80 80" aria-hidden="true"><use href="#mystery0"/></svg>Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2"><svg class="avatar" viewBox="0 0 80 80" aria-hidden="true"><use href="#mystery1"/></svg>Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
+<div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, name a song or album for the vote.</p><div class="lineup"><div class="slot"><label for="name1">Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2">Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
 <p role="status" id="hint"></p><button class="play" id="start">Start game</button></div><div id="game" hidden><div id="roulette" role="status" hidden><div><h2 id="drawCaption"></h2><div id="rim"><div id="disc"></div></div><h2 id="drawResult"></h2><p id="drawDetail"></p></div></div>
 <div class="matchInfo" id="gameInfo" aria-live="polite"><div>Game mode<strong id="currentMode"></strong></div><div>Category<strong id="currentCategory"></strong></div></div>
-<div class="row" id="teams"></div><div id="twist" hidden></div><div id="hand" hidden></div>
+<div class="row" id="teams"></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="twist" hidden></div><div id="hand" hidden></div>
 <section>
 <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
 <g transform="rotate(-16 240 136)"><path fill="#385cfb" d="M0 74H290V219H-20L110 197H13L145 163H-40L140 131H40L182 103Z"/>
@@ -999,9 +1031,6 @@ const proofPrompts=['Name a club or national team they played for.','Name a film
 function goodProof(n,detail){
  return typeof detail==='string'&&detail.length<=130&&/[\p{L}\p{N}]/u.test(detail)&&detail.trim().length>=2&&lookup(n)!==lookup(detail)&&! /^(.)\1+$/iu.test(detail.trim())
 }
-function validArtistProfile(id,count){
- return typeof id==='string'&&/^[A-Za-z0-9]{22}$/.test(id)&&Number.isSafeInteger(count)&&count>=50000
-}
 function reviewProof(n,proof,done){
  const check=category>=6
  if(modal.open)modal.close()
@@ -1011,13 +1040,7 @@ function reviewProof(n,proof,done){
  const box=$('#evidence')
  box.textContent=proofPrompts[category]
  const answer=document.createElement('b');answer.textContent=proof.detail;box.append(answer)
- if(check){
-  const link=document.createElement('a')
-  link.href='https://open.spotify.com/artist/'+proof.profile;link.target='_blank';link.rel='noopener noreferrer'
-  link.textContent='Check Spotify profile ↗'
-  box.append(proof.count.toLocaleString()+' monthly listeners',link)
- }
- $('#decision').textContent=players[live?seat:nextSeat()]+', '+(check?'check the profile, artist name and 50,000 minimum before accepting.':'is the answer real and the detail correct?')
+ $('#decision').textContent=players[live?seat:nextSeat()]+', '+(check?'does the song or album match an artist with 50,000+ monthly listeners?':'is the answer real and the detail correct?')
  if(category===5){
   const link=document.createElement('a')
   link.href='https://music.apple.com/us/search?term='+encodeURIComponent(n+' '+proof.detail)
@@ -1040,10 +1063,8 @@ function reviewProof(n,proof,done){
 }
 function propose(n){
  if(solo||!rules.vote)return
- const check=category>=6
  const title='Prove “'+n+'”'
- const extra=check?'<label>Spotify artist link<input id="profile" type="url" placeholder="https://open.spotify.com/artist/…"></label><label>Monthly listeners (minimum 50,000)<input id="listenersInput" inputmode="numeric" placeholder="50,000"></label>':''
- const body='<p id="missing"></p><div id="proofForm"><label>'+proofPrompts[category]+'<input autocomplete="off" id="proof" maxlength="130"></label>'+extra+'<div role="alert" id="proofError"></div></div>'
+ const body='<p id="missing"></p><div id="proofForm"><label>'+proofPrompts[category]+'<input autocomplete="off" id="proof" maxlength="130"></label><div role="alert" id="proofError"></div></div>'
  ask(title,body,live?(remaining()>3?'Ask players':'Ask '+players[nextSeat()]):'Ask '+players[nextSeat()],()=>{})
  $('#missing').textContent=(live?voteCount()+' Voting lasts up to 30 seconds.':'Give a detail and pass the screen to the other player.')
  const yes=$('#yes')
@@ -1052,11 +1073,6 @@ function propose(n){
   const detail=$('#proof').value.trim(),proof={detail}
   const error=message=>{$('#proofError').textContent=message}
   if(!goodProof(n,detail))return error('Give a specific detail other than the answer itself.')
-  if(check){
-   proof.profile=$('#profile').value.trim().match(/^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?artist\/([a-zA-Z0-9]{22})\/?(?:[?#].*)?$/i)?.[1]
-   proof.count=Number($('#listenersInput').value.replace(/[ ,\u00a0]/g,''))
-   if(!validArtistProfile(proof.profile,proof.count))return error('Enter a Spotify artist link and at least 50,000 monthly listeners.')
-  }
   modal.close()
   const artist=category===5?detail:''
   holdClock()
@@ -1125,7 +1141,7 @@ function choose(i){
  if(i===5||i===6)$('#source').innerHTML+=' · <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/maharshipandya/spotify-tracks-dataset">Spotify track metadata</a>'
  if(i===2)$('#source').innerHTML+=' · <button id="recentSources">Recent film lists</button>'
  if(i===2)$('#recentSources').onclick=()=>ask('Recent films','<p>Title facts from Wikipedia release lists, grouped and deduplicated. <a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p><div style="max-height:42vh;overflow:auto;margin:15px 0"><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_American_films_of_2024" target="_blank" rel="noopener">List of American films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_American_films_of_2025" target="_blank" rel="noopener">List of American films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_American_films_of_2026" target="_blank" rel="noopener">List of American films of 2026</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_American_films_of_2027" target="_blank" rel="noopener">List of American films of 2027</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_British_films_of_2024" target="_blank" rel="noopener">List of British films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_British_films_of_2025" target="_blank" rel="noopener">List of British films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_British_films_of_2026" target="_blank" rel="noopener">List of British films of 2026</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_French_films_of_2024" target="_blank" rel="noopener">List of French films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_French_films_of_2025" target="_blank" rel="noopener">List of French films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_French_films_of_2026" target="_blank" rel="noopener">List of French films of 2026</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Japanese_films_of_2024" target="_blank" rel="noopener">List of Japanese films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Japanese_films_of_2025" target="_blank" rel="noopener">List of Japanese films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Japanese_films_of_2026" target="_blank" rel="noopener">List of Japanese films of 2026</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_South_Korean_films_of_2024" target="_blank" rel="noopener">List of South Korean films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_South_Korean_films_of_2025" target="_blank" rel="noopener">List of South Korean films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_South_Korean_films_of_2026" target="_blank" rel="noopener">List of South Korean films of 2026</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Spanish_films_of_2024" target="_blank" rel="noopener">List of Spanish films of 2024</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Spanish_films_of_2025" target="_blank" rel="noopener">List of Spanish films of 2025</a><a style="display:block;padding:5px;color:inherit" href="https://en.wikipedia.org/wiki/List_of_Spanish_films_of_2026" target="_blank" rel="noopener">List of Spanish films of 2026</a></div>','Close')
- if(i===6||i===7)$('#source').innerHTML='50,000+ monthly listeners · <a href="https://kworb.net/spotify/listeners.html" target="_blank" rel="noopener" style="color:inherit">Kworb snapshot</a> · Other artists require profile review'
+ if(i===6||i===7)$('#source').innerHTML='50,000+ monthly listeners · <a href="https://kworb.net/spotify/listeners.html" target="_blank" rel="noopener" style="color:inherit">Kworb snapshot</a> · Unlisted artists go to a vote'
  $('#source').insertAdjacentHTML('beforeend',' · <a target="_blank" rel="noopener" href="https://www.wikidata.org/">Wikidata</a>'+(i===4?' · <a target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0)':''))
  $('#listenerNote').hidden=i!==6
 
@@ -1708,6 +1724,41 @@ function nextSeat(from=turn){
  return from
 }
 const remaining=()=>players.filter((_,i)=>!out[i]).length
+const reactions=[['❤️','Love'],['😄','Smile'],['😂','Laugh'],['👏','Applause'],['🔥','Fire'],['😮','Wow'],['🤔','Thinking'],['😎','Cool']]
+const bubbles=new Map()
+function reactionBubble(i){
+ const item=bubbles.get(i),card=$('#teams').querySelectorAll('.team')[i]
+ if(!item||!card)return
+ card.querySelector('.reaction')?.remove()
+ const b=document.createElement('span')
+ b.className='reaction';b.setAttribute('aria-hidden','true')
+ b.textContent=reactions[item.index][0]
+ b.style.animationDelay=Math.min(0,item.time-performance.now())+'ms'
+ card.append(b)
+}
+function react(i,index){
+ if(!Number.isInteger(index)||!reactions[index]||!Number.isInteger(i)||i<0||i>=players.length||opening||ended||!matchActive)return false
+ const time=performance.now(),prev=bubbles.get(i)
+ if(prev&&time-prev.time<950)return false
+ const item={time,index}
+ bubbles.set(i,item);reactionBubble(i)
+ $('.reactionStatus').textContent=players[i]+' · '+reactions[index][1]
+ setTimeout(()=>{
+  if(bubbles.get(i)!==item)return
+  bubbles.delete(i);$('#teams').querySelectorAll('.team')[i]?.querySelector('.reaction')?.remove()
+ },2450)
+ return true
+}
+reactions.forEach(([emoji,name],index)=>{
+ const button=document.createElement('button')
+ button.type='button';button.textContent=emoji;button.title=name;button.setAttribute('aria-label',name)
+ button.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault()}
+ button.onclick=()=>{
+  if(live)send({t:'emote',index})
+  else react(solo?0:turn,index)
+ }
+ $('#emotes').append(button)
+})
 function paintTeams(){
  const group=players.length>2
  $('#teams').classList.toggle('many',group)
@@ -1716,6 +1767,8 @@ function paintTeams(){
  const status=out[i]|| (rules.hearts>1?'♥ '+lives[i].hp+' · ':'')+(ended?'Winner':active?'Playing':spin===19?'Waiting':nextSeat()===i?'Up next':'Waiting')
  return '<div class="team '+(active?'active ':'')+(out[i]?'eliminated':'')+'">'+iconFace(faces[i])+'<div><b>'+safeName(i)+(live&&seat===i?' (you)':'')+'</b><small>'+status+'</small></div><div class="available"><span class="'+(lives[i].skip?'':'spent')+'">Skip'+((rules.uses>1||lives[i].skip>1)?' ×'+lives[i].skip:'')+'</span><span class="'+(lives[i].draw?'':'spent')+'">Random letter'+((rules.uses>1||lives[i].draw>1)?' ×'+lives[i].draw:'')+'</span></div></div>'
  }).join(group?'':'<div class="vs">VS</div>')
+ $('#emotes').hidden=ended||!!(live&&out[seat])
+ for(const i of bubbles.keys())reactionBubble(i)
 }
 function saveResult(){
  const losers=players.filter((_,i)=>i!==winner).join(', ')
@@ -1919,6 +1972,10 @@ function command(from,m){
   return
  }
  if(opening||!live||ended||!m||typeof m!=='object'||out[from])return
+ if(m.t==='emote'){
+  if(react(from,m.index))broadcast({t:'emote',from,index:m.index})
+  return
+ }
  if(m.t==='leave'){if(from===0)broadcast({t:'closed'});else finish(false,'Left game',from);return}
  if(review){
   if(m.t!=='reviewed'||!review.group.includes(from)||review.votes.has(from)||m.token!==review.token||typeof m.ok!=='boolean')return
@@ -1944,7 +2001,7 @@ function command(from,m){
  if(!chars||requiredLetter&&!matchesEdge(chars,requiredLetter)||previousFilm(m.n)||limited(m.n)||chain.some(x=>x.key===k||id&&sameCategory(x)&&x.id===id))return
  if(m.t==='request'&&!id&&rules.vote){
   const proof=m.proof
-  if(!proof||!goodProof(m.n,proof.detail)||(category>=6&&!validArtistProfile(proof.profile,proof.count))){
+  if(!proof||!goodProof(m.n,proof.detail)){
    sendTo(turn,{t:'approval',ok:false});return
   }
   holdClock();broadcast({t:'pause'})
@@ -1959,6 +2016,7 @@ function receive(m){
  if(m?.t==='ping'){trySend(wire,{t:'pong'});return}
  if(!m||typeof m!=='object')return
  if(m.t==='closed'||m.t==='full'){lost(m.t==='full'?'Room full or game already started.':'The host closed the room.');return}
+ if(m.t==='emote'&&live){react(m.from,m.index);return}
  if(m.t==='lostLife'&&live){lifeDrop();return}
   if(m.t==='lobby'&&!live){rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
  if(m.t==='countIn'&&!ended){
@@ -2084,6 +2142,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
 
 let hintUsed
 function freshGame(){
+ bubbles.clear();$('.reactionStatus').textContent=''
  clearTimeout(botJob)
  resetMode();out=[];winner=-1;serial=0;review=null;hintUsed=[false,false]
  clearClock();timedOut=false
@@ -2585,7 +2644,7 @@ $('#question').textContent=title;$('#details').innerHTML=body;$('#yes').textCont
 $('#yes').onclick=()=>{modal.close();if(fn)fn()};modal.showModal()
 }
 $('#cancel').onclick=()=>modal.close()
-$('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. Check the linked profile when voting. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
+$('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. For an unlisted artist, give a song or album for the other players to review. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
 $('#give').onclick=()=>ask('Give up?','<p>'+safeName(current())+' will be eliminated. '+(remaining()===2?safeName(nextSeat())+' wins immediately.':'The remaining players keep playing.')+'</p>','Give up',()=>{if(!canAct())return;if(live){send({t:'give'});return}finish()})
 
 $('#homeLogo').onclick=e=>{
@@ -2657,23 +2716,38 @@ function lobby(host){
  $('#copyCode').textContent='Copy code';net('');stageSetup(0)
 }
 const mascotNames=['Orbit','Pixel','Blaze','Bubbles','Frost','Pip','Mochi','Sunny']
-const mascotShapes=[
- '<path fill="#ff7960" d="M37 5Q64 18 59 34L68 23Q87 67 44 74Q5 78 7 47L16 25Q17 36 25 36Q21 20 37 5Z"/><path fill="#ffd567" d="M17 52Q16 32 40 33T64 52Q63 69 40 69T17 52Z"/><path d="M26 48l8 3-8 3m28-6-8 3 8 3m-19 4q6 8 11 0" fill="none"/>',
- '<path fill="#66dbf7" d="M8 41Q8 14 42 13Q69 11 72 43L77 59L67 56Q61 75 37 72Q13 71 11 56L3 59Z"/><path d="M29 16Q27 8 12 7Q28 1 43 14" fill="#66dbf7"/><path fill="#fff" d="M14 54Q40 41 66 54Q60 72 40 72T14 54Z"/><path d="M23 39v5m34-5v5m-24 9q7 9 14 0"/><path d="M17 48h6m35 0h6" stroke="#ff92ad"/>',
- '<path fill="#b9acff" d="M8 42Q8 11 40 11T72 42L71 70L56 61L42 74L27 62L10 71Z"/><path d="M21 37Q26 26 32 37m16 0q6-11 11 0" fill="none"/><path fill="#ff8fbe" d="M30 43H50Q48 62 40 62T30 43Z"/><path d="M16 43h8m32 0h8" stroke="#ff90b5"/><path fill="#fff" stroke-width="2" d="M48 9l4 10 10 4-10 3-4 10-3-10-10-3 10-4Z"/>',
- '<path fill="#ff95c0" d="M17 33Q1 2 17 4Q29 5 31 26L45 25Q47 5 62 4Q80 6 62 33C83 57 64 74 40 74S-3 57 17 33Z"/><path stroke="#fff1e0" d="M18 14l5 11m36-11-5 11"/><path d="M24 44v6m32-6v6m-24 2q2 8 8 1 5 7 9-1" fill="none"/><path d="M17 55h6m34 0h6" stroke="#ff597c"/><path fill="#ffe384" d="M36 47h8l-4 5Z"/>',
- '<path d="M11 45Q-2 43 5 27Q11 16 24 24L61 24Q74 16 77 30Q80 43 69 45Z" fill="#c69a79"/><path d="M7 46Q8 16 40 16T73 46Q74 72 40 72T7 46Z" fill="#fff4dd"/><ellipse fill="#282448" cx="25" cy="43" rx="9" ry="11" transform="rotate(30 25 43)"/><ellipse fill="#282448" cx="55" cy="43" rx="9" ry="11" transform="rotate(-30 55 43)"/><path d="M27 41h1m24 0h1" stroke="#fff" stroke-width="5"/><path d="M35 51h10l-5 4Zm5 4v3m-7 0q3 6 7 0 4 6 7 0" fill="none"/><path d="M38 15Q37 3 53 5Q51 17 38 15Z" fill="#99e649"/>',
- '<path fill="#ffc555" d="M40 3L49 15L65 10L64 26L78 35L69 48L75 61L58 63L49 76L36 68L21 75L17 60L3 56L10 41L3 27L20 23L24 8Z"/><circle fill="#ffde73" cx="40" cy="41" r="26"/><path fill="#211e40" d="M12 32H68L62 47Q47 52 42 38H38Q32 52 18 47Z"/><path stroke="#fff" stroke-width="2.5" d="M21 41l5-5m25 5 5-5"/><path d="M34 54q6 6 13-1" fill="none"/>'
-]
-const defs=document.querySelector('symbol#mystery0').parentNode
-mascotShapes.forEach((shape,i)=>{
- const svg=document.createElementNS('http://www.w3.org/2000/svg','symbol')
- svg.id='mystery'+(i+2);svg.setAttribute('viewBox','0 0 80 80')
- svg.innerHTML='<g stroke="#13112d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">'+shape+'</g>'
- defs.append(svg)
-})
+const hues=[['#edff9e','#a6f452','#51ba70'],['#f5cbff','#bb95ff','#7850cc'],['#ffb468','#ff725a','#ce344f'],['#bafaff','#55d7fa','#4474ea'],['#d2daff','#818be8','#424781'],['#ffe2f2','#ffa5cc','#ee6198'],['#dfffe6','#7ae7c7','#2aa393'],['#fff28d','#ffbf48','#f27436']]
+$('#mascotPaint').innerHTML=hues.map(([top,mid,base],i)=>'<linearGradient id="pop'+i+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset=".52" stop-color="'+mid+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient>').join('')
 const validFace=i=>Number.isInteger(i)&&i>=0&&i<8
-const iconFace=i=>'<svg class="avatar" viewBox="0 0 80 80" aria-hidden="true"><use href="#mystery'+(validFace(i)?i:0)+'"/></svg>'
+const designs=[
+ ['M10 60Q10 25 48 25T86 60L89 73Q90 90 74 87L63 83Q48 95 33 83L22 87Q6 91 7 73Z',
+ '<g class="antenna"><path d="M47 29Q44 13 30 12" fill="none" stroke-width="6"/><circle cx="27" cy="12" r="8" fill="#ffdc55"/><circle cx="25" cy="10" r="2.5" stroke="none" fill="white"/></g>',
+ '<rect x="17" y="39" width="62" height="37" rx="18" fill="#252041"/><path d="M24 50Q28 43 40 44" stroke="#514e74" fill="none" stroke-width="3"/>'],
+ ['M12 43L10 15Q10 6 19 11L36 24Q48 21 60 24L77 11Q86 6 86 15L84 43Q99 86 48 87Q-3 86 12 43Z','',
+ '<path fill="#ff9bcf" d="M18 33L16 18L29 28M78 33L80 18L67 28" stroke="none"/><path d="M41 25L43 32M55 25L53 32M48 24V35" stroke="#7952c7"/><path d="M17 61L4 58M17 68L5 71M79 61L92 58M79 68L91 71"/><path class="spark" fill="#ffe478" d="M73 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" stroke-width="2.6"/>'],
+ ['M11 64Q6 47 23 25Q23 37 31 37Q48 25 42 5Q64 13 65 36Q74 34 74 24Q93 51 84 68Q78 88 48 88T11 64Z','',
+ '<path fill="#ffda76" stroke="none" d="M18 63Q18 49 34 41L36 46Q50 42 52 28Q63 37 63 45L70 41Q91 75 58 81Q24 87 18 63"/><path stroke-width="3" d="M26 44l10 3M70 44l-10 3"/>'],
+ ['M12 61C6 40 19 24 48 24S92 45 84 62Q97 73 84 77L73 75Q48 95 23 75L12 77Q0 73 12 61Z',
+ '<g class="antenna" fill="#8bedff"><path d="M46 26Q25 23 31 14Q39 9 46 26M50 24Q54 3 65 10Q73 19 50 24Z" stroke-width="3"/><circle cx="23" cy="9" r="4"/></g>',
+ '<path fill="#e1fbff" stroke="none" d="M17 65Q48 51 79 65Q65 91 31 80Q22 76 17 65"/><path d="M28 34Q33 31 40 31" fill="none" stroke="#d4ffff"/>'],
+ ['M12 64Q9 23 48 23T84 64Q84 88 48 88T12 64Z',
+ '<g fill="#ffb745"><ellipse cx="28" cy="84" rx="12" ry="6"/><ellipse cx="68" cy="84" rx="12" ry="6"/></g>',
+ '<path d="M19 62Q19 30 48 43Q77 30 77 62T48 82Q19 82 19 62Z" fill="#faf8ff" stroke="none"/><g class="antenna"><circle cx="58" cy="10" r="7" fill="#fff"/><path fill="#ff808b" d="M18 38Q21 9 49 13Q75 15 78 38Z"/><rect x="14" y="28" width="68" height="12" rx="6" fill="#ffbb99"/></g>'],
+ ['M14 54Q14 35 25 31Q12 4 28 5Q41 4 42 29H54Q56 3 69 5Q84 7 71 32Q84 40 82 59Q82 87 48 87T14 54Z','',
+ '<path d="M29 15L34 30M67 15L62 30" stroke="#f674ab" stroke-width="7"/><ellipse cx="48" cy="67" rx="24" ry="15" fill="#fff2ec" stroke="none"/><path class="spark" d="M68 35Q59 21 56 33Q55 48 68 39Q84 49 82 34Q80 23 68 35Z" fill="#ffcf4d" stroke-width="3"/>'],
+ ['M12 59Q10 27 48 27T84 59Q87 87 48 87T12 59Z',
+ '<g fill="#272548"><circle cx="22" cy="34" r="16"/><circle cx="74" cy="34" r="16"/></g><g class="antenna"><path d="M47 30Q46 6 69 7Q69 23 47 30Z" fill="#acf75d"/><path d="M46 29Q28 31 29 15Q44 12 46 29Z" fill="#6ccc59"/></g>',
+ '<ellipse cx="48" cy="58" rx="31" ry="24" stroke="none" fill="#fff9e9"/><g fill="#26223e" stroke="none"><ellipse cx="32" cy="56" rx="11" ry="13"/><ellipse cx="64" cy="56" rx="11" ry="13"/></g>'],
+ ['M48 12Q62 0 69 21Q91 16 84 39Q103 50 85 61Q91 83 68 79Q59 97 48 85Q32 98 26 79Q4 83 11 61Q-6 49 12 39Q5 16 27 21Q34 1 48 12Z','',
+ '<circle cx="48" cy="51" r="31" fill="#ffe888" stroke="#ee8931" stroke-width="3"/><path fill="#fffbbb" d="M26 38Q31 27 44 26" stroke="#fffbbb"/><path class="spark" d="M72 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="white" stroke-width="2"/>']
+]
+function iconFace(n){
+ const i=validFace(n)?n:0,[shape,back,front]=designs[i]
+ const ink=i===0?'#d8ffac':'#211936'
+ const eye=(x,wink)=>wink?'<path d="M'+(x-5)+' 56q5-7 10 0" fill="none" stroke="'+ink+'" stroke-width="4"/>':'<g stroke="none"><ellipse cx="'+x+'" cy="54" rx="5.6" ry="7.5" fill="'+(i===6?'#100f25':ink)+'"/><circle cx="'+(x-1.6)+'" cy="51" r="2.3" fill="white"/><circle cx="'+(x+2)+'" cy="57" r="1.25" fill="'+(i===0?'#fff':hues[i][1])+'"/></g>'
+ const mouths=['M43 62q5 7 10 0','M40 63q4 6 8 0q4 6 8 0','M40 62Q48 66 56 62Q48 79 40 62Z','M42 63q6 7 12 0','M41 63L48 59L55 63L48 69Z','M43 62q5 7 10 0','M44 62q4 5 8 0M48 65v3','M41 62Q48 65 55 62Q48 78 41 62Z']
+ return '<svg class="avatar face'+i+'" viewBox="0 0 96 96" aria-hidden="true" style="--phase:-'+(i*.47)+'s;--tilt:'+(i%2?3:-3)+'deg"><g class="buddy" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">'+back+'<path d="'+shape+'" fill="url(#pop'+i+')"/>'+front+'<g stroke="none" fill="#ff8098" opacity=".8"><ellipse cx="24" cy="64" rx="5.5" ry="3"/><ellipse cx="72" cy="64" rx="5.5" ry="3"/></g><g class="blink">'+eye(33,i===7)+eye(63,i===1||i===7)+'</g><path d="'+mouths[i]+'" stroke="'+ink+'" stroke-width="3" fill="'+(i===4?'#ffac34':i===2||i===7?'#fa6d89':'none')+'"/></g></svg>'
+}
 let faces=[0,1],picks=[0,1,0]
 try{const saved=JSON.parse(localStorage.getItem('lastLetter.mascots'));if(saved?.length===3&&saved.every(validFace))picks=saved}catch{}
 function facePicker(container,i){
@@ -2893,7 +2967,7 @@ $('#connect').onclick=()=>{
  if(!hosting&&!/^[A-Z2-9]{8}$/.test(code))return net('Enter the eight-character room code.')
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
  const room=hosting?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>alphabet[n%32]).join(''):code
- roomCode=room;const prefix='lastletter-v16-'
+ roomCode=room;const prefix='lastletter-v18-'
  seat=hosting?0:1;$('#connect').disabled=true;net('Connecting…')
  let client
  try{client=peer=new Peer(hosting?prefix+room:undefined,{secure:true,debug:0})}
