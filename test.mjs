@@ -116,6 +116,28 @@ test('Rivalries compare elimination order and skip teammates and anonymous guest
   assert.deepEqual(stats(true,1),{A:{w:0,l:1},C:{w:0,l:1}})
 })
 
+test('Century Club unlocks once at 100 shared links, including saved best chains',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const centuryGoal='),h.indexOf('function line24('))
+  const create=new Function('s',`
+    const club=()=>s,roundStart24=123,persist20=()=>{}
+    ${src}
+    return unlockCentury`)
+  const s={longest:55,coins:12,badges:[2,6]}
+  const check=create(s)
+  check(99)
+  assert.equal(s.coins,12)
+  check(100)
+  assert.equal(s.centuryRound,123)
+  assert.deepEqual(s.badges,[2,6,7])
+  check(100);check(101);create(s)(200)
+  assert.equal(s.coins,17)
+  const veteran={longest:100,coins:0,badges:[]}
+  create(veteran)()
+  assert.deepEqual(veteran.badges,[7])
+  assert.equal(veteran.coins,5)
+})
+
 test('Even boosted Revive is absent until a connected player is eliminated',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('function revivable()'),h.indexOf('function matchesEdge('))

@@ -4086,6 +4086,7 @@ function extras29(){
   if(finalCap29()<Infinity)labels.push('Sudden death · '+turnLimit()+'s')
   if(rules.bounty&&requiredLetter&&/[JQXZ]/.test(requiredLetter))labels.push('★ '+(spin===14?'':requiredLetter+' ')+'bounty · Earn a lifeline')
   if(reward29)labels.push(reward29)
+  if(chain.length===100&&club().centuryRound===roundStart24)labels.push('🏅 Century Club · +5 coins')
   if(mode===1&&rules.ghost){
    const votes=ghosts29.filter(k=>Number.isInteger(k)&&k>=0&&twists[k])
    if(votes.length)labels.push('👻 Boosted · '+votes.map(k=>twists[k][0]).join(', '))
@@ -4356,6 +4357,7 @@ function nextAfterAnswer(entry){
  entry.query=spellings.get(entry.id)||entry.name
  bounty29(entry)
  chain.push(entry)
+ unlockCentury(chain.length)
  requiredLetter=entry.end;eventText=''
  const twice=spin===17?!secondAnswer:incoming?.kind===2&&!incoming.second
  if(twice){
@@ -4637,6 +4639,7 @@ function progressPanel29(rows,s){
 }
 const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29]
 const prices24=[0,50,100,150,200,250]
+const centuryGoal=['Century Club','Reach 100 links in one game together, in any mode',(s,links=0)=>s.longest>=100||links>=100]
 const goals24=[
  ['First victory','Win a game',s=>s.wins>=1],
  ['Hat trick','Win three games in a row',s=>s.best>=3],
@@ -4644,14 +4647,21 @@ const goals24=[
  ['Perfect six','Solve Daily Links in six picks without hints',s=>s.perfect>0],
  ['Regular','Solve seven daily puzzles',s=>s.dailies>=7],
  ['Double act','Add a friend in an online lobby',s=>s.contacts.some(x=>x.friend)],
- ['Grudge match','Play the same rival three times',s=>s.contacts.some(x=>x.w+x.l>=3)]
+ ['Grudge match','Play the same rival three times',s=>s.contacts.some(x=>x.w+x.l>=3)],
+ centuryGoal
 ]
-function unlock24(){
+function unlock24(only=null,links=0){
  const s=club(),earned=[]
  goals24.forEach(([name,,test],i)=>{
-  if(!s.badges.includes(i)&&test(s)){s.badges.push(i);s.coins+=5;earned.push(name)}
+  if(only&&goals24[i]!==only)return
+  if(!s.badges.includes(i)&&test(s,links)){s.badges.push(i);s.coins+=5;earned.push(name)}
  })
  return earned
+}
+function unlockCentury(links=0){
+ if(!centuryGoal[2](club(),links)||!unlock24(centuryGoal,links).length)return
+ if(links>=100)club().centuryRound=roundStart24
+ persist20()
 }
 function line24(parent,main,detail='',action='',fn){
  const row=document.createElement('div'),text=document.createElement('div'),label=document.createElement('strong')
@@ -4971,6 +4981,7 @@ function finishStats24(){
  if(roster24[me])roster24[me].run=s.run
  const rivalry=rivalResults29(me,s),progress=progress29(s,me,won)
  const earned=unlock24()
+ if(s.centuryRound===roundStart24)earned.push(centuryGoal[0])
  const longest=chain.reduce((a,e)=>!a||e.letters.length>a.letters.length?e:a,null)
  const fast=chain.filter(e=>e.ms>0).sort((a,b)=>a.ms-b.ms)[0]
  latest24={duration:Math.floor((Date.now()-roundStart24)/1000),rivalry,progress,earned,run:s.run,
@@ -5302,6 +5313,7 @@ function takeState(m){
  incoming=m.incoming;armed=m.armed;if(!hosting)hands=[];hands[seat]=m.hand
  m.chain.forEach((e,i)=>{if(chain[i])e.art=chain[i].art})
  chain=m.chain
+ unlockCentury(chain.length)
  if(!wasLive||category!==m.category)choose(m.category)
  view('game')
  if(m.clock)startClock(m.clock,m.clockLength)
@@ -6867,6 +6879,7 @@ function puzzle20(day){
  return puzzle20(day-1)
 }
 function home20(){
+ unlockCentury()
  updateClub()
  const d=todayIndex(),stats=profile?.daily||guestDaily
  const account=$('#account20')
