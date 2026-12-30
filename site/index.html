@@ -970,7 +970,15 @@ dialog:has(#shop32) #question{margin:0 0 10px}
 #shop32 .Epic{background:#cea6ff}
 #shop32 .Legendary{background:#ffcb54}
 #shop32 .Mythic{background:linear-gradient(115deg,#ff89b9,#f7acff,#86e8ff)}
-#shop32 .preview39{background:var(--ui);color:var(--type);margin-top:0}
+#shop32 .goods32 article button.preview39{display:grid;grid-template:1fr auto / minmax(0,1fr);justify-items:center;position:relative;overflow:hidden;isolation:isolate;margin:0;padding:0;width:100%;height:clamp(150px,23dvh,196px);border:2px solid #7361b0;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#6553ad,#221b48 78%);color:white;box-shadow:none;transform:none}
+#shop32 button.preview39:hover,#shop32 button.preview39:focus-visible{border-color:var(--lime)}
+#shop32 .preview39 .stage40{display:grid;place-items:center;position:relative;width:100%;height:100%;min-height:0}
+#shop32 .preview39 .avatar{width:min(62%,92px);height:auto;max-height:92px}
+#shop32 .preview39 .effect39{position:absolute;top:50%;left:50%;transform:scale(var(--scale40));z-index:1}
+#shop32 .preview39 .play40{z-index:2;background:#171431;display:block;width:100%;padding:8px 0;font-size:14px;line-height:1.2;color:#fff}
+#shop32 .preview39 .play40::before{content:'▶';color:#aff254;margin-right:6px;font-size:12px}
+#shop32 .preview39:has(.effect39) .play40::before{content:'↻'}
+#shop32 .goods32 article:has(.preview39){min-width:0}
 .effect39{position:fixed;z-index:9999;pointer-events:none;width:0;height:0}
 .effect39>*{position:absolute;inset:-12px auto auto -12px;font-size:17px}
 .effect39 b{font-size:38px;left:-23px}
@@ -7397,6 +7405,7 @@ function unlisted(){
 
 }
 function ask(title,body,label,fn){
+ previewObserver40?.disconnect()
  $('#yes').disabled=false
 $('#yes').hidden=false
 $('#question').textContent=title;$('#details').innerHTML=body;$('#yes').textContent=label;$('#cancel').hidden=!fn
@@ -7645,17 +7654,51 @@ function rarityTag39(el,price,season=false){
  const r=rarity39(price,season),tag=note33(el,r,'small')
  tag.className='rarity39 '+r
 }
-function animate39(node,loss,id){
+let previewObserver40
+modal.addEventListener('close',()=>{if(!modal.open)previewObserver40?.disconnect()})
+function preview40(sample,loss,id){
+ const [name,,symbol]=effectsList39[+loss][id]
+ const button=document.createElement('button')
+ button.type='button';button.className='preview39'
+ button.setAttribute('aria-label','Preview '+name+' '+(loss?'elimination':'victory')+' effect')
+ const stage=note33(button,'','span')
+ stage.className='stage40'
+ stage.innerHTML=iconFace(picks[0])
+ const label=note33(button,'Preview','span')
+ label.className='play40'
+ button.title=symbol+' '+name+' · Play preview'
+ sample.replaceWith(button)
+ function play(){
+  previewObserver40?.unobserve(button)
+  stage.querySelector('.effect39')?.remove()
+  const avatar=stage.firstElementChild
+  for(const a of avatar.getAnimations())if(a.id==='preview40')a.cancel()
+  stage.style.setProperty('--scale40',Math.min(1,stage.clientWidth/230,stage.clientHeight/180))
+  animate39(avatar,loss,id,stage)
+  label.textContent='Replay'
+ }
+ button.onclick=play
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  previewObserver40??=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting&&e.intersectionRatio>=.65&&e.target.isConnected&&modal.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    e.target.playPreview()
+   }
+  },{threshold:.65})
+  button.playPreview=play
+  previewObserver40.observe(button)
+ }
+}
+function animate39(node,loss,id,stage=null){
  if(!node)return
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- if(reduced&&!node.closest('dialog'))return
+ if(!stage&&matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const fx=effectsList39[+loss][id]||effectsList39[+loss][0]
- const {x,y,width,height}=node.getBoundingClientRect()
- const layer=note33(node.closest('dialog')||document.body,'')
+ const layer=note33(stage||document.body,'')
  layer.className='effect39';layer.setAttribute('aria-hidden','true')
- layer.style.left=x+width/2+'px';layer.style.top=y+height/2+'px'
- if(reduced){note33(layer,fx[2],'b');setTimeout(()=>layer.remove(),1200);return}
- const anim=(item,frames,ms)=>item.animate(frames,{duration:ms,easing:'ease-out',fill:item===node?'none':'forwards'})
+ if(!stage){
+  const {x,y,width,height}=node.getBoundingClientRect()
+  layer.style.left=x+width/2+'px';layer.style.top=y+height/2+'px'
+ }
+ const anim=(item,frames,ms)=>item.animate(frames,{id:stage?'preview40':'game39',duration:ms,easing:'ease-out',fill:item===node?'none':'forwards'})
  if(loss){
   const end=['translateY(12px)','scale(.88)','scale(.2)','rotate(540deg) scale(0)','translateY(-28px)'][id]||'scale(.7)'
   anim(node,[{opacity:1},{transform:end,opacity:.18,filter:id===1?'hue-rotate(135deg) brightness(1.7)':'grayscale(1)'},{opacity:.6,transform:'none'}],1000)
@@ -7737,9 +7780,7 @@ function specialStore39(goods,s,group,personal){
   const card=note33(goods,'','article'),sample=note33(card,'')
   sample.className='sample32'
   if(fx){
-   sample.innerHTML=iconFace(picks[0])
-   const preview=button33(card,effectsList39[k-9][j][2]+' Preview',()=>animate39(sample.firstElementChild,k===10,j))
-   preview.className='preview39'
+   preview40(sample,k===10,j)
   }else if(!k)wall38(sample,j)
   else{
    sample.innerHTML=iconFace(k===8?picks[0]:shopFace32(picks[0],k,shop32[k][1][j][2]))
