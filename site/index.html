@@ -1029,6 +1029,30 @@ body:not(.dark) .insignia53[data-effect="prism"]{background-image:linear-gradien
 @keyframes pulse53{to{filter:drop-shadow(0 0 5px #f541eb);opacity:.8}}
 @keyframes frost53{to{filter:drop-shadow(3px 1px 3px #36bcfc)}}
 @keyframes fire53{to{filter:drop-shadow(0 -3px 2px #ff592c)}}
+#inviteActions #inviteFriends55,#inviteAlert55{background:var(--lime);color:var(--ink);border:2px solid var(--ink);padding:10px 15px;border-radius:13px;font-size:15px}
+#inviteAlert55{max-width:95%;margin:12px auto;position:relative;z-index:2}
+#club24 #picker55,#inbox55{display:grid;gap:8px}
+#club24 .stat24 .status55{font-size:13px;margin:4px 0;color:var(--type);display:flex;align-items:center;gap:6px}
+.status55::before{content:"";width:9px;height:9px;border-radius:50%;background:#9994ac}
+.status55[data-state="online"]::before{background:#78dc42;box-shadow:0 0 6px #95ff6499}
+.status55[data-state="playing"]::before{background:#ffab4a;box-shadow:0 0 6px #ff8a4c99}
+#club24 :is(.watch55,.send55,#picker55>button,#inbox55 button){color:var(--ink);background:var(--lime);border-radius:11px;padding:8px 11px;font-size:14px}
+#club24 .watch55{background:#88deff}
+#club24 #inbox55 button:last-child{background:var(--panel);color:var(--type)}
+#club24 .stat24[data-friend55] button{margin:0}
+#club24 .stat24[data-friend55]>div{flex:1 1 124px}
+#crowd55{font-size:13px;color:var(--type);background:var(--panel);border-radius:20px;padding:7px 12px;margin:4px auto 10px}
+#watch55{display:grid;gap:12px;min-width:0}
+#watch55 p{font-size:15px;margin:0;color:var(--type)}
+#watch55 .board55{display:grid;gap:6px;overflow-wrap:anywhere;max-height:48vh;overflow:auto;text-align:left;font-size:15px}
+#watch55 .prompt55{background:#82d8ff;color:#12112e;text-align:center;padding:11px;border-radius:12px;font-weight:900;font-size:20px}
+#watch55 .seat55{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px;border-radius:10px;background:var(--panel);color:var(--type);border:2px solid var(--ink)}
+#watch55 .active55{border-color:var(--lime)}
+#watch55 .cheers55{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#watch55 .cheers55 button{font-size:23px;background:var(--panel);border-radius:10px;padding:7px;margin:0}
+.toast55{position:fixed;z-index:2000;left:50%;translate:-50% 0;bottom:10vh;max-width:90vw;pointer-events:none;padding:12px 20px;font-size:18px;border:3px solid #171633;border-radius:22px;background:#ffe293;color:#181732;font-weight:850;box-shadow:0 5px #17163355}
+@media(prefers-reduced-motion:no-preference){.toast55{animation:cheer55 2.3s ease both}}
+@keyframes cheer55{0%{opacity:0;transform:translateY(16px) scale(.8)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-28px)}}
 /* Celestial cosmetics */
 #shop32 .Celestial{background:linear-gradient(110deg,#71f8ff,#c2baff 30%,#ffcffa 40%,#fff 48%,#b4ceff 55%,#71f8ff 75%) 0 50% / 300% 100%;color:#17133b;box-shadow:0 0 10px #67edff70}
 #shop32 .Celestial::before{content:"✦";display:inline-block;margin-right:4px;color:#473197}
@@ -3693,7 +3717,7 @@ var qrcode = function() {
 <button id="friends25" title="Friends list" aria-label="Friends list"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5"/></svg><span>Friends</span></button><button id="sound" aria-label="Mute sounds" title="Mute sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span>How to play</span></button><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>New game</span></button></div></nav></header>
 <div id="up32" role="status" hidden></div>
 <main>
-<div id="welcome"><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example" aria-label="Andrea Pirlo to Omar Rekik to Kanté to Erling Haaland">
+<div id="welcome"><button hidden id="inviteAlert55"></button><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example" aria-label="Andrea Pirlo to Omar Rekik to Kanté to Erling Haaland">
 <span>Andrea Pirl<b>o</b></span><span><b>O</b>mar Reki<b>k</b></span><span><b>K</b>ant<b>é</b></span><span><b>E</b>rling Haaland</span>
 </div><div class="modes">
 <button id="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>Online<small>Create or join · 2–8 players</small></span><i>→</i></button>
@@ -3714,7 +3738,7 @@ var qrcode = function() {
 <button type="button" id="roomAccount">Sign in</button><div id="catHolder"></div>
 <input id="code" maxlength="10" placeholder="Room code" aria-label="Room code" autocomplete="off" hidden>
 <button class="play" id="connect">Create room</button></div>
-<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><div id="inviteActions"><button id="lobbyBoard24">Daily scores</button><button id="copyCode">Copy code</button><button id="copyInvite"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M13 6l2-2a5 5 0 017 7l-4 4a5 5 0 01-7 0M11 18l-2 2a5 5 0 01-7-7l4-4a5 5 0 017 0"/></svg><span>Copy invite link</span></button><button id="qrOpen">QR code</button></div><input hidden id="inviteText" aria-label="Room invite link" readonly><div class="matchInfo" id="roomInfo" aria-live="polite">
+<div id="waiting" hidden><div class="label">Room code</div><strong id="room"></strong><div id="inviteActions"><button id="inviteFriends55">Invite friends</button><button id="lobbyBoard24">Daily scores</button><button id="copyCode">Copy code</button><button id="copyInvite"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M13 6l2-2a5 5 0 017 7l-4 4a5 5 0 01-7 0M11 18l-2 2a5 5 0 01-7-7l4-4a5 5 0 017 0"/></svg><span>Copy invite link</span></button><button id="qrOpen">QR code</button></div><input hidden id="inviteText" aria-label="Room invite link" readonly><div class="matchInfo" id="roomInfo" aria-live="polite">
  <div><label for="roomMode">Game mode</label><select id="roomMode"></select><strong id="watchMode"></strong></div>
  <div><label for="roomCategory">Category</label><select id="roomCategory"></select><strong id="watchCategory"></strong></div>
 </div>
@@ -3736,7 +3760,7 @@ var qrcode = function() {
 <div id="party33" hidden></div>
 <div id="extras29" aria-live="polite" hidden></div>
 <div id="switch27" hidden aria-live="polite"></div>
-<div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
+<button id="crowd55" hidden></button><div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
 <section>
 <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
 <g transform="rotate(-16 240 136)"><path fill="#385cfb" d="M0 74H290V219H-20L110 197H13L145 163H-40L140 131H40L182 103Z"/>
@@ -6496,6 +6520,7 @@ function resetMode(){
  roundSeats=[];roundKeys=[];spin=-1;swapLeft=stage=0;reason=boost='';armed=incoming=null
  if(matchActive&&category!==baseCat)choose(baseCat)
  matchActive=false
+ queueMicrotask(()=>pulse55())
  $('#twist').hidden=true
 }
 function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0],series=null){
@@ -6510,7 +6535,7 @@ function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0],series=null
  roundStart24=Date.now();hostSnapshot24=null
  if(!live)roster24=[safeCard24(playerCard24()),null]
  else roster24=[safeCard24(roster24[0]),...guests.map(g=>safeCard24(g.card))]
- seed=key;matchActive=true;luckCooldown=0
+ seed=key;matchActive=true;luckCooldown=0;stopWatching55();queueMicrotask(()=>pulse55())
  misses39={};eliminatedAt39=null;seenOut39=[]
  cycleSeats=players.map((_,i)=>i);roundsLeft=rules.rounds
  const auto=auto27()
@@ -7848,6 +7873,270 @@ function applyHandle26(){
  field.readOnly=!!profile?.club?.handle
  if(field.readOnly)field.value=profile.club.handle
 }
+const tab55=token24(),sent55=new Map()
+let friends55=null,epoch55=0,activity55='',studio55=null,watching55=null,visible55=true
+const playing55=()=>matchActive&&!ended
+const signed55=()=>profile?.club?.handle&&profile.club.ticket?profile.club:null
+async function rpc55(s,action,arg=''){
+ const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_presence',{
+  method:'POST',headers:{apikey:directory26.key,'Content-Type':'application/json'},
+  body:JSON.stringify({actor:s.id,ticket:s.ticket,tab_id:tab55,action,arg}),
+  keepalive:action==='leave',signal:AbortSignal.timeout(10000)
+ })
+ if(!r.ok)throw Error('Friends unavailable. Try again.')
+ const result=await r.json()
+ if(result.error)throw Error(result.error)
+ return result
+}
+function leave55(){
+ visible55=false;epoch55++;friends55=null;activity55=''
+ stopWatching55();closeStudio55()
+ const s=signed55()
+ if(s)rpc55(s,'leave').catch(()=>{})
+}
+function pulse55(force=false){
+ const s=signed55()
+ if(!visible55||!s)return
+ const playing=playing55()
+ if(!playing||s.noWatch55||live&&$('#anon').checked)closeStudio55()
+ else if(!studio55)startStudio55(s)
+ const channel=studio55?.peer?.open?studio55.channel:''
+ const action=playing?'playing':'online',key=s.id+action+channel
+ if(!force&&activity55===key)return
+ activity55=key
+ const seq=++epoch55
+ rpc55(s,action,channel).then(({people,inbox})=>{
+  if(s!==signed55()||seq!==epoch55)return
+  friends55=people
+  for(const [conn,user] of studio55?.viewers||[])if(!people[user.id])conn.close()
+  refresh55()
+  const pending=inbox.filter(x=>!inRoom25()||x.room!==roomCode)
+  incoming29=!!pending.length;alert26(incoming26)
+  if($('#inbox55'))drawInvites55($('#inbox55'),s,pending)
+  const alert=$('#inviteAlert55')
+  alert.hidden=!pending.length||live||matchActive
+  if(!alert.hidden)alert.textContent='✉ '+pending[0].name+' invited you · View'
+ }).catch(()=>{if(seq===epoch55){friends55=null;refresh55()}})
+}
+setInterval(()=>{if(!document.hidden||playing55())pulse55(true)},20000)
+window.addEventListener('pagehide',leave55)
+window.addEventListener('pageshow',()=>{visible55=true;pulse55(true)})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse55(true)})
+function refresh55(){
+ for(const row of document.querySelectorAll('[data-friend55]')){
+  const id=row.dataset.friend55,state=friends55?.[id]?.state
+  const label=row.querySelector('.status55')
+  label.dataset.state=state||'unknown'
+  label.textContent=state==='playing'?'In game':state==='online'?'Online':state==='offline'?'Offline':'Checking status'
+  const watch=row.querySelector('.watch55')
+  if(watch)watch.hidden=!friends55?.[id]?.watch||playing55()||live||roster24.some(c=>inRoom25()&&c?.id===id)
+  const invite=row.querySelector('.send55')
+  if(invite){
+   const reason=inviteReason55(id)
+   invite.disabled=!!reason;invite.textContent=reason||'Invite'
+  }
+ }
+}
+function inviteReason55(id){
+ if(!inRoom25())return 'Room closed'
+ if(roster24.some(c=>c?.id===id))return 'In lobby'
+ if(lobbyNames24.length>=8)return 'Full'
+ if(sent55.get(roomCode+id)>Date.now())return 'Invited'
+ return ''
+}
+function friendRow55(row,p,canWatch){
+ row.dataset.friend55=p.id
+ note33(row.firstChild,'','small').className='status55'
+ if(canWatch){
+  const button=button33(row,'Spectate',()=>spectate55(p))
+  button.className='watch55';button.hidden=true
+ }
+}
+function inviteButton55(row,p){
+ const b=button33(row,'Invite',async()=>{
+  if(inviteReason55(p.id))return refresh55()
+  b.disabled=true;b.textContent='Sending…'
+  const result=await sendChallenge29(p)
+  if(!row.isConnected)return
+  refresh55()
+  const status=$('#sent55')||$('#search26 [role=status]')
+  if(status)status.textContent=result?'Invite sent to @'+p.name+' · Valid for 10 minutes':'Could not send. Try again or share the link.'
+ })
+ b.className='send55'
+}
+async function inviteFriends55(){
+ const s=signed55()
+ if(!s){
+  ask('Invite friends','<p>Sign in and claim a public username in Friends, or use the invite link or QR code.</p>',profile?'Friends':'Sign in',()=>profile?openClub(2):account20())
+  return
+ }
+ const room=roomCode
+ ask('Invite friends','<div id="club24"><p role="status" id="sent55">Loading friends…</p><div id="picker55" class="rows24"></div></div>','Done')
+ const box=$('#picker55'),status=$('#sent55')
+ pulse55(true)
+ try{
+  const {players:list}=await request26(s,'list')
+  if(s!==signed55()||!box.isConnected||room!==roomCode)return
+  const friends=list.filter(p=>p.status==='friend')
+  status.textContent=friends.length?'Room '+room+' · Invites last 10 minutes':'No confirmed friends yet.'
+  for(const p of friends){
+   const row=line24(box,'@'+p.name)
+   friendRow55(row,p,false);inviteButton55(row,p)
+  }
+  refresh55()
+  button33(box,'Manage friends',()=>openClub(2))
+ }catch{status.textContent='Unable to load friends. Try the invite link.'}
+}
+$('#inviteFriends55').onclick=inviteFriends55
+$('#inviteAlert55').onclick=()=>openClub(2)
+function sharing55(rows,s){
+ const row=line24(rows,'Friend spectating','Friends can watch your public game and react.','',null)
+ const b=button33(row,s.noWatch55?'Off':'On',()=>{
+  s.noWatch55=!s.noWatch55;persist20();pulse55(true)
+  b.textContent=s.noWatch55?'Off':'On'
+  b.setAttribute('aria-pressed',String(!s.noWatch55))
+ })
+ b.setAttribute('aria-pressed',String(!s.noWatch55))
+}
+// Spectators have a separate, read-only peer. Never forward a player snapshot.
+function publicBoard55(){
+ const hidden=spin===14,waiting=opening||wheelPending||!!party33.draft
+ return {t:'board',mode:modes[mode][0],category:categories[category],turn,ended,
+  phase:ended?'Game over':waiting?'Getting ready':review?'Answer review':spin===11?'End with':'Start with',
+  letter:hidden||waiting?'':requiredLetter||'Any',seconds:deadline?Math.ceil(Math.max(0,deadline-performance.now())/1000):null,
+  seats:players.map((name,i)=>({name,hp:lives[i]?.hp,out:!!out[i],winner:ended&&won29(i)})),
+  count:chain.length,answers:hidden?[]:chain.slice(-5).reverse().map(x=>x.name)}
+}
+function crowd55(){
+ const b=$('#crowd55')
+ b.hidden=!signed55()||!playing55()||live&&$('#anon').checked
+ b.textContent=signed55()?.noWatch55?'Spectating off':'Spectators · '+(studio55?.viewers.size||0)
+}
+$('#crowd55').onclick=()=>openClub(2)
+function closeStudio55(){
+ const old=studio55
+ if(!old)return
+ studio55=null
+ clearInterval(old.job)
+ for(const c of old.viewers.keys())trySend(c,{t:'end'})
+ setTimeout(()=>old.peer.destroy(),150)
+ crowd55()
+}
+function startStudio55(s){
+ const channel=token24()
+ let server
+ try{server=new Peer('ll-watch-'+channel,{secure:true,debug:0})}catch{return}
+ const stage=studio55={peer:server,channel,viewers:new Map()}
+ const current=()=>stage===studio55&&signed55()===s&&playing55()&&!s.noWatch55
+ server.on('open',()=>{if(current())pulse55()})
+ server.on('error',()=>{if(stage===studio55&&!server.open)closeStudio55()})
+ server.on('disconnected',()=>{if(stage===studio55)closeStudio55()})
+ server.on('connection',c=>{
+  let last=0
+  c.on('open',async()=>{
+   try{
+    if(!current()||stage.viewers.size>=8||typeof c.metadata?.pass!=='string')return c.close()
+    const {viewer,id}=await rpc55(s,'verify',c.metadata.pass)
+    if(!current()||!c.open||!viewer||!validId24(id)||stage.viewers.size>=8)return c.close()
+    stage.viewers.set(c,{id,viewer});crowd55()
+    trySend(c,publicBoard55())
+   }catch{c.close()}
+  })
+  c.on('data',msg=>{
+   const user=stage.viewers.get(c)
+   if(!user||!current()||!emoji55(msg?.index)||Date.now()-last<1400)return
+   last=Date.now()
+   const reaction={t:'cheer55',name:user.viewer,index:msg.index}
+   if(live)send(reaction)
+   else cheer55(reaction)
+  })
+  const remove=()=>{stage.viewers.delete(c);crowd55()}
+  c.on('close',remove);c.on('error',remove)
+ })
+ stage.job=setInterval(()=>{
+  if(!current()){closeStudio55();pulse55();return}
+  if(!stage.viewers.size)return
+  const board=publicBoard55()
+  for(const c of stage.viewers.keys())trySend(c,board)
+ },600)
+}
+const emoji55=n=>Number.isInteger(n)&&n>=0&&n<8
+const cheers55=new Map()
+function cheer55(m){
+ if(!playing55()||!emoji55(m.index)||typeof m.name!=='string'||m.name.length>18)return
+ const node=note33(document.body,reactions[m.index][0]+' @'+m.name+' · Spectator')
+ node.className='toast55';node.setAttribute('role','status')
+ document.querySelectorAll('.toast55').forEach(x=>{if(x!==node)x.remove()})
+ setTimeout(()=>node.remove(),2300)
+ for(const c of studio55?.viewers.keys()||[])trySend(c,{t:'cheer55',index:m.index,name:m.name})
+}
+function stopWatching55(){
+ const old=watching55
+ watching55=null
+ if(old){clearTimeout(old.timer);old.peer.destroy()}
+}
+function watchBoard55(box,m){
+ if(!Array.isArray(m?.seats)||m.seats.length>8||!Array.isArray(m.answers))return
+ const board=box.querySelector('.board55')
+ board.replaceChildren()
+ note33(board,m.mode+' · '+m.category,'strong')
+ const prompt=note33(board,m.phase+' '+(m.letter||'')+(m.seconds==null?'':' · '+m.seconds+'s'))
+ prompt.className='prompt55'
+ for(const [i,p] of m.seats.entries()){
+  const row=note33(board,'')
+  row.className='seat55'+(i===m.turn&&!m.ended?' active55':'')
+  note33(row,p.name,'strong')
+  note33(row,p.winner?'Winner':p.out?'Out':(i===m.turn&&!m.ended?'Playing · ':'')+'♥ '+p.hp,'span')
+ }
+ note33(board,'Chain · '+m.count,'strong')
+ for(const name of m.answers.slice(0,5))note33(board,name,'div')
+}
+async function spectate55(friend){
+ const s=signed55()
+ if(!s||live||playing55())return
+ stopWatching55()
+ ask('Watching @'+friend.name,'<div id="watch55"><p role="status">Connecting…</p><div class="board55"></div><div class="cheers55"></div></div>','Stop watching')
+ const box=$('#watch55'),status=box.firstChild,bar=box.lastChild
+ function fail(text){if(box.isConnected&&modal.open){status.textContent=text;bar.replaceChildren();stopWatching55()}}
+ try{
+  const {channel,pass}=await rpc55(s,'watch',friend.id)
+  if(!box.isConnected||!modal.open||s!==signed55()||playing55())return
+  if(!validId24(channel)||!pass)throw Error()
+  const viewer=new Peer(undefined,{secure:true,debug:0})
+  const session=watching55={peer:viewer}
+  const current=()=>watching55===session
+  const timeout=()=>{clearTimeout(session.timer);session.timer=setTimeout(()=>{if(current())fail('Stream unavailable. Reopen Friends to try again.')},15000)}
+  timeout()
+  modal.addEventListener('close',()=>{if(current())stopWatching55()},{once:true})
+  viewer.on('error',()=>{if(current())fail('Could not connect to this game.')})
+  viewer.on('open',()=>{
+   if(!current())return
+   const c=viewer.connect('ll-watch-'+channel,{reliable:true,metadata:{pass}})
+   c.on('close',()=>{if(current())fail('Spectating ended.')})
+   c.on('error',()=>{if(current())fail('Connection lost.')})
+   c.on('data',m=>{
+    if(!current())return
+    if(!box.isConnected||!modal.open||playing55())return stopWatching55()
+    if(m?.t==='end')return fail('Spectating ended.')
+    if(m?.t==='cheer55'&&emoji55(m.index)){status.textContent=reactions[m.index][0]+' @'+m.name;return}
+    if(m?.t!=='board')return
+    timeout()
+    watchBoard55(box,m)
+    if(!bar.children.length){
+     status.textContent='Live · Spectating'
+     reactions.slice(0,8).forEach(([emoji,name],index)=>{
+      const b=button33(bar,emoji,()=>{
+       trySend(c,{index})
+       for(const el of bar.children)el.disabled=true
+       setTimeout(()=>{for(const el of bar.children)el.disabled=false},1500)
+      })
+      b.setAttribute('aria-label',name)
+     })
+    }
+   })
+  })
+ }catch{fail('Could not watch this game. Refresh Friends and try again.')}
+}
 let waitingChallenge29=null,incoming29=false
 async function challengeRPC29(s,action,target='',room=''){
  const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_challenge',{
@@ -7864,11 +8153,14 @@ async function sendChallenge29(p){
  net('Challenging '+p.name+'…')
  try{
   await challengeRPC29(s,'send',p.id,room)
-  if(room===roomCode)net('Challenge sent to '+p.name+' · Valid for 10 minutes')
+  sent55.set(room+p.id,Date.now()+600000)
+  if(room===roomCode)net('Invite sent to '+p.name+' · Valid for 10 minutes')
+  return true
  }catch{net('Challenge unavailable. Share the invite link instead.')}
 }
 function challengeButton29(row,p){
  if(live||matchActive)return
+ if(inRoom25())return inviteButton55(row,p)
  const b=document.createElement('button')
  b.textContent='Challenge'
  b.onclick=()=>{
@@ -7880,19 +8172,25 @@ function challengeButton29(row,p){
  }
  row.append(b)
 }
-async function inbox29(rows){
+function inbox29(rows){
  const s=club()
  if(!s.handle||live||matchActive)return
  const box=document.createElement('div')
+ box.id='inbox55'
  rows.prepend(box)
- try{
-  const list=await challengeRPC29(s,'list')
-  if(!box.isConnected||s!==club())return
-  incoming29=!!list.length;alert26(incoming26)
+}
+function drawInvites55(box,s,list){
+  if(box.dataset.invites===JSON.stringify(list))return
+  box.dataset.invites=JSON.stringify(list)
+  box.replaceChildren()
   for(const p of list){
    if(!/^[A-HJ-NP-Z2-9]{8}$/.test(p.room))continue
-   const dismiss=()=>challengeRPC29(s,'dismiss',p.id,p.room).catch(()=>{})
-   const row=line24(box,'⚔ '+p.name+' challenged you','Room '+p.room,'Join',()=>{
+   const dismiss=async()=>{
+    $('#inviteAlert55').hidden=true
+    await challengeRPC29(s,'dismiss',p.id,p.room).catch(()=>{})
+    pulse55(true)
+   }
+   const row=line24(box,'✉ '+p.name+' invited you','Room '+p.room,'Join',()=>{
     if(inRoom25()&&roomCode!==p.room){net('Leave this room before joining another.');modal.close();view('lobby');return}
     dismiss();modal.close();incoming29=list.length>1;alert26(incoming26)
     if(inRoom25()){view('lobby');return}
@@ -7902,7 +8200,6 @@ async function inbox29(rows){
    b.onclick=async()=>{await dismiss();openClub(2)}
    row.append(b)
   }
- }catch{box.textContent='Challenges unavailable. Try again shortly.'}
 }
 function rivalResults29(me,s){
  if(!profile||!live||roster24[me]?.id!==s.id)return ''
@@ -7929,8 +8226,6 @@ async function pending26(){
  if(!s?.handle||document.hidden||live||modal.open)return
  try{
   const result=await request26(s,'list')
-  const inbox=await challengeRPC29(s,'list').catch(()=>[])
-  if(s===profile?.club)incoming29=!!inbox.length
   if(s===profile?.club&&result.players&&!modal.open)alert26(result.players.some(x=>x.status==='received'))
  }catch{}
 }
@@ -8065,17 +8360,10 @@ async function titleAccess53(rows,s,personal){
  const slot=document.createElement('div')
  rows.prepend(slot)
  try{
-  const {moderator,gift,wall}=await titleRPC53(s,'info')
+  const {moderator,gift}=await titleRPC53(s,'info')
   if(!slot.isConnected||s!==profile?.club)return
   if(!personal&&moderator)line24(slot,'Mod menu','Custom titles and backgrounds','Open',()=>manageTitles53(s)).classList.add('modEntry53')
-  if(!personal&&wall)line24(slot,wall.name,'Custom background','View',()=>openShop32(0,true)).classList.add('gift53')
-  if(!gift)return
-  if(!personal){
-   const item=line24(slot,gift.title,'Your custom title','View',()=>openShop32(4,true))
-   item.classList.add('gift53')
-   style53(item.querySelector('strong'),gift.effect)
-   return
-  }
+  if(!personal||!gift)return
   const row=line24(slot,gift.title,'Custom title · Visible to players when equipped',gift.equipped?'Remove':'Equip',async()=>{
    const b=row.querySelector('button')
    b.disabled=true
@@ -8089,7 +8377,7 @@ async function titleAccess53(rows,s,personal){
   row.classList.add('gift53')
   style53(row.querySelector('strong'),gift.effect)
   if(gift.equipped&&s.title){s.title=0;persist20();openShop32(4,true)}
- }catch{if(slot.isConnected)line24(slot,'Custom titles unavailable','Try again shortly.','Retry',()=>personal?openShop32(4,true):openClub(2))}
+ }catch{if(personal&&slot.isConnected)line24(slot,'Custom titles unavailable','Try again shortly.','Retry',()=>openShop32(4,true))}
 }
 async function manageTitles53(s){
  if(s!==profile?.club)return
@@ -8251,7 +8539,7 @@ function playerSearch26(rows){
     const details=p.status==='friend'?'Friends · '+(c?.w||0)+' W / '+(c?.l||0)+' L':p.status==='received'?'Incoming request':p.status==='sent'?'Request sent':'Player'
     const label={friend:'Remove',received:'Accept',sent:'Cancel',available:'Add friend'}[p.status]
     const row=line24(list,'@'+p.name,details,label,()=>run(p.status==='available'?'request':p.status==='received'?'accept':'remove',p.id))
-    if(p.status==='friend')challengeButton29(row,p)
+    if(p.status==='friend'){friendRow55(row,p,true);challengeButton29(row,p)}
     if(p.status==='received'){
      const decline=document.createElement('button');decline.textContent='Decline';decline.onclick=()=>run('remove',p.id);row.append(decline)
     }
@@ -8271,6 +8559,8 @@ function playerSearch26(rows){
      }
     }
    }
+   refresh55()
+   if(action!=='list'&&action!=='search')pulse55(true)
   }catch{if(n===seq){status.textContent='Player directory unavailable. Try again shortly.';contacts()}}
   finally{if(n===seq)go.disabled=false}
  }
@@ -8312,7 +8602,10 @@ function openClub(tab=0){
    line24(rows,lobbyNames24[i],'Friend request · Open the lobby to decline','Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24);openClub(2)})
   })
   line24(rows,'Friends & rivalries','Challenge a confirmed directory friend to a 10-minute invite. W / L shows who outlasted whom in completed games. Teammates are excluded.')
-  if(profile){playerSearch26(rows);inbox29(rows);titleAccess53(rows,s,false)}
+  if(profile){
+   playerSearch26(rows);inbox29(rows);titleAccess53(rows,s,false)
+   if(s.handle){sharing55(rows,s);pulse55(true)}
+  }
  }
 }
 $('#clubOpen').onclick=()=>openClub()
@@ -8802,6 +9095,7 @@ function roster(names){
  $('#hostStart').disabled=reconnecting||names.length<2||rules.teams&&!balanced29(names.length)||setupBlocked27()
  $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':rules.teams&&!balanced29(names.length)?'Teams need 4, 6 or 8 players':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
  lobbyExtra33(names)
+ refresh55()
  net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
 function updateLobby(){
@@ -8922,6 +9216,12 @@ function settle(ok){
 function cancelReview(){settle(false)}
 
 function command(from,m){
+ if(m?.t==='cheer55'){
+  if(!live||!playing55()||!emoji55(m.index)||typeof m.name!=='string'||m.name.length>18||Date.now()-(cheers55.get(from)||0)<900)return
+  cheers55.set(from,Date.now())
+  const msg={t:'cheer55',index:m.index,name:m.name}
+  cheer55(msg);broadcast(msg);return
+ }
  if(!live&&m?.t==='chat39'){post39(from,m.text);return}
  if(live&&party33.draft){
   if(m?.t==='ban39'&&(from===0||m.serial===serial))ban39(from,m.k)
@@ -8992,6 +9292,7 @@ function command(from,m){
  }
 }
 function receive(m){
+ if(live&&m?.t==='cheer55'){cheer55(m);return}
  if(m?.t==='level32'&&live&&roster24[m.from]){
   Object.assign(roster24[m.from],safeXP32(m.card))
   if(!opening)paintTeams()
@@ -9589,6 +9890,7 @@ function replay(settings){
 $('#rematch').onclick=nextPlaylist39
 
 function render(){
+ pulse55();crowd55()
  clearTimeout(blackoutJob)
  const darkRound=spin===14&&!ended&&chain.length>0
  $('#game').classList.toggle('blackout',darkRound&&hideAt<=performance.now())
@@ -10807,6 +11109,9 @@ function saveFace(i,j){
  refreshFaces.forEach(f=>f());home20()
 }
 function useProfile20(p,v){
+ if(profile)leave55()
+ visible55=true
+ $('#inviteAlert55').hidden=true
  document.body.style.removeProperty('--gift53')
  if(profile?.club)giftCache53.delete(profile.club)
  profile=p;vault20=v;if(p&&!p.club){p.club=newClub();persist20()}$('#roomAccount').hidden=!!p
@@ -10815,7 +11120,7 @@ function useProfile20(p,v){
  if($('#name1').disabled)$('#guest1').click()
  $('#anon').checked=false;$('#nickname').disabled=false
  $('#name1').value=$('#nickname').value=p?.name||''
- applyHandle26();incoming29=false;alert26(false);setTimeout(pending26,400)
+ applyHandle26();incoming29=false;alert26(false);pulse55(true);setTimeout(pending26,400)
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }

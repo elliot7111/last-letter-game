@@ -250,6 +250,31 @@ function partySection(from,to){
  assert.ok(start>=0&&end>start)
  return partySource.slice(start,end)
 }
+test('Spectator boards omit private fields and hide the chain during Lights Out',()=>{
+ const snapshot=new Function('spin',`
+ const modes=[['Classic']],mode=0,categories=['Songs'],category=0,turn=0,ended=false,review=null,deadline=0,requiredLetter='R',opening=false,wheelPending=false,
+ party33={role:'secret'},players=['Player'],lives=[{hp:2,hand:'secret'}],out=[null],chain=[{name:'Rental',proof:'secret'}]
+ ${partySection('function publicBoard55(', 'function crowd55(')}
+ return publicBoard55()
+ `)
+ assert.ok(!JSON.stringify(snapshot(-1)).includes('secret'))
+ assert.deepEqual(snapshot(-1).answers,['Rental'])
+ assert.equal(snapshot(-1).letter,'R')
+ assert.deepEqual(snapshot(14).answers,[])
+ assert.equal(snapshot(14).letter,'')
+})
+test('Lobby invitations check seats, current members and pending invites',()=>{
+ const reason=new Function('open','roster24','count','sent55',`
+ const inRoom25=()=>open,lobbyNames24={length:count},roomCode='room'
+ ${partySection('function inviteReason55(', 'function friendRow55(')}
+ return inviteReason55('friend')
+ `)
+ assert.equal(reason(false,[],1),'Room closed')
+ assert.equal(reason(true,[{id:'friend'}],2),'In lobby')
+ assert.equal(reason(true,[],8),'Full')
+ assert.equal(reason(true,[],2,new Map([['roomfriend',Date.now()+60000]])),'Invited')
+ assert.equal(reason(true,[],2,new Map([['roomfriend',0]])),'')
+})
 test('Custom titles are validated and only server labels appear in player tags',()=>{
  const api=new Function(`
  ${partySection('function validTitle53(', 'let display53=')}
