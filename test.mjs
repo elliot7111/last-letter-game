@@ -366,3 +366,34 @@ test('Complete seasonal sets unlock exactly one collector title, including past 
  assert.deepEqual(s.owned,[1])
  assert.equal(s.coins,0)
 })
+
+test('Song aliases share identities, respect prior credits and support artist-qualified guesses',()=>{
+ const songs=new Function(`
+ ${partySection('const clean=', '\n')}
+ ${partySection('function songKey(s)', '\n')}
+ const foreign=/[^\\x00-\\x7F]/,nativeKey=clean
+ const database=new Map([['CAKE','CAKE'],['STANDBYME','STANDBYME']]),spellings=new Map()
+ const credits=k=>k==='CAKE'?['Melanie Martinez']:[]
+ ${partySection('const vaultTitles42=', 'const sources=[')}
+ includeSongs42()
+ return {sharedSong42,database,songInput42,songChoice42,vaultDefaults42}
+ `)()
+ const {database,songInput42,songChoice42,vaultDefaults42}=songs
+ assert.equal(database.get('CAKE'),'CAKE')
+ assert.equal(songInput42('Stand By Me'),undefined)
+ assert.equal(songInput42('Cake by Someone Else'),undefined)
+ assert.notEqual(songInput42('Cake by Juice WRLD').id,'CAKE')
+ assert.ok(songs.sharedSong42('FLAVOR','Juice WRLD',{key:'CAKE',artist:'Juice WRLD'}))
+ assert.ok(songs.sharedSong42('CAKE','Juice WRLD',{key:'FLAVOR',artist:'Juice WRLD'}))
+ assert.ok(!songs.sharedSong42('CAKE','Melanie Martinez',{key:'FLAVOR',artist:'Juice WRLD'}))
+ for(const [key,alias,artist] of [
+  ['RENTAL','CHACHING','Juice WRLD'],['RENTAL','YOUNGRICHJUNKIE','Juice WRLD'],
+  ['CHALLENGER','IRONONME','Juice WRLD'],['MOLLY','NOTREAL','Playboi Carti'],
+  ['SEEMEAGAIN','NEVERSEEMEAGAIN','Kanye West'],['SDPINTERLUDEEXTENDED','SDPEXTENDED','Travis Scott']
+ ]){
+  assert.equal(songChoice42(key,artist).id,songChoice42(alias,artist).id)
+ }
+ assert.equal(vaultDefaults42.get('THECURSE').credit,'Travis Scott')
+ assert.ok(database.has('RENTAL'))
+ assert.equal(database.get('RENTAL'),database.get('CHACHING'))
+})
