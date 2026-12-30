@@ -904,12 +904,14 @@ body #switch27 button[aria-pressed=true]{background:#bca6ff}
 body dialog:has(#pass35){width:min(94vw,870px);max-width:94vw;padding:clamp(14px,3vw,26px);text-align:left}
 dialog:has(#pass35) #question{margin:0 50px 16px 0;font-size:26px}
 body dialog:has(#pass35) #yes{position:absolute;right:14px;top:14px;width:38px;height:38px;margin:0;padding:0;border-radius:12px;background:var(--panel);color:var(--type);box-shadow:none;border:2px solid var(--edge);font-size:0}
-dialog:has(#pass35) #yes:before{content:'×';font-size:24px}
+dialog:has(#pass35) #yes::before,dialog:has(#pass35) #yes::after{content:'';position:absolute;inset:0;margin:auto;width:18px;height:4px;background:currentColor;border-radius:4px;transform:rotate(45deg)}
+dialog:has(#pass35) #yes::after{transform:rotate(-45deg)}
 #pass35{font-size:15px;font-weight:650;line-height:1.35;color:var(--type)}
 #pass35 .sky35{background:radial-gradient(circle at 90% 25%,#ac67fa,transparent 35%),linear-gradient(115deg,#231948,#5235a7);border:2px solid #16102e;color:white;border-radius:19px;padding:20px;position:relative;overflow:hidden}
 .sky35>svg{position:absolute;width:100px;right:4%;top:1px;transform:rotate(12deg)}
 .sky35 strong{display:block;font-size:30px;margin:4px 0 12px}
 .sky35 small{color:#ffe28d;font-weight:850;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.sky35 [role=timer]{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:10px;background:#1a1539;color:#ffe28d;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 #pass35 progress{position:relative;display:block;width:100%;height:15px;appearance:none;border:3px solid #181334;border-radius:14px;overflow:hidden;background:#272047;accent-color:#a6f548;margin-bottom:8px}
 #pass35 progress::-webkit-progress-bar{background:#272047}
 #pass35 progress::-webkit-progress-value{background:#a6f548;border-radius:12px}
@@ -1009,6 +1011,40 @@ body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
 #extras29 :is(span,button,select){background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:13px;font-size:14px;padding:8px 12px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
 #extras29 button{background:#bdadff;color:#181534}
 #extras29 span:first-child{background:#ffdf83;color:#181534}
+body dialog:has(#club24){width:min(94vw,550px);max-width:94vw;padding:clamp(14px,4vw,22px)}
+dialog:has(#club24) #question{margin:0 0 12px}
+#club24:has(#progress36) .summary24{display:none}
+#club24 #progress36{margin:7px 0 12px;max-height:58dvh;align-content:start;gap:10px;font-size:15px;line-height:1.35}
+#progress36 .level36{border-radius:18px;border:2px solid #191435;padding:16px;background:linear-gradient(115deg,#281f58,#613cb0);color:white}
+.level36 .ring32{display:flex;align-items:center;gap:16px;padding:0 4px 10px}
+.level36 .avatar{width:48px;height:48px;flex-shrink:0}
+.level36 strong{font-size:21px;display:block}
+.level36 small{display:block;color:#ede4ff;font-size:14px}
+#club24 #progress36 progress{display:block;appearance:none;background:#191437;border:2px solid #191437;border-radius:20px;overflow:hidden;height:13px;margin:6px 0 9px;width:100%;accent-color:var(--fill36,#a6f548)}
+#progress36 progress::-webkit-progress-bar{background:#191437}
+#progress36 progress::-webkit-progress-value{background:var(--fill36,#a6f548);border-radius:12px}
+.level36 b{color:#bcff78}
+#progress36 details{background:var(--panel);color:var(--type);border-radius:15px;border:2px solid var(--edge);min-width:0}
+#progress36 summary{cursor:pointer;list-style:none;padding:12px 35px 12px 14px;position:relative;font-size:16px;font-weight:800}
+#progress36 summary::-webkit-details-marker{display:none}
+#progress36 summary:after{content:'';position:absolute;right:16px;top:calc(50% - 6px);width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#progress36 details[open] summary:after{transform:translateY(4px) rotate(225deg)}
+#progress36 summary small{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-top:3px}
+#progress36 .list36{margin:0 14px 12px;font-size:14px}
+#progress36 .item36{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--edge)}
+#progress36 .item36 small{display:block;font-size:13px;color:var(--muted)}
+#progress36 .item36 b{white-space:nowrap;font-size:14px}
+#progress36 .list36 p{margin:0 0 10px;font-size:14px}
+#progress36 .list36 strong{display:block;margin:10px 0 6px}
+#progress36 .guest36{font-size:13px;text-align:center;color:var(--muted)}
+#progress36 .guest36 button{color:inherit;text-decoration:underline;background:none;border:none;box-shadow:none;padding:4px;font-size:inherit}
+@media(max-width:500px){
+ #club24 .tabs24{display:grid;grid-template-columns:repeat(6,1fr)}
+ #club24 .tabs24 button{grid-column:span 2;font-size:13px}
+ #club24 .tabs24 button:nth-child(n+4){grid-column:span 3}
+ #progress36 .level36{padding:13px}
+ .level36 strong{font-size:18px}
+}
 #club24 progress{width:100%;height:13px;accent-color:#89d82d}
 #club24 .tabs24,#club24 .stat24{flex-wrap:wrap}
 #club24 .stat24>div:first-child{flex:1 1 130px;overflow-wrap:anywhere}
@@ -3482,7 +3518,7 @@ var qrcode = function() {
 <button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button>
 <div class="clubLinks34">
 <button id="seasonOpen"><span aria-hidden="true">🎟️</span>Season Pass <b>0 / 30</b></button>
-<button id="clubOpen">Player club</button>
+<button id="clubOpen">Player</button>
 </div>
 <div class="foot20"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
 <div id="lobby" hidden>
@@ -5038,6 +5074,11 @@ function prize35(n){
  }
  return '<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#29194b" stroke-width="3" stroke-linejoin="round">'+(art[n]||coin)+'<path fill="white" stroke="none" d="M84 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM10 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>'
 }
+function passTime36(now){
+ const end=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1)
+ const mins=Math.ceil((end-now.getTime())/60000)
+ return 'Ends in '+Math.floor(mins/1440)+'d '+Math.floor(mins%1440/60)+'h '+mins%60+'m'
+}
 function seasonScreen35(){
  ask('Season Pass','<div id="pass35"><div class="sky35">'+prize35(30)+'<small></small><strong></strong><progress max="3000" aria-label="Season XP"></progress><div class="between35"><span></span><b></b></div></div><div class="between35 browse35"><strong>Tier rewards</strong><div class="between35"><button aria-label="Previous tiers">←</button><button aria-label="Next tiers">→</button></div></div><div id="track35" tabindex="0" role="region" aria-label="Season rewards"></div><div class="between35 bottom35"><span>Earn XP in matches and quests. Claim before the monthly reset at 00:00 UTC. Duplicate cosmetics give 20 coins.</span><button id="claim35"></button></div><div role="status"></div></div>','Close')
  const root=$('#pass35'),track=$('#track35'),claim=$('#claim35'),s=club()
@@ -5053,9 +5094,26 @@ function seasonScreen35(){
  prev.onclick=()=>move(-1);next.onclick=()=>move(1);track.onscroll=nav
  const observer=new ResizeObserver(nav)
  observer.observe(track)
- modal.addEventListener('close',()=>observer.disconnect(),{once:true})
+ const timer=note33(root.querySelector('.sky35'),'')
+ timer.setAttribute('role','timer')
+ let month
+ function tick(){
+  if(!root.isConnected||!modal.open){cleanup();return}
+  const now=new Date()
+  if(month!==now.toISOString().slice(0,7)){
+   root.querySelector('[role=status]').textContent=''
+   draw(true)
+   updateClub()
+  }
+  const left=passTime36(now)
+  if(timer.textContent!==left)timer.textContent=left
+ }
+ const clock=setInterval(tick,1000)
+ function cleanup(){clearInterval(clock);observer.disconnect()}
+ modal.addEventListener('close',cleanup,{once:true})
  function draw(first){
   const p=questState33(s,todayIndex()),tier=Math.min(30,Math.floor(p.xp/100)),ready=tier-p.claimed
+  month=p.id
   const label=new Date(p.id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})
   $('.sky35 small').textContent=label+' · Free'
   $('.sky35 strong').textContent='Tier '+tier+' / 30'
@@ -5082,6 +5140,7 @@ function seasonScreen35(){
   }
  }
  draw(true)
+ tick()
  modal.scrollTop=0
 }
 function missionsPanel33(rows,s){
@@ -5327,25 +5386,6 @@ function xpHeader32(){
   if(prev.rank!==card.rank||prev.lvl!==card.lvl||prev.frame!==card.frame)send({t:'level32',card})
  }
 }
-function xpPanel32(rows,s){
- const info=level32(s),card=xpCard32(s)
- const hero=document.createElement('div')
- hero.className='xpHero32'
- hero.innerHTML=iconFace(profile?.face??picks[0])+'<div><strong></strong><small></small><progress></progress></div>'
- ring32(hero,card)
- hero.querySelector('strong').textContent=info.name+' · '+info.title
- hero.querySelector('small').textContent=info.total.toLocaleString('en-US')+' lifetime XP · '+(xpStep32-info.part)+' XP to go'
- const bar=hero.querySelector('progress');bar.max=xpStep32;bar.value=info.part;bar.setAttribute('aria-label','Level progress')
- rows.append(hero)
- line24(rows,'Permanent levels','Every 250 XP earns 10 coins. Prestige begins after level 100. Your XP carries across seasons.')
- const details=document.createElement('details')
- details.className='xpDetails32'
- details.innerHTML='<summary>How to earn XP &amp; level titles</summary>'
- line24(details,'Matches','5 XP per correct answer · 15 for finishing · 50 for winning · 10 per extra win in a streak')
- line24(details,'Milestones','30 XP per Daily Links puzzle · 100 per achievement · 200 for reaching 100 links in a match')
- line24(details,'Titles',levels32.map(([n,t])=>n+' '+t).join(' · '))
- rows.append(details)
-}
 function framesPanel32(rows,s,personal){
  const info=level32(s),card=xpCard32(s)
  const frames=document.createElement('div')
@@ -5365,16 +5405,46 @@ function framesPanel32(rows,s,personal){
  rows.append(label,frames)
 }
 function progressPanel29(rows,s){
- xpPanel32(rows,s)
- const r=season29(s),i=rank29(r.points)
- line24(rows,ranks29[i]+' · '+r.points+' RP',r.month+' UTC · '+(i===6?'Top rank':((i+1)*100-r.points)+' RP to '+ranks29[i+1]))
- const bar=document.createElement('progress')
- bar.max=100;bar.value=i===6?100:r.points%100;bar.setAttribute('aria-label','Season progress');rows.append(bar)
- line24(rows,'Monthly ranked season','Enable Ranked online. Win +25 RP, lose 10 RP. Earn 20 coins the first time you reach each new rank this month. Progress stays on your profile.')
- line24(rows,'Category mastery','Play 25 listed answers in a category across completed games to unlock its title.')
- mastery29.forEach((name,k)=>{
-  line24(rows,name,categories[k]+' · '+(s.mastery?.[k]||0)+' / 25'+(s.owned.includes(k+6)?' · Unlocked':''))
- })
+ rows.id='progress36'
+ const info=level32(s),next=info.level<100?'level '+(info.level+1):'Prestige '+(info.prestige+1)
+ const hero=note33(rows,'')
+ hero.className='level36'
+ hero.innerHTML='<div class="ring32">'+iconFace(profile?.face??picks[0])+'<div><strong>'+info.name+' · '+info.title+'</strong><small>'+info.total.toLocaleString('en-US')+' lifetime XP</small></div></div><progress aria-label="Level progress" max="'+xpStep32+'" value="'+info.part+'"></progress><b>'+(xpStep32-info.part)+' XP to '+next+'</b> · +10 coins'
+ ring32(hero.firstElementChild,xpCard32(s))
+ function section(title,hint){
+  const details=note33(rows,'','details'),header=note33(details,title,'summary')
+  if(hint)note33(header,hint,'small')
+  const list=note33(details,'');list.className='list36'
+  return list
+ }
+ function item(list,label,value,sub){
+  const row=note33(list,'');row.className='item36'
+  const text=note33(row,label,'span')
+  if(sub)note33(text,sub,'small')
+  note33(row,value,'b')
+ }
+ const all=mastery29.map((name,k)=>({name,category:categories[k],count:s.mastery?.[k]||0,done:s.owned.includes(k+6)}))
+ all.sort((a,b)=>Number(a.done)-Number(b.done)||b.count-a.count)
+ const closest=all.find(x=>!x.done),done=all.filter(x=>x.done).length
+ const mastery=section('Category titles · '+done+'/'+all.length,!closest?'All titles unlocked':closest.count?closest.category+' · '+closest.count+' / 25 for '+closest.name:'Unlock a title with 25 answers in one category')
+ note33(mastery,'Each answer in the game database counts when you finish the match. Your totals carry over between games.','p')
+ for(const x of all)item(mastery,x.category,x.done?'✓ Unlocked':x.count+' / 25',x.name)
+ const r=season29(s),i=rank29(r.points),top=i===ranks29.length-1
+ const rank=section('Monthly rank · '+ranks29[i],r.points+' RP · '+(top?'Top rank':((i+1)*100-r.points)+' RP to '+ranks29[i+1]))
+ const bar=note33(rank,'','progress')
+ bar.max=100;bar.value=top?100:r.points%100;bar.setAttribute('aria-label','Rank progress');bar.style.setProperty('--fill36','#80d7ff')
+ note33(rank,'Turn on Ranked in an online lobby to earn rank points (RP). Your rank resets on the first of each month at midnight UTC.','p')
+ item(rank,'Win','+25 RP');item(rank,'Loss','−10 RP');item(rank,'First time at each higher rank this month','+20 coins')
+ const guide=section('How levels work')
+ note33(guide,'You keep your XP every season. Each '+xpStep32+' XP earns a level and 10 coins. Prestige starts after level 100.','p')
+ for(const [label,xp] of [['Correct answer',5],['Finish a match',15],['Win a match',50],['Each extra win in a streak',10],['Solve Daily Links',30],['Earn a badge',100],['Reach 100 links in a match',200]])item(guide,label,'+'+xp+' XP')
+ note33(guide,'Level titles','strong')
+ for(const [level,title] of levels32)item(guide,title,'Level '+level)
+ if(!profile){
+  const guest=note33(rows,'Guest progress stays in this browser. ')
+  guest.className='guest36'
+  note33(guest,'Account','button').onclick=()=>account20()
+ }
 }
 const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29,...passTitles33]
 const prices24=[0,50,100,150,200,250]
@@ -5610,13 +5680,13 @@ function playerSearch26(rows){
 
 function openClub(tab=0){
  const s=club()
- ask('Player club','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
+ ask('Player','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
  const root=$('#club24'),rows=root.querySelector('.rows24')
  root.querySelector('.summary24').textContent='🔥 '+count24(s.run,'win')+' in a row · Best '+s.best+' · 🪙 '+s.coins
  ;['Rewards','Badges','Friends','Progress','Quests'].forEach((label,i)=>{
   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(tab===i));b.onclick=()=>openClub(i);root.querySelector('.tabs24').append(b)
  })
- if(!profile)line24(rows,'Playing as a guest','Sign in to save progress and add friends. Guest rewards stay in this browser.','Account',()=>account20())
+ if(!profile&&tab!==3)line24(rows,'Playing as a guest','Sign in to save progress and add friends. Guest rewards stay in this browser.','Account',()=>account20())
  if(tab===4){missionsPanel33(rows,s);return}
  if(tab===0){
   line24(rows,'Profile showcase','Pick up to three badges to share in online games.','View',()=>showcase33())
@@ -5652,7 +5722,7 @@ function updateClub(){
  const pass=s.pass33?.id===seasonKey29()?s.pass33:null
  const tier=Math.min(30,Math.floor((pass?.xp||0)/100))
  $('#seasonOpen b').textContent=tier+' / 30'+(tier>(pass?.claimed||0)?' · Claim':'')
- $('#clubOpen').textContent='🏆 Player club  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Gift ready')
+ $('#clubOpen').textContent='🏆 Player  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Gift ready')
 }
 function rival24(id,name){
  let x=club().contacts.find(c=>c.id===id)

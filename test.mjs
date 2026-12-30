@@ -254,3 +254,10 @@ test('Quests reset daily and on Mondays, pass progress lasts the season',()=>{
  assert.equal(s.week33.games,undefined)
  assert.equal(reset(s,32,2).xp,0)
 })
+test('Pass countdown follows UTC month ends including leap years and December',()=>{
+ const left=new Function('now',partySection('function passTime36(', 'function seasonScreen35(')+'return passTime36(now)')
+ assert.equal(left(new Date('2028-02-01T00:00:00Z')),'Ends in 29d 0h 0m')
+ assert.equal(left(new Date('2027-12-30T21:44:00Z')),'Ends in 1d 2h 16m')
+ assert.equal(left(new Date('2027-12-31T23:59:59Z')),'Ends in 0d 0h 1m')
+ assert.equal(left(new Date('2028-01-01T00:00:00Z')),'Ends in 31d 0h 0m')
+})
