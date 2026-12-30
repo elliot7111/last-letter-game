@@ -972,6 +972,43 @@ body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
 #club24 .stat24>div:first-child{flex:1 1 130px;overflow-wrap:anywhere}
 #teams .team.lime29{border-left:6px solid #a7ef4c}
 #teams .team.violet29{border-left:6px solid #b598ff}
+#party33,#pot33,.podium33{display:grid;gap:10px;text-align:center}
+#party33:not([hidden]),#pot33:not([hidden]){padding:14px 18px;border:2px solid var(--edge);background:var(--panel);color:var(--type);border-radius:17px;margin:12px auto;font-size:15px;overflow-wrap:anywhere}
+#party33 summary,#club24 summary{cursor:pointer;font-weight:850}
+#party33 details>div{padding-top:6px}
+#party33 button,#pot33 button,.inv33 button,#emotes .quick33{color:var(--ink);background:var(--lime);border-radius:12px;padding:8px 13px;border:2px solid var(--edge);font-size:14px}
+.voteRow33,.inv33{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inv33{margin:0 auto 10px;padding:5px;border-radius:16px;background:var(--panel)}
+.inv33 button{flex:1;background:var(--ui);color:var(--type)}
+.inv33 button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#party33 .podium33{display:flex;justify-content:center;align-items:end;gap:7px;min-height:145px}
+.podium33 div{border-radius:15px 15px 6px 6px;display:grid;justify-items:center;align-content:start;width:min(30%,160px);gap:4px;padding:10px 4px;min-height:108px;color:#1b1633;background:#d6d7ef;animation:rise33 .48s ease both}
+.podium33 div:first-child{min-height:145px;background:linear-gradient(150deg,#fff5a2,#ffbc42);animation-delay:.15s}
+.podium33 div:nth-child(3){background:#ffa379;min-height:96px}
+.podium33 .avatar{width:50px;height:50px}
+.podium33 div:first-child .avatar{width:70px;height:70px}
+.podium33 b{max-width:100%;overflow-wrap:anywhere}
+#emotes{flex-wrap:wrap}
+#emotes .quick33{height:auto;width:auto;background:var(--panel);color:var(--type);font-size:13px;padding:7px 10px}
+#teams .reaction.phrase33{font-size:14px;min-width:72px;width:auto;max-width:95%;height:auto;padding:7px;line-height:1.15;text-align:center;color:#191335}
+#members [role=button],#teams .portrait[role=button]{cursor:pointer}
+#modeGrid{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
+#shop32 .tabs24{grid-template-columns:1.3fr 1fr 1fr}
+#shop32 .stat24{flex-wrap:wrap}
+#shop32 .stat24 .avatar{width:40px;height:40px}
+@media(max-width:390px){#shop32 .tabs24{grid-template-columns:1fr 1fr}}
+#shop32 .rows24{display:grid;gap:7px}
+body[data-wall="4"],.sample32[data-wall="4"]{background-image:linear-gradient(130deg,#26e8b828,transparent 35%,#9a50fc55 50%,transparent 65%,#26e8b828);background-size:230% 230%;animation:flux33 10s ease infinite alternate}
+body[data-wall="5"],.sample32[data-wall="5"]{background-image:radial-gradient(#ffe476 1px,transparent 2px),radial-gradient(#98a8ff 1px,transparent 2px),repeating-linear-gradient(130deg,#783afc15,transparent 130px,#64e3ff25 132px);background-size:62px 62px,98px 98px,280px 280px;animation:meteor33 9s linear infinite}
+.ring32[data-frame="8"]{--halo:#91efff;animation:glow33 1.8s infinite alternate}
+.ring32[data-frame="9"]{--halo:#f2a0ff;animation:glow33 1.2s infinite alternate}
+.ring32[data-frame="10"]{--halo:#15fcc3;animation:glow33 .9s infinite alternate}
+.ring32[data-frame="11"]{--halo:#ffab30;animation:glow33 2s infinite alternate}
+@keyframes meteor33{from{background-position:0 0,0 0,0 0}to{background-position:-124px 124px,-98px 98px,-280px 280px}}
+@keyframes flux33{to{background-position:100% 80%}}
+@keyframes glow33{from{box-shadow:0 0 0 3px var(--rank32),0 0 4px var(--halo)}to{box-shadow:0 0 0 3px var(--rank32),0 0 19px 4px var(--halo)}}
+@keyframes rise33{from{opacity:0;transform:translateY(15px)}}
+@media(prefers-reduced-motion:reduce){body[data-wall],.ring32,.sample32,.podium33 div{animation:none!important}}
 #coinBalance{display:flex;align-items:center;gap:6px;border:2px solid var(--edge);background:var(--panel);color:var(--type);box-shadow:0 3px var(--edge);border-radius:13px;height:44px;padding:0 11px;font-size:16px;font-variant-numeric:tabular-nums}
 #coinBalance i{display:grid;place-items:center;width:22px;aspect-ratio:1;border-radius:50%;border:2px solid #8e480b;background:#ffca30;box-shadow:inset 0 2px #fff499,0 2px #bc650a}
 #coinBalance i:before{content:'';width:5px;height:11px;border-radius:4px;background:#d67c09;box-shadow:1px 1px #fff296}
@@ -3413,7 +3450,8 @@ var qrcode = function() {
  <div><label for="roomCategory">Category</label><select id="roomCategory"></select><strong id="watchCategory"></strong></div>
 </div>
 <div id="roomDetails"><p id="roomRules"></p><p id="roomTopic"></p></div>
-<div id="members"></div><button id="hostStart" class="play" disabled>Start game</button></div>
+<div id="members"></div><div id="pot33" hidden></div>
+<button id="hostStart" class="play" disabled>Start game</button></div>
 <p id="network" role="status"></p><p class="note">Share your room code with up to seven friends. The host starts the game and must keep the room open, even after elimination.</p>
 </div>
 <div id="setup" hidden>
@@ -3426,6 +3464,7 @@ var qrcode = function() {
 <div id="variants"><div id="modeTitle"><h2>Game mode</h2><button id="rulesMode">Mode guide</button></div><div id="modeGrid"></div><p id="modeDesc" aria-live="polite"></p></div><h2 class="choose">Category</h2><p id="catDesc" aria-live="polite"></p><div class="cats" role="group" aria-label="Categories"><button id="cat0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 7l5 4-2 5H9l-2-5zM12 7V2M7 11 3 9m14 2 4-2M9 16l-3 4m9-4 3 4"/></svg>Footballers</button><button id="cat1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4q9 3 18 0v7q0 8-9 11-9-3-9-11zM7 10h2m6 0h2M9 15q3 3 6 0"/></svg>Actors & actresses</button><button id="cat2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 4l3 3m4-4 3 3M10 13l4 2-4 2z"/></svg>Movies & series</button><button id="cat3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Countries</button><button id="cat4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h6v12m0 0V3h9v18M14 7h1m-1 4h1m-1 4h1"/></svg>Capital cities</button><button id="cat5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0m12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Songs</button><button id="cat6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>Music artists</button><button id="cat7" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v8H5q-2 0-2-2zM21 12h-4v8h2q2 0 2-2zM10 10v5m4-7v9"/></svg>Rappers &amp; rap groups</button><button id="cat8" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M12 8a2 3 0 1 0 0-6 2 3 0 1 0 0 6M19 10a2 3 0 1 0 0-6 2 3 0 1 0 0 6M5 17Q12 4 19 17Q21 23 12 20Q3 23 5 17Z"/></svg>Animals</button><button id="cat9" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V8h7v13m0-16 9-3v19M7 12h1m-1 4h1m7-8h1m-1 4h1m-1 4h1"/></svg>Cities</button><button id="cat10" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/></svg>Brands</button><button id="cat11" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6Zm1 3v5m-2-2.5h4m5 1h.1m2-2h.1"/></svg>Video games</button><button id="randomCat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-3-3 3 3-3 3M2 19h4c5 0 7-14 12-14h4m-3-3 3 3-3 3"/></svg>Random</button></div><p id="listenerNote" hidden>Music artists need 50,000 Spotify monthly listeners. For artists outside the rankings, name a song or album for the vote.</p><div class="lineup"><div class="slot"><label for="name1">Player 1</label><input id="name1" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest1">Play as guest</button></div><div class="slot"><label for="name2">Player 2</label><input id="name2" placeholder="Enter your name" maxlength="18" autocomplete="off"><button type="button" aria-pressed="false" id="guest2">Play as guest</button></div></div>
 <p role="status" id="hint"></p><button class="play" id="start">Start game</button></div><div id="game" hidden><div id="roulette" role="status" hidden><div><h2 id="drawCaption"></h2><div id="rim"><div id="disc"></div></div><h2 id="drawResult"></h2><p id="drawDetail"></p></div></div>
 <div class="matchInfo" id="gameInfo" aria-live="polite"><div>Game mode<strong id="currentMode"></strong></div><div>Category<strong id="currentCategory"></strong></div></div>
+<div id="party33" hidden></div>
 <div id="extras29" aria-live="polite" hidden></div>
 <div id="switch27" hidden aria-live="polite"></div>
 <div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
@@ -3858,15 +3897,15 @@ function poolTools27(){
  tools.children[1].onclick=()=>{rules.pool=allCategories27();selection();syncSetup()}
  tools.children[2].onclick=()=>{rules.pool=[];selection();syncSetup()}
 }
-function auto27(){return mode===1||randomCategory}
+function auto27(){return mode===1||mode===5||randomCategory}
 function setupBlocked27(){
- return (mode===1&&!rules.wheel.length)||(auto27()&&!pool27().length)
+ return (mode===5&&pool27().length<2)||(mode===1&&!rules.wheel.length)||(auto27()&&!pool27().length)
 }
 function rematchPool27(box,chosen,modeField,categoryField){
  function paint(){
   box.replaceChildren()
-  box.hidden=+modeField.value!==1&&+categoryField.value!==categories.length
-  $('#yes').disabled=!box.hidden&&!chosen.size
+  box.hidden=![1,5].includes(+modeField.value)&&+categoryField.value!==categories.length
+  $('#yes').disabled=!box.hidden&&chosen.size<(Number(modeField.value)===5?2:1)
   if(box.hidden)return
   categories.forEach((name,i)=>{
    const b=document.createElement('button');b.textContent=name
@@ -3881,13 +3920,13 @@ function rematchPool27(box,chosen,modeField,categoryField){
 }
 let randomCategory=false,opening=false,drawJob,rollJob
 function selection(){
- const auto=randomCategory||mode===1
+ const auto=auto27()
  $('#randomCat').setAttribute('aria-pressed',String(auto))
- $('#randomCat').hidden=mode===1
+ $('#randomCat').hidden=mode===1||mode===5
  const tools=$('#poolTools27')
  if(tools){
   tools.hidden=!auto
-  tools.firstChild.textContent=(pool27().length?pool27().length+' of '+categories.length+' selected':'Select at least one category')+(mode===1?' · Tap to include or remove':' · Tap Random again to exit')
+  tools.firstChild.textContent=(pool27().length?pool27().length+' of '+categories.length+' selected':'Select at least one category')+(mode===5?' · Choose two or more':mode===1?' · Tap to include or remove':' · Tap Random again to exit')
  }
  categories.forEach((_,i)=>{
   const b=$('#cat'+i)
@@ -3919,7 +3958,7 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7]){
   item.style.transform='rotate('+i*360/count+'deg)'
   if(effect){
    const label=document.createElement('b')
-   label.textContent=['Speed','Swap','Lock','Wild','8+','KO','Luck','Reverse','Revive','Bomb','10+','Back','Bonus','Rush','Dark','Ban','Trip','×2','≤5','Mix','2nd','Dip'][n]
+   label.textContent=['Speed','Swap','Lock','Wild','8+','KO','Luck','Reverse','Revive','Bomb','10+','Back','Bonus','Rush','Dark','Ban','Trip','×2','≤5','Mix','2nd','Dip','Box','+2','King'][n]
    if(count>10){label.textContent=wheelGlyph[n];label.style.fontSize='min(3vw,2vh,15px)'}
    item.append(label)
   }else item.append($('#cat'+n+' svg').cloneNode(true))
@@ -3976,14 +4015,221 @@ function updateBoard(last,letter){
 }
 function lettersForDisplay(n){return clean(Array.from(n).at(-1)||'')}
 
-const classicRules=()=>({seconds:0,rounds:0,teams:0,ranked:0,finale:0,bounty:0,ghost:0,wheel:[0,1,2,3,4,5,6,7,8],hearts:1,uses:1,vote:1})
+// Shared state travels in the room snapshot. Private roles travel only to their owners.
+let party33={},secret33={},myRole33=null,ballotJob33,ballotTick33
+const modeOk33=(m,n)=>m===7?n>=3:m===8?[4,8].includes(n):true
+const modeHint33=m=>m===7?'Impostor needs 3–8 online players':'Tournament needs 4 or 8 online players'
+const missions33=['an even number of letters','an odd number of letters','a repeated letter','at least two vowels','at least six letters']
+function qualifies33(k,t){
+ return [t.length%2===0,t.length%2===1,new Set(t).size<t.length,(t.match(/[AEIOU]/g)||[]).length>=2,t.length>=6][k]
+}
+function init33(){
+ party33={bank:players.map(()=>90000),uses:players.map(()=>0),queue:[],duels:[],turns:players.map(()=>0),voted:[],winners:[],stake:live?rules.stake||0:0}
+ secret33={};myRole33=null
+ if(mode===7){
+  const spy=randomIndex(players.length)
+  const roles=players.map((_,i)=>({spy:i===spy,task:randomIndex(missions33.length)}))
+  secret33={spy,roles,votes:{}}
+  myRole33=roles[0]
+ }
+ if(mode===8){
+  const order=players.map((_,i)=>i)
+  while(order.length)party33.queue.push(order.splice(randomIndex(order.length),1)[0])
+  duel33()
+ }
+}
+function duel33(){
+ const q=party33.queue
+ const pair=q.splice(0,2)
+ party33.pair=pair
+ party33.duels.push({pair,stage:q.length===0?'Final':party33.duels.length<players.length/2&&players.length===8?'Quarterfinal':'Semifinal'})
+ out=players.map((_,i)=>pair.includes(i)?null:placements29.includes(i)?'Eliminated':'Watching')
+ turn=pair[0];requiredLetter=''
+ lives=players.map(()=>({skip:rules.uses,draw:rules.uses,hp:rules.hearts}))
+ eventText=party33.duels.at(-1).stage+' · '+pair.map(i=>players[i]).join(' vs ')
+}
+function advanceDuel33(who){
+ const p=party33,win=p.pair.find(i=>i!==who)
+ p.duels.at(-1).winner=win
+ if(!p.queue.length)return false
+ p.queue.push(win)
+ clearClock();duel33()
+ render()
+ startCountdown()
+ return true
+}
+function debitBank33(){
+ if(mode!==6||!party33.bank)return
+ party33.bank[turn]=Math.max(0,Math.min(party33.bank[turn],deadline?deadline-performance.now():held||0))
+}
+function resolveSpy33(){
+ if(ended||mode!==7||!hosting)return
+ clearTimeout(ballotJob33);clearClock()
+ const p=party33,{spy,roles,votes}=secret33
+ const totals=players.map((_,i)=>Object.values(votes).filter(v=>v===i).length)
+ const caught=totals[spy]>0&&totals.every((v,i)=>i===spy||v<totals[spy])
+ const success=chain.filter(e=>e.by===spy&&qualifies33(roles[spy].task,e.letters)).length>=2
+ const escaped=!out[spy]&&(!remainingCrew33()||success&&!caught)
+ p.winners=escaped?[spy]:players.map((_,i)=>i).filter(i=>i!==spy&&!out[i])
+ p.ballot=0;p.reveal=spy;p.totals=totals
+ winner=p.winners[0]??spy
+ reason=players[spy]+' was the impostor · '+(escaped?'Escaped':out[spy]?'Eliminated':caught?'Caught by vote':'Mission failed')
+ ended=true;wheelPending=false;timedOut=false
+ if(modal.open)modal.close()
+ playFX(won29(seat)?3:4);saveResult();render()
+}
+function remainingCrew33(){return players.some((_,i)=>!out[i]&&i!==secret33.spy)}
+function checkSpy33(){
+ if(mode!==7||!hosting)return false
+ if(out[secret33.spy]||!remainingCrew33()){resolveSpy33();return true}
+ if(!party33.ballot&&players.every((_,i)=>out[i]||party33.turns[i]>=3)){
+  clearClock();party33.ballot=Date.now()+30000
+  party33.clue=missions33[secret33.roles[secret33.spy].task]
+  ballotJob33=setTimeout(resolveSpy33,30000)
+  render()
+ }
+ return !!party33.ballot
+}
+function cast33(from,i){
+ if(!hosting||mode!==7||!party33.ballot||ended||out[from]||party33.voted.includes(from)||!Number.isInteger(i)||i===from||!players[i]||out[i])return
+ secret33.votes[from]=i;party33.voted.push(from)
+ if(players.every((_,j)=>out[j]||party33.voted.includes(j)))resolveSpy33()
+ else render()
+}
+function button33(parent,label,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b
+}
+function note33(el,txt,tag='div'){
+ const node=document.createElement(tag);node.textContent=txt;el.append(node);return node
+}
+function gamePanel33(){
+ const root=$('#party33'),p=party33
+ root.replaceChildren();clearInterval(ballotTick33)
+ if(!ended&&p.stake)note33(root,'🪙 Pot · '+p.stake*players.length)
+ if(mode===8&&p.duels?.length){
+  const panel=document.createElement('details')
+  note33(panel,'🏆 '+p.duels.at(-1).stage+' · Match '+p.duels.length+' of '+(players.length-1)+' · View bracket','summary')
+  for(const d of p.duels)note33(panel,d.pair.map(i=>players[i]+(d.winner===i?' ✓':'')).join(' vs ')+' · '+d.stage)
+  if(p.queue.length)note33(panel,'Waiting · '+p.queue.map(i=>players[i]).join(', '))
+  root.append(panel)
+ }
+ if(mode===7&&myRole33&&!ended){
+  if(p.ballot){
+   const tick=note33(root,'','strong')
+   const update=()=>tick.textContent='Vote for the impostor · '+Math.max(0,Math.ceil((p.ballot-Date.now())/1000))+'s'
+   update();ballotTick33=setInterval(update,500)
+   note33(root,'Their mission was to give two answers with '+p.clue+'. A tied vote favors the impostor.')
+   players.forEach((name,i)=>{
+    if(out[i])return
+    const row=note33(root,'');row.className='voteRow33'
+    note33(row,name+' · '+chain.filter(e=>e.by===i).map(e=>e.name).join(' → '),'span')
+    if(!out[seat]&&i!==seat&&!p.voted.includes(seat))button33(row,'Vote',()=>send({t:'accuse33',i}))
+   })
+   note33(root,p.voted.length+' votes cast')
+  }else if(!out[seat]){
+   const mask=document.createElement('details')
+   note33(mask,'Private role · Tap to reveal · '+p.turns[seat]+'/3 turns','summary')
+   note33(mask,myRole33.spy?'Impostor · Complete your mission and avoid the most votes.':'Crew · Your cover task is optional. Hide the impostor’s trail until the clue appears.','strong')
+   note33(mask,'Give two answers with '+missions33[myRole33.task]+'. '+chain.filter(e=>e.by===seat&&qualifies33(myRole33.task,e.letters)).length+'/2')
+   root.append(mask)
+  }
+ }
+ if(ended)podium33(root)
+ root.hidden=!root.children.length
+}
+function medals33(){
+ const counts=players.map((_,i)=>chain.filter(e=>e.by===i).length)
+ const order=players.map((_,i)=>i).sort((a,b)=>counts[b]-counts[a]||Number(won29(b))-Number(won29(a))||a-b)
+ const fast=chain.filter(e=>e.ms>0).sort((a,b)=>a.ms-b.ms)[0]
+ const long=chain.slice().sort((a,b)=>b.letters.length-a.letters.length)[0]
+ const awards=[]
+ if(chain.length){
+  awards.push('MVP · '+players[order[0]]+' · '+counts[order[0]]+' correct')
+  if(fast)awards.push('Fastest · '+players[fast.by]+' · '+(fast.ms/1000).toFixed(1)+'s')
+  awards.push('Longest · '+players[long.by]+' · '+long.name)
+ }
+ if(placements29.length&&players.length>2)awards.push('First out · '+players[placements29[0]])
+ return awards
+}
+function podium33(root){
+ const wins=players.map((_,i)=>i).filter(won29)
+ const order=[...new Set([...wins,...placements29.slice().reverse(),...players.map((_,i)=>i)])].slice(0,3)
+ const deck=note33(root,'');deck.className='podium33'
+ for(const [j,i] of order.entries()){
+  const tile=note33(deck,'');tile.innerHTML=iconFace(faces[i]);tile.style.order=[2,1,3][j]
+  note33(tile,players[i],'b')
+  note33(tile,won29(i)?'🏆 Winner':teams29()||mode===7?'Runner-up':j===1?'🥈 2nd':'🥉 3rd','small')
+ }
+ if(mode===7&&party33.totals)note33(root,players.map((n,i)=>n+' '+party33.totals[i]).join(' · ')+' votes')
+ for(const txt of medals33())note33(root,txt)
+ if(latest24?.bonus33)note33(root,latest24.bonus33,'strong')
+}
+// Agreement belongs to one exact lobby setup and never rolls into a rematch.
+let offer33=null,accepted33='',offerKey33=''
+function setupOffer33(names){
+ const amount=rules.stake||0
+ const key=JSON.stringify([roomCode,names,mode,category,randomCategory,rules,roster24.map(c=>[c.id,c.offline])])
+ if(key!==offerKey33){
+  offerKey33=key;accepted33=''
+  offer33=amount?{id:token24(),amount,yes:[]}:null
+ }
+}
+function approve33(i,m){
+ if(!hosting||live||!offer33||offer33.id!==m.id||!roster24[i])return
+ offer33.yes=offer33.yes.filter(n=>n!==i)
+ if(m.yes===true)offer33.yes.push(i)
+ updateLobby()
+}
+function lobbyExtra33(names){
+ const el=$('#pot33')
+ el.replaceChildren()
+ const start=$('#hostStart')
+ if(!modeOk33(mode,names.length)){start.disabled=true;start.textContent=modeHint33(mode)}
+ if(mode===8&&modeOk33(mode,names.length))note33(el,'Random draw · '+(names.length-1)+' head-to-head matches · Watch between turns')
+ if(rules.stake&&offer33){
+  const o=offer33,yes=accepted33===o.id
+  note33(el,'🪙 '+o.amount+' each · '+(o.amount*names.length)+' pot · '+o.yes.length+'/'+names.length+' agreed','strong')
+  note33(el,'Winner takes the pot. Coins are charged when play begins. Leaving forfeits your stake. No cash value.')
+  const b=button33(el,yes?'Withdraw consent':club().coins<o.amount?'Not enough coins':'Agree · '+o.amount+' coins',()=>{
+   if(!yes&&club().coins<o.amount)return
+   accepted33=yes?'':o.id
+   const msg={t:'agree33',id:o.id,yes:!yes}
+   if(hosting)approve33(0,msg);else trySend(wire,msg)
+  })
+  b.disabled=!yes&&club().coins<o.amount
+  if(!names.every((_,i)=>o.yes.includes(i))||!yes){
+   start.disabled=true
+   if(modeOk33(mode,names.length))start.textContent='Waiting for everyone to agree'
+  }
+ }
+ el.hidden=!el.children.length
+}
+function stake33(){
+ const s=club(),p=party33
+ if(!live||!p.stake||!roundStart24||s.bet33?.round===roundStart24)return
+ if(!accepted33||accepted33!==p.offer||p.stake!==offer33?.amount||s.coins<p.stake)return
+ s.coins-=p.stake;s.bet33={round:roundStart24,amount:p.stake}
+ accepted33='';persist20()
+}
+function payout33(s,won){
+ const bet=s.bet33
+ if(!bet||bet.round!==roundStart24||bet.paid)return ''
+ bet.paid=true
+ if(won)s.coins+=bet.amount*players.length
+ return won?'Pot won · '+bet.amount*players.length+' coins':'Stake · −'+bet.amount+' coins'
+}
+const classicRules=()=>({stake:0,seconds:0,rounds:0,teams:0,ranked:0,finale:0,bounty:0,ghost:0,wheel:[0,1,2,3,4,5,6,7,8],hearts:1,uses:1,vote:1})
 let rules={...classicRules(),seconds:60},cycleSeats=[],roundsLeft=0
 const modes=[
  ['Bomb','Pass it before it blows','A hidden 30–90 second fuse keeps burning. Pass the bomb with an answer or skip. Whoever holds it at zero loses.'],
  ['Chaos Wheel','Full-round twists','Pick which categories can land to start. Choose how often to spin after a full round. Category swaps stay until another swap. Turn effects last a full round. Revive can bring back one eliminated player.'],
  ['Attack Cards','Two cards each','Arm an attack before you answer. It hits the next player. A Shield cancels an incoming attack.'],
  ['Blitz','Faster every 10 answers','The first 10 turns get 60 seconds each. Then each turn gets 30, 20, 15, 10 and finally 7 seconds.'],
- ['Classic','Original rules','No extra twists. Pick a timer or play untimed. Three misses trigger a 10-second limit.']
+ ['Classic','Original rules','No extra twists. Pick a timer or play untimed. Three misses trigger a 10-second limit.'],
+ ['Category Roulette','Switch after every answer','Choose at least two categories. Every accepted answer changes category and passes its last playable letter.'],
+ ['Time Bank','90 seconds for the entire match','Your own clock runs only on your turns. Answer quickly to save time. Three misses cap the remaining bank at ten seconds.'],
+ ['Impostor','3–8 online · Hidden missions','Everyone plays the same category with a private task. After three turns each, the secret mission is revealed. Vote for the impostor. They need two matching answers and must avoid a unique top vote.'],
+ ['Tournament','4 or 8 online · Knockout bracket','Watch each duel in the lobby. Winners advance to a fresh chain. The champion earns a trophy and 30 coins.']
 ]
 const icons=[
  '<circle cx="13" cy="19" r="10" fill="currentColor"/><path d="M17 9l4-4 4 4-4 4M23 7l4-4M29 6h2M24 2V0"/><path d="M7 18q0-4 4-5" stroke="var(--panel)"/>',
@@ -3992,6 +4238,7 @@ const icons=[
  '<path d="M18 2 5 19h10l-2 11 14-18H17z" fill="currentColor"/>',
  '<path d="M3 25 11 6l8 19M6 19h10m3-12h11L20 24h10"/>'
 ]
+icons.push('<circle cx="16" cy="16" r="13"/><path d="M16 3V29M3 16H29M7 7L25 25M7 25L25 7"/>','<circle cx="16" cy="18" r="11"/><path d="M16 18V11M11 3H21M16 3V7M16 18L22 20"/>','<path d="M3 8Q16 14 29 8Q29 28 16 22Q3 28 3 8ZM8 15L13 17M24 15L19 17"/>','<path d="M7 5H25V12Q25 23 16 23T7 12ZM16 23V29M9 29H23M7 8H2Q2 17 7 17M25 8H30Q30 17 25 17"/>')
 const badgeIcon=i=>'<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+icons[i]+'</svg>'
 const twists=[
  ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Rare. Recover one spent lifeline each.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','Only on the wheel while a connected player is out.'],
@@ -4007,9 +4254,12 @@ const twists=[
  ['Keep it short','Use five letters or fewer.'],
  ['Who’s next?','Random turn order. Needs at least three players.'],
  ['Almost last','Use the second-to-last letter.'],
- ['Lucky dip','Pass a random playable letter from the answer.']
+ ['Lucky dip','Pass a random playable letter from the answer.'],
+ ['Mystery box','Each player receives a random extra skip or random letter.'],
+ ['Gold rush','Every accepted answer earns its player 2 coins.'],
+ ['King of the hill','Players tied for the most lives get half time, or 10 seconds if untimed.']
 ]
-const wheelGlyph=['10s','↻','⊘','★','8+','!','+1','↶','♥','◉','10+','◀','✦','½','◐','⊗','↗','×2','≤5','?','−2','⚄']
+const wheelGlyph=['10s','↻','⊘','★','8+','!','+1','↶','♥','◉','10+','◀','✦','½','◐','⊗','↗','×2','≤5','?','−2','⚄','🎁','+2','♛']
 const cards=[
  ['Time Thief','Your opponent gets seven seconds.'],
  ['Blacklist','Ban a letter anywhere in the next answer. Your answer cannot end in that letter.'],
@@ -4024,6 +4274,8 @@ function randomIndex(max){
  return Math.floor((seed/4294967296)*max)
 }
 function selectMode(i){
+ if(i>=7)rules.teams=0
+ if(i===7)rules.stake=0
  mode=i;rules.rounds=i===1?(rules.rounds||1):0
  if(i===3)rules.seconds=60
  selection()
@@ -4069,10 +4321,11 @@ function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0]){
  else roster24=[safeCard24(roster24[0]),...guests.map(g=>safeCard24(g.card))]
  seed=key;matchActive=true;luckCooldown=0
  cycleSeats=players.map((_,i)=>i);roundsLeft=rules.rounds
- const auto=mode===1||randomCategory
+ const auto=auto27()
  if(auto)choose(pick27(pool27()))
  baseCat=category
  out=players.map(()=>null);hands=players.map(()=>deal());hintUsed=players.map(()=>false);lives=players.map(()=>({skip:rules.uses,draw:rules.uses,hp:rules.hearts*(teams29()?players.length/2:1)}))
+ init33();party33.offer=offer33?.id;stake33()
  if(auto){
   showDraw(category)
   if(live)broadcast({t:'drawStart',category,players,mode})
@@ -4084,6 +4337,10 @@ function setTimeoutForPlay(){
  launchJob=setTimeout(()=>{if(!opening)return;closeDraw();startCountdown()},mode===1?5000:3300)
 }
 function launchRound(){
+ if(mode===8&&hosting){
+  const missing=party33.pair.find(i=>i>0&&!guests.some(g=>g.seat===i))
+  if(missing!=null){finish(false,'Disconnected',missing);return}
+ }
  if(mode===0){
   fuseEnd=performance.now()+30000+randomIndex(60001)
   fuseJob=setInterval(fusePulse,70)
@@ -4121,8 +4378,8 @@ let finale29=-1,ghosts29=[],reward29=''
 const balanced29=n=>n>=4&&n<=8&&n%2===0
 const teams29=()=>live&&rules.teams&&balanced29(players.length)
 const side29=i=>i%2?'Violet':'Lime'
-const won29=i=>i===winner||!!(teams29()&&winner>=0&&i%2===winner%2&&!out[i])
-const victor29=()=>teams29()?side29(winner)+' team':players[winner]
+const won29=i=>mode===7&&party33.winners?.length?party33.winners.includes(i):i===winner||!!(teams29()&&winner>=0&&i%2===winner%2&&!out[i])
+const victor29=()=>mode===7&&party33.winners.length>1?'Crew':teams29()?side29(winner)+' team':players[winner]
 function damage29(i){
  for(let j=0;j<lives.length;j++)if(j===i||teams29()&&j%2===i%2)lives[j].hp--
 }
@@ -4157,6 +4414,7 @@ function extras29(){
   if(finalCap29()<Infinity)labels.push('Sudden death · '+turnLimit()+'s')
   if(rules.bounty&&requiredLetter&&/[JQXZ]/.test(requiredLetter))labels.push('★ '+(spin===14?'':requiredLetter+' ')+'bounty · Earn a lifeline')
   if(reward29)labels.push(reward29)
+  if(chain.at(-1)?.gold33)labels.push(players[chain.at(-1).by]+' · +2 coins')
   if(chain.length===100)labels.push('100 links · +200 XP'+(club().centuryRound===roundStart24?' · 🏅 Century Club · +5 coins +100 XP':''))
   if(mode===1&&rules.ghost){
    const votes=ghosts29.filter(k=>Number.isInteger(k)&&k>=0&&twists[k])
@@ -4179,10 +4437,14 @@ function extras29(){
 }
 let placements29=[]
 function turnLimit(){
+ if(mode===6)return Math.max(.001,(party33.bank?.[turn]??90000)/1000)
  const seconds=pace(baseLimit()),cap=finalCap29()
  return cap===Infinity?seconds:Math.min(seconds||cap,cap)
 }
 function baseLimit(){
+ if(mode===7)return rules.seconds||30
+ if(mode===8)return rules.seconds||60
+ if(spin===24&&lives[turn].hp===Math.max(...lives.map((l,i)=>out[i]?0:l.hp)))return rules.seconds?rules.seconds/2:10
  if(mode===3)return blitzSeconds()
  if(mode===1&&spin===0)return 10
  if(spin===13)return rules.seconds?rules.seconds/2:10
@@ -4201,7 +4463,8 @@ function beginTurn(){
  if(seconds)startClock(seconds*1000,seconds*1000)
  render();queueBot();if(newTurn)announceTurn()
 }
-function sameCategory(x){return x.cat===category}
+function sameDuel33(x){return mode!==8||x.duel33===party33.duels.length}
+function sameCategory(x){return x.cat===category&&sameDuel33(x)}
 let forbidden='',detour=-1,secondAnswer=false,blackoutJob,hideAt=0
 let luckCooldown=0
 let roundSeats=[],roundKeys=[],preGame=false
@@ -4234,7 +4497,17 @@ function applySpin(){
  spin=roundKeys[randomIndex(roundKeys.length)]
  luckCooldown=spin===6?4:Math.max(0,luckCooldown-1)
  boost=''
+ if(spin===22){
+  let skips=0
+  players.forEach((name,i)=>{
+   if(out[i])return
+   const tool=randomIndex(2)?'skip':'draw'
+   lives[i][tool]++;if(tool==='skip')skips++
+  })
+  boost='Mystery gifts · '+skips+' skips and '+(remaining()-skips)+' random letters.'
+ }
  if(spin===8){
+
   const revived=eligible[randomIndex(eligible.length)]
   placements29=placements29.filter(i=>i!==revived);out[revived]=null;lives[revived].hp=1
   boost=players[revived]+' is back in the game!'
@@ -4380,7 +4653,7 @@ function rematchDialog(){
  if(!ended)return
  const guest=live&&!hosting
  ask('Play again?', '<div id="rematchOptions"><button id="sameRules">Same settings<small></small></button><button id="newRules">Change settings<small>Choose a mode and category</small></button></div>', 'Cancel')
- $('#sameRules small').textContent=modes[mode][0]+' · '+(randomCategory||mode===1?'Random':categories[baseCat])
+ $('#sameRules small').textContent=modes[mode][0]+' · '+(auto27()?'Random':categories[baseCat])
  $('#sameRules').onclick=()=>{modal.close();replay()}
  $('#newRules').onclick=()=>{
   if(guest){modal.close();send({t:'again',change:true});$('#notice').textContent='Asked the host to change settings.';return}
@@ -4390,7 +4663,7 @@ function rematchDialog(){
    rules.pool=[...chosen27]
    replay({mode:m,cat:c})
   })
-  modes.forEach(([n],i)=>$('#againMode').add(new Option(n,i)))
+  modes.forEach(([n],i)=>{if(i<7||live&&modeOk33(i,hosting?guests.filter(g=>g.c.open).length+1:players.length))$('#againMode').add(new Option(n,i))})
   categories.concat(['Random']).forEach((n,i)=>$('#againCat').add(new Option(n,i)))
   $('#againMode').value=mode
   $('#againCat').value=randomCategory?categories.length:baseCat
@@ -4399,8 +4672,8 @@ function rematchDialog(){
   const update=()=>{
    const m=Number($('#againMode').value)
    $('#againDesc').textContent=modes[m][2]
-   $('#againCat').disabled=m===1
-   $('#againCat').value=m===1?categories.length:chosen
+   $('#againCat').disabled=m===1||m===5
+   $('#againCat').value=m===1||m===5?categories.length:chosen
   }
   $('#againMode').onchange=update;update()
   rematchPool27($('#rematchPool27'),chosen27,$('#againMode'),$('#againCat'))
@@ -4410,7 +4683,7 @@ function rematchDialog(){
 // Count distinct playable answers, not spelling variants or translations.
 function possibleStart(first){
  if(!first)return true
- const found=new Set(),used=new Set(chain.filter(sameCategory).map(x=>x.id)),keys=new Set(chain.map(x=>x.key))
+ const found=new Set(),used=new Set(chain.filter(sameCategory).map(x=>x.id)),keys=new Set(chain.filter(sameDuel33).map(x=>x.key))
  const geo=category===3||category===4
  const candidates=geo?catalog[category].map(name=>[lookup(name),name]):spellings
  for(const [k,name] of candidates){
@@ -4426,6 +4699,9 @@ function possibleStart(first){
 function nextAfterAnswer(entry){
  entry.ms=Math.max(1,Date.now()-answerStart24);entry.by=turn;entry.cat=category;entry.letters=letters(entry.name);entry.display=displayTitle(entry)
  entry.query=spellings.get(entry.id)||entry.name
+ if(spin===23)entry.gold33=true
+ if(mode===7)party33.turns[turn]++
+ if(mode===8)entry.duel33=party33.duels.length
  bounty29(entry)
  chain.push(entry)
  trackXP32()
@@ -4444,6 +4720,8 @@ function nextAfterAnswer(entry){
    if(incoming.kind===3)choose(incoming.value)
   }
  }
+ if(mode===5)choose(pick27(other27()))
+ if(checkSpy33())return
  applyRoundLetter()
  playFX(1)
  if(spinIfDue())return
@@ -4579,10 +4857,15 @@ function drawMode(){
   desc=(t?t+'s per turn':'Warm-up')+(next<=50?' · '+pace(blitzSeconds(next),next)+'s after '+next+' answers':' · Final speed')
  }
  if(mode===4)desc=(rules.seconds?turnLimit()+' seconds per turn':'Untimed')+' · Three misses trigger a '+pace(10)+'-second limit.'
+ if(mode===5)desc='New category after each answer · '+categories[category]
+ if(mode===6)desc='Remaining banks · '+players.map((n,i)=>n+' '+(out[i]?'out':Math.ceil(party33.bank[i]/1000)+'s')).join(' · ')
+ if(mode===7)desc='Three turns each, then a secret vote. Check your private role.'
+ if(mode===8)desc=party33.duels?.at(-1)?.stage+' · Winner advances'
+ if(spin===24)desc+=' Your clock · '+(turnLimit()||'No limit')+(turnLimit()?'s':'')
  bar.className='style'+mode
  bar.innerHTML=icon+'<div><strong></strong><span></span></div>'
  if(spin===0||spin===13)desc=turnLimit()+' seconds per turn.'
- if(chain.length>25)title+=' · ½ time'
+ if(mode!==6&&chain.length>25)title+=' · ½ time'
  if(spin===17)desc=(secondAnswer?'Second answer':'First answer')+' · '+desc
  bar.querySelector('strong').textContent=title
  bar.querySelector('span').textContent=desc
@@ -4621,7 +4904,144 @@ function nextSeat(from=turn){
  return from
 }
 const remaining=()=>players.filter((_,i)=>!out[i]).length
-const reactions=[['❤️','Love'],['😄','Smile'],['😂','Laugh'],['👏','Applause'],['🔥','Fire'],['😮','Wow'],['🤔','Thinking'],['😎','Cool']]
+const questList33=[
+ ['Win three matches','wins',3,30,0],['Answer in two seconds five times','quick',5,0,100],['Win without a lifeline','clean',1,25,0],
+ ['Play five categories','categories',5,0,150],['Reach 75 links','long',75,50,0],['Finish ten games','games',10,40,0]
+]
+const passGifts33={5:'Comet trail',10:'Trailblazer',15:'Prism pulse',20:'Stargazer',25:'Meteor shower',30:'Season champion'}
+const passTitles33=['Trailblazer','Stargazer','Season champion']
+function questState33(s,day){
+ const week=Math.floor((day+3)/7)
+ if(s.day33?.id!==day)s.day33={id:day}
+ if(s.week33?.id!==week)s.week33={id:week,cats:[]}
+ if(s.pass33?.id!==seasonKey29())s.pass33={id:seasonKey29(),xp:0,claimed:0}
+ return s.pass33
+}
+function quests33(s,me,won){
+ questState33(s,todayIndex())
+ const d=s.day33,w=s.week33,all=chain.filter(e=>e.by===me)
+ d.wins=(d.wins||0)+Number(won)
+ d.clean=(d.clean||0)+Number(won&&!party33.uses?.[me])
+ d.quick=(d.quick||0)+all.filter(e=>e.ms>0&&e.ms<=2000).length
+ w.games=(w.games||0)+1
+ w.cats=[...new Set([...w.cats,...all.map(e=>e.cat)])]
+ w.categories=w.cats.length;w.long=Math.max(w.long||0,chain.length)
+ s.categories33??={}
+ for(const e of all)s.categories33[e.cat]=(s.categories33[e.cat]||0)+1
+ if(mode===8&&won)s.cups33=(s.cups33||0)+1
+}
+function rivalry33(s,me){
+ if(!profile||!live||roster24[me]?.id!==s.id)return []
+ const rewards=[]
+ for(let i=0;i<players.length;i++){
+  if(i===me||teams29()&&me%2===i%2||!rivalPair33(me,i))continue
+  const x=s.contacts.find(x=>x.id===roster24[i]?.id)
+  if(!x)continue
+  const win=beat33(me,i)
+  x.streak33=win?(x.streak33||0)+1:0
+  x.beaten33??=[];x.marks33??=[]
+  if(win&&!x.beaten33.includes(baseCat))x.beaten33.push(baseCat)
+  const comeback=win&&party33.clutch?.includes(me)
+  for(const [label,met] of [['Five straight',x.streak33>=5],['Comeback',comeback],['Every category',x.beaten33.length>=categories.length],['50 meetings',x.w+x.l>=50]]){
+   if(met&&!x.marks33.includes(label)){x.marks33.push(label);s.coins+=25;rewards.push(label+' vs '+x.name+' · +25 coins')}
+  }
+ }
+ return rewards
+}
+function rivalPair33(a,b){
+ if(mode===8)return party33.duels.some(d=>d.pair.includes(a)&&d.pair.includes(b))
+ if(mode===7)return a===party33.reveal||b===party33.reveal
+ return true
+}
+function beat33(a,b){
+ if(mode===8)return party33.duels.some(d=>d.pair.includes(b)&&d.winner===a)
+ if(mode===7||teams29())return won29(a)
+ return a===winner||b!==winner&&placements29.indexOf(a)>placements29.indexOf(b)
+}
+function bonus33(s,me,won){
+ quests33(s,me,won)
+ const gold=chain.filter(e=>e.by===me&&e.gold33).length*2
+ const parts=[payout33(s,won),gold?'Gold rush · +'+gold+' coins':'',...rivalry33(s,me)]
+ if(mode===8&&won){s.coins+=30;parts.push('🏆 Trophy · +30 coins')}
+ return parts.filter(Boolean).join(' • ')
+}
+function claimPass33(s){
+ const p=questState33(s,todayIndex()),tier=Math.min(30,Math.floor(p.xp/100))
+ while(p.claimed<tier){
+  const n=++p.claimed,gift=passGifts33[n]
+  if(!gift){s.coins+=10;continue}
+  s.collection??=[]
+  if(!s.collection.includes(gift))s.collection.push(gift)
+  else s.coins+=20
+  const id=titles24.indexOf(gift)
+  if(id>0&&!s.owned.includes(id))s.owned.push(id)
+ }
+}
+function missionsPanel33(rows,s){
+ const p=questState33(s,todayIndex()),tier=Math.min(30,Math.floor(p.xp/100))
+ line24(rows,'Free season pass · '+tier+' / 30',p.id+' UTC · '+p.xp+' XP · 100 XP per tier',tier>p.claimed?'Claim '+(tier-p.claimed):'Claimed',tier>p.claimed?()=>{claimPass33(s);persist20();openClub(4)}:null)
+ const bar=document.createElement('progress');bar.max=3000;bar.value=p.xp;bar.ariaLabel='Season pass progress';rows.append(bar)
+ const gifts=document.createElement('details');note33(gifts,'All 30 rewards','summary');rows.append(gifts)
+ for(let n=1;n<=30;n++)line24(gifts,'Tier '+n,passGifts33[n]||'10 coins',p.claimed>=n?'✓':tier>=n?'Ready':'Locked')
+ note33(rows,'Resets monthly at midnight UTC. Duplicate cosmetics pay 20 coins. Claim before reset.','small')
+ questList33.forEach(([label,key,n,c,x],i)=>{
+  if(i===0||i===3)note33(rows,i?'Weekly · Mondays UTC':'Daily · Midnight UTC','strong')
+  const q=i<3?s.day33:s.week33,v=q[key]||0
+  const ready=v>=n&&!q[key+'Paid']
+  line24(rows,label,Math.min(n,v)+' / '+n+' · '+(c?c+' coins':x+' XP'),q[key+'Paid']?'Claimed':ready?'Claim':'In progress',ready?()=>{
+   questState33(s,todayIndex())
+   if(q!==(i<3?s.day33:s.week33)||q[key+'Paid'])return openClub(4)
+   q[key+'Paid']=true;s.coins+=c;awardXP32(x);persist20();openClub(4)
+  }:null)
+ })
+}
+function stats33(s){
+ return {games:s.games,wins:s.wins,best:s.best,longest:s.longest,cups:s.cups33||0,
+  fav:Number(Object.keys(s.categories33||{}).sort((a,b)=>s.categories33[b]-s.categories33[a])[0]??-1),
+  badges:(s.pins33||s.badges).slice(0,3)}
+}
+function safeStats33(x){
+ const r={}
+ for(const k of ['games','wins','best','longest','cups'])r[k]=Number.isSafeInteger(x?.[k])&&x[k]>=0?x[k]:0
+ r.fav=Number.isInteger(x?.fav)?x.fav:-1
+ r.badges=Array.isArray(x?.badges)?x.badges.filter(i=>Number.isInteger(i)&&goals24[i]).slice(0,3):[]
+ return r
+}
+function showcase33(i){
+ const own=i==null,c=own?playerCard24():roster24[i]
+ if(!c)return
+ const x=safeStats33(c.stats),name=own?(profile?.name||'Your profile'):(live?players:lobbyNames24)[i]
+ ask('Player showcase','<div class="rows24" id="showcase33"></div>','Close')
+ const rows=$('#showcase33'),hero=note33(rows,'')
+ hero.className='xpHero32';hero.innerHTML=iconFace(own?picks[0]:faces[i]);ring32(hero,c)
+ const rank=safeXP32(c)
+ note33(hero,name+' · '+ranks29[rank.rank]+' · '+(rank.lvl>100?'P'+(rank.lvl-100):'Lv '+rank.lvl),'strong')
+ line24(rows,x.wins+' wins / '+x.games+' games',Math.round(100*x.wins/(x.games||1))+'% won · Best streak '+x.best+' · '+x.cups+' trophies')
+ line24(rows,'Favourite · '+(categories[x.fav]||'No matches yet'),'Longest chain · '+x.longest)
+ if(!own){
+  const r=club().contacts.find(v=>v.id===c.id)
+  if(r)line24(rows,'Rivalry · '+r.w+' W / '+r.l+' L',(r.marks33||[]).join(' · ')||'No milestones yet')
+  if(r)line24(rows,'Rivalry milestones · 25 coins each','Win five straight, come back from one life, beat this rival in every category or play them 50 times.')
+ }
+ for(const j of x.badges)line24(rows,'🏅 '+goals24[j][0],goals24[j][1])
+ if(own){
+  const s=club()
+  line24(rows,'Featured badges','Select up to three to share in online games.')
+  for(const j of s.badges)line24(rows,goals24[j][0],'',x.badges.includes(j)?'Unpin':'Pin',x.badges.length<3||x.badges.includes(j)?()=>{
+   s.pins33=x.badges.includes(j)?x.badges.filter(k=>k!==j):[...x.badges,j]
+   persist20();showcase33()
+  }:null)
+ }
+}
+function profileLink33(node,i){
+ if(!node||!roster24[i])return
+ node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label','View player showcase')
+ node.onclick=()=>showcase33(i)
+ node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showcase33(i)}}
+}
+const reactions=[['❤️','Love'],['😄','Smile'],['😂','Laugh'],['👏','Applause'],['🔥','Fire'],['😮','Wow'],['🤔','Thinking'],['😎','Cool'],
+ ['GG','Good game'],['Nice!','Nice!'],['No way 💀','No way'],['Clutch!','Clutch',25],['Too easy 😎','Too easy',40],['Lucky!','Lucky!',25],['Hurry up!','Hurry up!',30],['How?!','How?!',25],
+ ['👑','Crown emoji',30],['🫡','Salute emoji',25],['🥶','Ice emoji',30],['🤯','Mind blown',35]]
 const bubbles=new Map()
 function reactionBubble(i){
  const item=bubbles.get(i),card=$('#teams').querySelectorAll('.team')[i]
@@ -4630,6 +5050,7 @@ function reactionBubble(i){
  const b=document.createElement('span')
  b.className='reaction';b.setAttribute('aria-hidden','true')
  b.textContent=reactions[item.index][0]
+ if(item.index>=8&&item.index<16)b.classList.add('phrase33')
  b.style.animationDelay=Math.min(0,item.time-performance.now())+'ms'
  card.append(b)
 }
@@ -4651,9 +5072,11 @@ reactions.forEach(([emoji,name],index)=>{
  button.type='button';button.textContent=emoji;button.title=name;button.setAttribute('aria-label',name)
  button.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault()}
  button.onclick=()=>{
+  if(button.hidden)return
   if(live)send({t:'emote',index})
   else react(solo?0:turn,index)
  }
+ if(index>=8&&index<16)button.className='quick33'
  $('#emotes').append(button)
 })
 // Profile progress stays in the encrypted account. Guests have session-only progress.
@@ -4700,7 +5123,7 @@ function progress29(s,me,won){
 // XP is permanent. Seasonal rating and equipped shop titles remain independent.
 const xpStep32=250
 const levels32=[[1,'Rookie'],[10,'Apprentice'],[20,'Challenger'],[30,'Veteran'],[40,'Elite'],[50,'Master'],[70,'Grandmaster'],[90,'Legend'],[100,'Immortal']]
-const frames32=[[1,'Classic',''],[5,'Orbit','✦'],[10,'Nova','★'],[25,'Lightning','ϟ'],[50,'Royal','♛'],[75,'Eclipse','☾'],[100,'Infinity','∞'],[101,'Prestige','✧']]
+const frames32=[[1,'Classic',''],[5,'Orbit','✦'],[10,'Nova','★'],[25,'Lightning','ϟ'],[50,'Royal','♛'],[75,'Eclipse','☾'],[100,'Infinity','∞'],[101,'Prestige','✧'],[1,'Comet trail','☄'],[1,'Prism pulse','◈'],[1,'Neon sparks','✹'],[1,'Solar halo','☀']]
 const rankColors32=['#db8742','#bdc8dc','#ffc53d','#39dab8','#49c9ff','#b98aff','#ff577c']
 function level32(s){
  const total=Number.isSafeInteger(s.xp)&&s.xp>0?s.xp:0
@@ -4749,6 +5172,7 @@ let xpTimer32
 function awardXP32(amount){
  if(!amount)return
  const s=club(),bonus=addXP32(s,amount)
+ questState33(s,todayIndex()).xp+=amount
  if(!bonus)return
  const info=level32(s),notice=$('#up32')
  const parent=modal.open?modal:document.body
@@ -4769,7 +5193,10 @@ function creditBadges32(){
  return true
 }
 function trackXP32(){
- const amount=chainXP32(club(),roundStart24,chain,live?seat:0)
+ const s=club(),me=live?seat:0
+ const seen=s.xpRound?.id===roundStart24?s.xpRound.seen:0
+ const amount=chainXP32(s,roundStart24,chain,me)
+ for(let i=seen;i<chain.length;i++)if(chain[i].by===me&&chain[i].gold33)s.coins+=2
  if(amount){awardXP32(amount);persist20()}
 }
 function finishXP32(s,me,won,earned){
@@ -4817,18 +5244,19 @@ function xpPanel32(rows,s){
  line24(details,'Titles',levels32.map(([n,t])=>n+' '+t).join(' · '))
  rows.append(details)
 }
-function framesPanel32(rows,s){
+function framesPanel32(rows,s,personal){
  const info=level32(s),card=xpCard32(s)
  const frames=document.createElement('div')
  frames.className='frames32'
  frames32.forEach(([n,name,mark],i)=>{
+  if(i>=8&&!owns32(s,name)||personal&&info.step+1<n)return
   const b=document.createElement('button')
   b.disabled=info.step+1<n
   b.setAttribute('aria-pressed',String(card.frame===i))
   b.innerHTML='<i>'+mark+'</i>'+name+'<small>'+(b.disabled?(n>100?'Prestige 1':'Level '+n):card.frame===i?'Equipped':'Equip')+'</small>'
   ring32(b,{...card,frame:i,lvl:Math.max(n,card.lvl)})
   b.title=name+' frame · '+b.querySelector('small').textContent
-  b.onclick=()=>{s.frame=i;persist20();openShop32(5)}
+  b.onclick=()=>{s.frame=i;persist20();openShop32(5,personal)}
   frames.append(b)
  })
  const label=document.createElement('strong');label.textContent='Avatar frames · '+ranks29[card.rank]+' border'
@@ -4846,7 +5274,7 @@ function progressPanel29(rows,s){
   line24(rows,name,categories[k]+' · '+(s.mastery?.[k]||0)+' / 25'+(s.owned.includes(k+6)?' · Unlocked':''))
  })
 }
-const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29]
+const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29,...passTitles33]
 const prices24=[0,50,100,150,200,250]
 const centuryGoal=['Century Club','Reach 100 links in one game together, in any mode',(s,links=0)=>s.longest>=100||links>=100]
 const goals24=[
@@ -4958,7 +5386,8 @@ function rivalResults29(me,s){
   const id=roster24[i]?.id
   if(!id||seen.has(id)||teams29()&&i%2===me%2)continue
   seen.add(id)
-  const won=teams29()?won29(me):me===winner||i!==winner&&placements29.indexOf(me)>placements29.indexOf(i)
+  if(!rivalPair33(me,i))continue
+  const won=beat33(me,i)
   const x=rival24(id,players[i])
   x.w=(x.w||0)+Number(won);x.l=(x.l||0)+Number(!won)
   lines.push(x.name+' · '+x.w+' W / '+x.l+' L')
@@ -5082,11 +5511,14 @@ function openClub(tab=0){
  ask('Player club','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
  const root=$('#club24'),rows=root.querySelector('.rows24')
  root.querySelector('.summary24').textContent='🔥 '+count24(s.run,'win')+' in a row · Best '+s.best+' · 🪙 '+s.coins
- ;['Rewards','Badges','Friends','Progress'].forEach((label,i)=>{
+ ;['Rewards','Badges','Friends','Progress','Quests & pass'].forEach((label,i)=>{
   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(tab===i));b.onclick=()=>openClub(i);root.querySelector('.tabs24').append(b)
  })
  if(!profile)line24(rows,'Playing as a guest','Sign in to save progress and add friends. Guest rewards stay in this browser.','Account',()=>account20())
+ if(tab===4){missionsPanel33(rows,s);return}
  if(tab===0){
+  line24(rows,'Profile showcase','Pick up to three badges to share in online games.','View',()=>showcase33())
+  line24(rows,'Daily & weekly quests','Claim coins, XP and season pass rewards.','Open',()=>openClub(4))
   line24(rows,'Win rewards','5 coins for a win, then 2 more for each win in a row, up to 25 per win. A loss resets the streak.')
   const claimed=s.claimed===todayIndex()
   line24(rows,'Daily gift','10 coins each day · Resets at midnight UTC',claimed?'Claimed':'Claim +10',claimed?null:()=>{
@@ -5109,6 +5541,7 @@ function openClub(tab=0){
 }
 $('#clubOpen').onclick=()=>openClub()
 function updateClub(){
+ chat33()
  const s=club()
  document.body.dataset.wall=s.wall||0
  xpHeader32()
@@ -5123,10 +5556,10 @@ function rival24(id,name){
 let roster24=[],roundStart24=0,answerStart24=0,latest24=null
 function playerCard24(){
  const s=club()
- return {...xpCard32(s),id:profile&&!$('#anon').checked?s.id:'',score:profile?.daily.shared&&profile.daily.done&&!$('#anon').checked?safeScore24(profile.daily):null,title:s.title,run:s.run}
+ return {...xpCard32(s),stats:stats33(s),id:profile&&!$('#anon').checked?s.id:'',score:profile?.daily.shared&&profile.daily.done&&!$('#anon').checked?safeScore24(profile.daily):null,title:s.title,run:s.run}
 }
 function safeCard24(c){
- return {...safeXP32(c),id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
+ return {...safeXP32(c),stats:safeStats33(c?.stats),id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
 }
 function tag24(i){
  const c=roster24[i]
@@ -5184,6 +5617,7 @@ function finishStats24(){
  }
  if(roster24[me])roster24[me].run=s.run
  const rivalry=rivalResults29(me,s),progress=progress29(s,me,won)
+ const bonus=bonus33(s,me,won)
  const earned=unlock24()
  if(s.centuryRound===roundStart24)earned.push(centuryGoal[0])
  const xp=finishXP32(s,me,won,earned)
@@ -5191,7 +5625,7 @@ function finishStats24(){
  if(!live&&roster24[me])Object.assign(roster24[me],xpCard32(s))
  const longest=chain.reduce((a,e)=>!a||e.letters.length>a.letters.length?e:a,null)
  const fast=chain.filter(e=>e.ms>0).sort((a,b)=>a.ms-b.ms)[0]
- latest24={xp,duration:Math.floor((Date.now()-roundStart24)/1000),rivalry,progress,earned,run:s.run,
+ latest24={xp,bonus33:bonus,medals:medals33(),duration:Math.floor((Date.now()-roundStart24)/1000),rivalry,progress,earned,run:s.run,
   counts:players.map((name,i)=>[name,chain.filter(e=>e.by===i).length]),
   longest:longest?longest.name+' · '+players[longest.by]:'',
   fastest:fast?players[fast.by]+' · '+Math.max(.1,fast.ms/1000).toFixed(1)+'s · '+fast.name:''}
@@ -5204,6 +5638,8 @@ function recap24(r){
  line24(box,count24(r.length,'link')+' · '+Math.floor(a.duration/60)+'m '+a.duration%60+'s',a.counts.map(([n,c])=>n+' × '+c).join('  ·  '))
  if(a.progress)line24(box,'Progress',a.progress)
  if(a.xp)line24(box,'+'+a.xp.total+' XP',a.xp.parts.map(([label,value])=>label+' +'+value).join(' · '))
+ if(a.bonus33)line24(box,'Rewards',a.bonus33)
+ if(a.medals?.length)line24(box,'Match awards',a.medals.join(' · '))
  if(a.longest)line24(box,'Longest answer',a.longest)
  if(a.fastest)line24(box,'Fastest answer',a.fastest)
  line24(box,'🔥 '+count24(a.run,'consecutive win'),a.rivalry)
@@ -5263,7 +5699,7 @@ function reserve24(g,ms=60000){
   if(!live||client!==peer||!guests.includes(g)||!g.offline||ended)return
   guests=guests.filter(x=>x!==g)
   if(!out[g.seat]){
-   if(opening){clearTimeout(launchJob);closeDraw();launchRound()}
+   if(opening){clearTimeout(launchJob);closeDraw();launchRound();if(mode===8)return}
    finish(false,'Disconnected',g.seat)
   }
  },ms)
@@ -5289,7 +5725,7 @@ function resumeData24(){
  if(!hosting)return seatKey24?{...data,key:seatKey24}:null
  if(!hostSnapshot24)return null
  const now=performance.now()
- return {...data,host:true,snap:{...hostSnapshot24,misses,clock:deadline?Math.max(1,deadline-now):held||0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):fuseHeld||0},
+ return {...data,host:true,secret33,snap:{...hostSnapshot24,misses,clock:deadline?Math.max(1,deadline-now):held||0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):fuseHeld||0},
   seats:guests.map(({seat,key,name,face,card})=>({seat,key,name,face,card})),
   hands,roundSeats,roundKeys,seed,stage,starter,detour,luckCooldown,randomCategory,answerStart24}
 }
@@ -5309,6 +5745,7 @@ function recoverHost24(data){
   return
  }
  const m=data.snap,elapsed=Date.now()-data.at
+ secret33=data.secret33||{};m.role33=secret33.roles?.[0]
  seat=0;live=true;serial=-1;ended=false
  guests=data.seats.map(g=>({...g,c:{open:false},offline:true}))
  seed=data.seed;stage=data.stage;starter=data.starter;detour=data.detour;luckCooldown=data.luckCooldown;randomCategory=data.randomCategory
@@ -5319,6 +5756,7 @@ function recoverHost24(data){
  if(m.wheelPending){m.wheelPending=false;m.spin=-1;m.roundsLeft=0}
  takeState(m)
  hands=data.hands
+ if(party33.ballot)ballotJob33=setTimeout(resolveSpy33,Math.max(1,party33.ballot-Date.now()))
  for(const g of guests)reserve24(g,Math.max(500,data.until-Date.now()))
  if(mode===1&&roundsLeft<=0&&spin<0)spinIfDue()
 }
@@ -5351,7 +5789,7 @@ function paintTeams(){
  $('#teams').classList.toggle('many',group)
  $('#teams').innerHTML=players.map((n,i)=>{
  const active=ended?won29(i):i===turn
- const status=(teams29()?side29(i)+' · ':'')+(out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?'Winner':active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting'))
+ const status=(teams29()?side29(i)+' · ':'')+(out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?(won29(i)?'Winner':'Runner-up'):active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting'))
  const hp=out[i]?0:lives[i].hp
  const heart='<span class="hearts" aria-label="'+hp+(hp===1?' life':' lives')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L3 13C-4 5 6-2 12 5C18-2 28 5 21 13Z"/></svg>'+hp+'</span>'
  const tools=['skip','draw'].map(kind=>{
@@ -5360,13 +5798,13 @@ function paintTeams(){
  }).join('')
  return '<div class="team '+(teams29()?side29(i).toLowerCase()+'29 ':'')+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b><small>'+status+'</small>'+tag24(i)+'</div><div class="available">'+tools+'</div></div>'
  }).join(group?'':'<div class="vs">VS</div>')
- document.querySelectorAll('#teams .portrait').forEach((el,i)=>ring32(el,roster24[i]))
+ document.querySelectorAll('#teams .portrait').forEach((el,i)=>{ring32(el,roster24[i]);profileLink33(el,i)})
  $('#emotes').hidden=ended||!!(live&&out[seat])
  for(const i of bubbles.keys())reactionBubble(i)
 }
 function saveResult(){
  finishStats24()
- const losers=players.filter((_,i)=>teams29()?i%2!==winner%2:i!==winner).join(', ')
+ const losers=players.filter((_,i)=>!won29(i)).join(', ')
  recent(lastGame24={recap:latest24,time:Date.now(),winner:victor29(),loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
 }
 function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
@@ -5379,8 +5817,10 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
   lifeDrop()
   if(live)broadcast({t:'lostLife'})
  }
- if(lifeLost&&lives[who].hp>1){
+ if(mode!==6&&lifeLost&&lives[who].hp>1){
   damage29(who);clearClock();expireEffect();turn=advanceSeat();armed=null
+  if(lives[who].hp===1)(party33.clutch??=[]).push(who)
+  if(mode===7){party33.turns[who]++;if(checkSpy33())return}
   eventText=players[who]+' lost a life · '+why
   if(mode===0&&why==='Bomb exploded'){fuseEnd=performance.now()+30000+randomIndex(60001);lastBeep=0}
   if(!spinIfDue())beginTurn()
@@ -5388,6 +5828,13 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  }
  out[who]=why
  placements29.push(who)
+ if(mode===8&&advanceDuel33(who))return
+ if(mode===7){
+  if(who===turn)clearClock()
+  if(out[secret33.spy]||!remainingCrew33()){resolveSpy33();return}
+  if(party33.ballot){render();return}
+  if(checkSpy33())return
+ }
  if(teams29()&&lifeLost){
   damage29(who)
   for(let i=0;i<players.length;i++)if(i%2===who%2&&!out[i]){out[i]='Team out';placements29.push(i)}
@@ -5439,7 +5886,7 @@ function roomSettings(){
  $('.choose').hidden=$('.cats').hidden=!hosting
  international.hidden=true
  selection();paintRules(!hosting)
- const auto=randomCategory||mode===1
+ const auto=auto27()
  roomMode.hidden=!hosting;roomCategory.hidden=true
  $('#watchMode').hidden=hosting;$('#watchCategory').hidden=false
  roomMode.value=mode;roomCategory.value=auto?categories.length:category
@@ -5460,7 +5907,7 @@ function roster(names){
  names.forEach((n,i)=>{
   const div=document.createElement('div')
   div.textContent=(rules.teams?side29(i)+' · ':'')+(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':'')
-  div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));ring32(div,roster24[i]);if(roster24[i]?.offline){
+  div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));ring32(div,roster24[i]);profileLink33(div.querySelector('.avatar'),i);if(roster24[i]?.offline){
 
     div.append(' · Reconnecting…')
     if(hosting){
@@ -5475,16 +5922,19 @@ function roster(names){
  $('#hostStart').hidden=!hosting;const reconnecting=roster24.some(c=>c.offline)
  $('#hostStart').disabled=reconnecting||names.length<2||rules.teams&&!balanced29(names.length)||setupBlocked27()
  $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':rules.teams&&!balanced29(names.length)?'Teams need 4, 6 or 8 players':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
+ lobbyExtra33(names)
  net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
 function updateLobby(){
  roster24=[playerCard24(),...guests.map(g=>({...g.card,offline:!!g.offline}))]
  faces=[picks[2],...guests.map(g=>g.face)]
+ setupOffer33(roomNames())
  const names=roomNames()
  roster(names)
- guests.forEach((g,i)=>{g.seat=i+1;trySend(g.c,{t:'lobby',roster24,key:g.key,rules,names,faces,category,mode,randomCategory,seat:g.seat})})
+ guests.forEach((g,i)=>{g.seat=i+1;trySend(g.c,{t:'lobby',offer33,roster24,key:g.key,rules,names,faces,category,mode,randomCategory,seat:g.seat})})
 }
 $('#hostStart').onclick=()=>{
+ if($('#hostStart').disabled||!modeOk33(mode,guests.length+1))return
  if(!hosting||live||!guests.length||rules.teams&&!balanced29(guests.length+1)||guests.some(g=>g.offline)||setupBlocked27())return
  players=roomNames();live=true;seat=0;view('game');startMode()
 }
@@ -5498,15 +5948,16 @@ function sendState(){
  if(opening||!hosting||!live)return
  serial++
  const now=performance.now()
- const snapshot={t:'state',finale29,ghosts29,reward29,placements29,randomCategory,votes27,changedTurn27,roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
+ const snapshot={t:'state',party33,finale29,ghosts29,reward29,placements29,randomCategory,votes27,changedTurn27,roundStart24,roster24:roster24.map((card,i)=>({...card,offline:!!guests.find(g=>g.seat===i)?.offline})),wheelPending,serial,turnNumber,cycleSeats,players,faces,out,category,baseCat,mode,lives,turn,requiredLetter,eventText,ended,timedOut,winner,reason,spin,boost,swapLeft,roundsLeft,rules,armed,incoming,hintUsed,misses,
   forbidden,secondAnswer,hideFor:Math.max(0,hideAt-now),clock:deadline?Math.max(1,deadline-now):0,clockLength,fuse:fuseEnd?Math.max(1,fuseEnd-now):0,
   chain:chain.map(({art,...entry})=>entry)}
  hostSnapshot24=snapshot
- for(const g of guests)trySend(g.c,{...snapshot,mySeat:g.seat,hand:hands[g.seat]})
+ for(const g of guests)trySend(g.c,{...snapshot,role33:secret33.roles?.[g.seat],mySeat:g.seat,hand:hands[g.seat]})
 }
 function takeState(m){
  if(m.serial<=serial||ended)return
  roundStart24=m.roundStart24
+ party33=m.party33||{};myRole33=m.role33||null
  finale29=m.finale29??-1;ghosts29=m.ghosts29||[];reward29=m.reward29||'';placements29=m.placements29||[]
  randomCategory=!!m.randomCategory;votes27=m.votes27||[];changedTurn27=m.changedTurn27??-1
  roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}))
@@ -5523,6 +5974,7 @@ function takeState(m){
  incoming=m.incoming;armed=m.armed;if(!hosting)hands=[];hands[seat]=m.hand
  m.chain.forEach((e,i)=>{if(chain[i])e.art=chain[i].art})
  chain=m.chain
+ stake33()
  trackXP32()
  unlockCentury(chain.length)
  if(!wasLive||category!==m.category)choose(m.category)
@@ -5591,6 +6043,12 @@ function settle(ok){
 function cancelReview(){settle(false)}
 
 function command(from,m){
+ if(!live&&m?.t==='agree33'){approve33(from,m);return}
+ if(live&&party33.ballot){
+  if(m?.t==='accuse33')cast33(from,m.i)
+  if(m?.t==='leave')finish(false,'Left game',from)
+  return
+ }
  if(live&&m?.t==='level32'&&roster24[from]){
   const card=safeXP32(m.card)
   Object.assign(roster24[from],card)
@@ -5633,7 +6091,7 @@ function command(from,m){
  }
  if(!['answer','request'].includes(m.t)||typeof m.n!=='string'||!m.n.trim()||m.n.length>110)return
  const k=lookup(m.n),id=database.get(k),chars=letters(m.n)
- if(!chars||requiredLetter&&!matchesEdge(chars,requiredLetter)||previousFilm(m.n)||limited(m.n)||chain.some(x=>x.key===k||id&&sameCategory(x)&&x.id===id))return
+ if(!chars||requiredLetter&&!matchesEdge(chars,requiredLetter)||previousFilm(m.n)||limited(m.n)||chain.some(x=>sameDuel33(x)&&x.key===k||id&&sameCategory(x)&&x.id===id))return
  if(m.t==='request'&&!id&&rules.vote){
   const proof=m.proof
   if(!proof||!goodProof(m.n,proof.detail)){
@@ -5661,7 +6119,7 @@ function receive(m){
  if(m.t==='emote'&&live){react(m.from,m.index);return}
  if(m.t==='lostLife'&&live){lifeDrop();return}
   if(m.t==='friend'&&!live){friendReceive(m);return}
- if(m.t==='lobby'&&!live){retry24=null;roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}));seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
+ if(m.t==='lobby'&&!live){if(m.offer33?.id!==accepted33)accepted33='';offer33=m.offer33;retry24=null;roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}));seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
  if(m.t==='countIn'||m.t==='drawStart'){
   if(modal.open)modal.close()
   window.scrollTo(0,0)
@@ -5698,7 +6156,7 @@ function joinGuest(c,client){
   joined=false
   const g=guests.find(g=>g.c===c)
   if(!g)return
-  if(live&&!ended&&!out[g.seat]){reserve24(g);return}
+  if(live&&!ended&&(!out[g.seat]||mode===8&&out[g.seat]==='Watching')){reserve24(g);return}
   if(!live&&!g.left){holdLobbySeat(g);updateLobby();return}
   guests=guests.filter(x=>x!==g)
   if(!live)updateLobby()
@@ -5811,6 +6269,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()})
 
 let hintUsed
 function freshGame(){
+ clearInterval(ballotTick33);clearTimeout(ballotJob33);party33={};myRole33=null;secret33={}
  votes27=[];changedTurn27=-1
  wheelPending=false
  clearTimeout(turnCueJob);turnNumber=0;lastDrop=-Infinity
@@ -5822,7 +6281,7 @@ function freshGame(){
  lives=[{skip:true,draw:true},{skip:true,draw:true}]
 }
 function recordAnswer(entry){
- resumeFuse();clearClock();nextAfterAnswer(entry)
+ debitBank33();resumeFuse();clearClock();nextAfterAnswer(entry)
 }
 let profile=null
 const historyKey='lastLetter.results.v1'
@@ -5869,7 +6328,7 @@ function queueBot(){
  botJob=setTimeout(computerMove,1200+randomIndex(1450))
 }
 function computerAnswer(){
- const used=new Set(chain.filter(sameCategory).map(x=>x.id)),keys=new Set(chain.map(x=>x.key))
+ const used=new Set(chain.filter(sameCategory).map(x=>x.id)),keys=new Set(chain.filter(sameDuel33).map(x=>x.key))
  const names=category===3||category===4?catalog[category]:null
  const choices=names?names.map(n=>[lookup(n),n]):spellings
  const pool=[]
@@ -5914,7 +6373,7 @@ function computerMove(){
  const k=lookup(name)
  applyRemote(name,category===2?versions.get(database.get(k))?.[0]:undefined,credits(k)[0])
 }
-function canAct(){return !wheelPending&&!botTurn()&&!opening&&!ended&&(!live||seat===turn&&!pending)}
+function canAct(){return !party33.ballot&&!wheelPending&&!botTurn()&&!opening&&!ended&&(!live||seat===turn&&!pending)}
 function drawLetter(){
  const pool=Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').filter(l=>l!==requiredLetter)
  while(pool.length){
@@ -5928,9 +6387,11 @@ function useLife(kind,letter,remote=false){
  if(kind==='draw'&&(typeof letter!=='string'||!/^[A-Z]$/.test(letter)||letter===requiredLetter||!possibleStart(letter)))return
  if(spin===2)return
  if(live&&!hosting&&!remote){send({t:'life',kind,letter});return}
+ party33.uses[turn]++
  lives[turn][kind]--
  if(kind==='skip'){
-  clearClock()
+  debitBank33();clearClock()
+  if(mode===7){party33.turns[turn]++;if(checkSpy33())return}
   eventText=players[turn]+' skipped. Pass '+requiredLetter+'.'
   expireEffect();armed=null;turn=advanceSeat()
   if(!possibleStart(requiredLetter))applyRoundLetter()
@@ -6198,6 +6659,11 @@ function replay(settings){
   ask('Team sizes changed','<p>Teams need 4, 6 or 8 players. Switch to individual play with the remaining players?</p>','Play individually',()=>{rules.teams=0;replay(settings)})
   return
  }
+ if(!modeOk33(settings?.mode??mode,available.length+1)){
+  ask('Player count changed','Choose a different mode for the remaining players.','Change settings',()=>{rematchDialog();$('#newRules').click()})
+  return
+ }
+ rules.stake=0;offer33=null;accepted33=''
  const seats=live?[0,...available.map(g=>g.seat)]:[0,1]
  const next=seats.findIndex(s=>s>starter)
  const names=seats.map(i=>players[i]),avatars=seats.map(i=>faces[i])
@@ -6226,11 +6692,11 @@ function render(){
  if(darkRound)blackoutJob=setTimeout(()=>$('#game').classList.add('blackout'),Math.max(0,hideAt-performance.now()))
  field.placeholder=spin===11?'End with '+(requiredLetter||'any letter'):'Enter '+items[category]
 resetFeedback()
-const p=current(),last=chain.at(-1),letter=requiredLetter
-paintTeams();drawMode()
+const p=current(),last=chain.length&&sameDuel33(chain.at(-1))?chain.at(-1):null,letter=requiredLetter
+paintTeams();drawMode();gamePanel33()
 $('#turn').textContent=ended?(timedOut?'0 · Time’s up':'Game over'):players[p]+'’s turn'
 $('#game section').classList.toggle('finished',ended)
-$('#heading').innerHTML=ended?(teams29()?victor29():safeName(winner))+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
+$('#heading').innerHTML=ended?(teams29()||mode===7&&party33.winners?.length>1?victor29():safeName(winner))+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
 $('#prompt').textContent=ended?players[p]+' · '+reason+'. Game over.':eventText?eventText:last?'“'+last.display+'” ends in '+letter+'. Your turn!':'Start with '+items[category]+'.'
 const song=last?.cat===5&&!ended&&!eventText
 $('#songCredit').hidden=!song
@@ -6311,7 +6777,7 @@ const wrongStart=required&&!matchesEdge(letters(name),required)
 if(wrongStart)return error(spin===14?'Check the hidden letter.':'Your answer must '+(spin===11?'end':'start')+' with '+required+'.')
 
 const id=database.get(key)
-if(chain.some(x=>x.key===key||(id&&sameCategory(x)&&x.id===id)))return error('That answer has already been used.')
+if(chain.some(x=>sameDuel33(x)&&x.key===key||(id&&sameCategory(x)&&x.id===id)))return error('That answer has already been used.')
 function commit(version,artist=''){
  if(!canAct()||expired())return
  name=version&&id===key?version[0]:id?spellings.get(key):name
@@ -6418,6 +6884,7 @@ const view=id=>{
  $('#reset').hidden=id!=='game'
 }
 function stopPeer(){
+ accepted33='';offerKey33='';offer33=null
  waitingChallenge29=null
  nav25(false)
  requests24.clear();sent24.clear();seatKey24='';hostSnapshot24=null
@@ -6568,10 +7035,10 @@ function iconFace(n){
 }
 // The same compact mascot code is used for previews, the wardrobe and online play.
 const shop32=[
- ['Backgrounds', [['Classic dots',0],['Aurora',60],['Honeycomb',80],['Starfall',100]]],
+ ['Backgrounds', [['Classic dots',0],['Aurora',60],['Honeycomb',80],['Starfall',100],['Northern lights',150],['Meteor shower',0]]],
  ['Avatars', [['Roux',100,8],['Lotus',125,9]]],
  ['Clothes', [['Knight',70,6],['All-star',60,7]]],
- ['Apparel', [['Wizard hat',65,6],['Snow beanie',45,7]]],['Titles',[]],['Frames',[]]
+ ['Apparel', [['Wizard hat',65,6],['Snow beanie',45,7]]],['Titles',[]],['Frames',[]],['Quick chat',[]],['Emojis',[]],['Animated',[['Neon sparks',125],['Solar halo',175]]]
 ]
 const owns32=(s,name)=>s.collection?.includes(name)
 function buy32(s,group,index){
@@ -6588,38 +7055,87 @@ function shopFace32(face,group,id){
  else parts[group]=id
  return 'm'+parts.join('')
 }
-function openShop32(group=0){
+function cosmetics33(root,group,personal){
  const s=club()
- ask('Coin shop','<div id="shop32"><div class="summary24"></div><div class="tabs24"></div><div class="goods32"></div><p role="status"></p></div>','Close')
+ const list=root.querySelector('.goods32')
+ list.className='rows24'
+ if(group===8){
+  for(const [id,title,price] of [[10,'Neon sparks',125],[11,'Solar halo',175]]){
+   const owned=owns32(s,title)
+   if(personal&&!owned)continue
+   const row=line24(list,title,'Animated avatar frame',owned?s.frame===id?'Equipped':'Equip':'Buy · '+price,owned||s.coins>=price?()=>{
+    if(!owned&&!buy32(s,8,id-10))return
+    s.frame=id;persist20();openShop32(group,personal)
+   }:null)
+   const demo=note33(row,'');demo.innerHTML=iconFace(picks[0]);ring32(demo,{...xpCard32(s),frame:id})
+  }
+ }else{
+  reactions.forEach(([text,name,cost],index)=>{
+   if((group===6)!==(index>=8&&index<16))return
+   const owned=!cost||owns32(s,name),enabled=!(s.muted33||[]).includes(index)
+   if(personal&&!owned)return
+   line24(list,text,owned?(enabled?'Equipped':'In inventory'):'Quick reaction',owned?enabled?'Hide':'Equip':'Buy · '+cost,owned||s.coins>=cost?()=>{
+    if(!owned){
+     if(s.coins<cost||owns32(s,name))return
+     s.coins-=cost;(s.collection??=[]).push(name)
+    }else{
+     s.muted33??=[]
+     if(enabled)s.muted33.push(index)
+     else s.muted33=s.muted33.filter(i=>i!==index)
+    }
+    persist20();openShop32(group,personal)
+   }:null)
+  })
+ }
+ if(!list.children.length)note33(list,'Nothing unlocked here yet. Visit the Shop to browse.')
+}
+function chat33(){
+ const s=club()
+ for(const [i,b] of Array.from($('#emotes').children).entries()){
+  const [,name,price]=reactions[i]
+  b.hidden=!!(price&&!owns32(s,name)||s.muted33?.includes(i))
+ }
+}
+function openShop32(group=0,personal=false){
+ if(accepted33&&!live&&!personal){ask('Wager accepted','Withdraw consent in the lobby before spending your stake.','Close');return}
+ const s=club()
+ ask(personal?'Customize':'Coin shop','<div id="shop32"><div class="inv33"></div><div class="summary24"></div><div class="tabs24"></div><div class="goods32"></div><p role="status"></p></div>','Close')
  const root=$('#shop32'),goods=root.querySelector('.goods32'),message=root.querySelector('p')
  const current=profile?.face??picks[0]
+ for(const [j,label] of ['Shop','Customize'].entries()){
+  const b=button33(root.querySelector('.inv33'),label,()=>openShop32(group,!!j))
+  b.setAttribute('aria-pressed',String(personal===!!j))
+ }
  root.querySelector('.summary24').textContent='🪙 '+s.coins.toLocaleString('en-US')+' coins'
  shop32.forEach(([label],i)=>{
   const b=document.createElement('button')
-  b.textContent=label;b.setAttribute('aria-pressed',String(i===group));b.onclick=()=>openShop32(i)
+  b.textContent=label;b.setAttribute('aria-pressed',String(i===group));b.onclick=()=>openShop32(i,personal)
   root.querySelector('.tabs24').append(b)
  })
+ if(group>=6){cosmetics33(root,group,personal);return}
  if(group>=4){
   goods.className='rows24'
-  if(group===5){framesPanel32(goods,s);return}
+  if(group===5){framesPanel32(goods,s,personal);return}
   line24(goods,'Player titles','Buy a title or equip one earned through category mastery.')
   titles24.slice(1).forEach((title,i)=>{
    const n=i+1,cost=prices24[n],owned=s.owned.includes(n)
+   if(personal&&!owned)return
    const action=s.title===n?'Remove':owned?'Equip':cost?'Buy · '+cost:'Locked'
-   const detail=owned?'Owned':cost?'🪙 '+cost:categories[n-6]+' · '+(s.mastery?.[n-6]||0)+' / 25'
+   const detail=owned?'Owned':n>=18?'Free season pass':cost?'🪙 '+cost:categories[n-6]+' · '+(s.mastery?.[n-6]||0)+' / 25'
    line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
     if(!owned){
      if(s.owned.includes(n)||s.coins<cost)return
      s.coins-=cost;s.owned.push(n)
     }
-    s.title=s.title===n?0:n;persist20();openShop32(4)
+    s.title=s.title===n?0:n;persist20();openShop32(4,personal)
    }:null)
   })
   return
  }
  shop32[group][1].forEach(([name,price,id],index)=>{
   const card=document.createElement('article'),preview=document.createElement('div'),action=document.createElement('button')
-  const owned=!price||owns32(s,name)
+  const owned=(!price&&index===0)||owns32(s,name)
+  if(!owned&&(personal||!price))return
   const face=group?shopFace32(current,group,id):null
   const equipped=group?(styledFace(current)&&Number(current[group===1?1:group+1])===id):(s.wall||0)===index
   const blocked=group>0&&photo(current)&&group!==1
@@ -6633,7 +7149,7 @@ function openShop32(group=0){
   action.onclick=()=>{
    if(!owned){
     if(!buy32(s,group,index))return
-    persist20();playFX(1);openShop32(group)
+    persist20();playFX(1);openShop32(group,personal)
     $('#shop32 p').textContent=name+' unlocked. Equip it whenever you like.'
     return
    }
@@ -6643,15 +7159,16 @@ function openShop32(group=0){
     saveFace(0,face)
     if(!profile)saveFace(2,face)
    }
-   openShop32(group)
+   openShop32(group,personal)
   }
   card.append(action);goods.append(card)
  })
+ if(!goods.children.length)note33(goods,'No purchases yet. Visit Shop or customize your free mascot.')
  message.textContent=!group?'Applies across the game on this device.':matchActive?'Equip avatars and outfits after the match.':photo(current)&&group!==1?'Choose a mascot to wear clothing and accessories.':'Purchases stay unlocked. Combine items in Customize avatar.'
  if(group&&!matchActive){
   const customize=document.createElement('button')
   customize.textContent='Customize avatar'
-  const save=n=>{saveFace(0,n);if(!profile)saveFace(2,n);openShop32(group)}
+  const save=n=>{saveFace(0,n);if(!profile)saveFace(2,n);openShop32(group,personal)}
   customize.onclick=()=>wardrobe22(current,save)
   root.append(customize)
   if(photo(s.previousPhoto)&&current!==s.previousPhoto){
@@ -6730,6 +7247,7 @@ $('#online').onclick=()=>{
  if(inRoom25()){view('lobby');window.scrollTo(0,0);return}
  selection();$('#catHolder').append(categoryBox);lobby(true)}
 function offlineSetup(againstBot){
+
  if(inRoom25()){
   ask('Leave lobby?',hosting?'Leaving closes the room for everyone.':'Leave this room to start another game?', 'Leave lobby',()=>{home();offlineSetup(againstBot)})
   return
@@ -6763,7 +7281,8 @@ const rows=[
  ['ranked','Ranked season',[0,1],['Off','On']],
  ['bounty','Bounty letters',[0,1],['Off','On']],
  ['finale','Sudden death',[0,1],['Off','On']],
- ['ghost','Ghost mode',[0,1],['Off','On']]
+ ['ghost','Ghost mode',[0,1],['Off','On']],
+ ['stake','Coin wager',[0,5,10,25],['Off','5','10','25']]
 ]
 const panel=document.createElement('div')
 panel.id='rulePanel'
@@ -6782,6 +7301,7 @@ for(const [key,title,values,labels] of rows){
   const b=document.createElement('button')
   b.textContent=labels?labels[i]:v;b.id='opt-'+key+'-'+v
   b.onclick=()=>{
+   if(key==='teams'&&v)rules.stake=0
    rules[key]=v
    if(key==='rounds')selectMode(v?1:mode===1?4:mode)
    if(key==='seconds'&&mode===3&&v!==60)selectMode(4)
@@ -6811,8 +7331,10 @@ twists.forEach(([name,desc],i)=>{
 })
 let previousWheel=false
 function paintRules(readOnly){
+ for(const key of ['seconds','hearts','finale'])$('#hint-'+key).closest('.ruleLine').hidden=mode===6
+ $('#hint-stake').closest('.ruleLine').hidden=localSetup()||mode===7||!!rules.teams
  for(const key of ['teams','ranked','ghost']){
-  $('#hint-'+key).closest('.ruleLine').hidden=localSetup()||key==='ghost'&&mode!==1
+  $('#hint-'+key).closest('.ruleLine').hidden=localSetup()||key==='teams'&&mode>=7||key==='ghost'&&mode!==1
  }
  picker.hidden=mode!==1
  if(mode===1&&!previousWheel)picker.open=!readOnly
@@ -6839,7 +7361,8 @@ function paintRules(readOnly){
   'Monthly ranks · Win 25 RP or lose 10 RP',
   'Listed answers on J, Q, X or Z earn a lifeline',
   'Final two start at 15s or less. Every two turns the cap drops 2s to 3s.',
-  'Eliminated players can add one extra wheel slice per game'
+  'Eliminated players can add one extra wheel slice per game',
+  'Opt in before each match · Winner takes the pot'
  ]
  rows.forEach(([key,,values],i)=>{
   $('#hint-'+key).textContent=notes[i]
@@ -6858,6 +7381,8 @@ forward.className='play';forward.id='nextStep'
 const summary=document.createElement('p');summary.id='matchSummary'
 const localSetup=()=>!$('#setup').hidden
 function stageSetup(n){
+ if(localSetup()&&mode>=7)selectMode(4)
+ for(const i of [7,8])$('#mode'+i).hidden=localSetup()
  step=n;international.hidden=true;$('#rulePanel').hidden=n!==2;if(n===2)paintRules(false)
  const local=localSetup(),joinOnly=!local,root=local?$('#setup'):$('#prefs')
  const action=local?$('#start'):$('#connect')
@@ -6944,6 +7469,7 @@ function freeze(wait){
  $('#give').disabled=wait
 }
 function syncTurn(){
+ if(party33.ballot&&!ended){freeze(true);lifelineUI(true);$('#notice').textContent='Vote above the player cards';return}
  if(wheelPending){
   freeze(true);lifelineUI(true)
   $('#notice').textContent='Next spin coming up…'

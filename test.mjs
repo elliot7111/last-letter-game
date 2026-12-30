@@ -104,10 +104,11 @@ test('Win coins grow with streaks, promotions pay once, mastery counts own liste
 
 test('Rivalries compare elimination order and skip teammates and anonymous guests',()=>{
   const h=readFileSync('site/index.html','utf8')
-  const src=h.slice(h.indexOf('function rivalResults29'),h.indexOf('let incoming26'))
+  const src=h.slice(h.indexOf('function rivalPair33'),h.indexOf('function bonus33'))+
+    h.slice(h.indexOf('function rivalResults29'),h.indexOf('let incoming26'))
   const stats=new Function('teams','me',`
     const players=['A','B','C','D','Guest'], roster24=players.map(id=>({id:id==='Guest'?'':id}))
-    const profile=true, live=true, winner=2, placements29=[3,4,0,1], contacts={}
+    const profile=true, live=true, mode=4, winner=2, placements29=[3,4,0,1], contacts={}
     const teams29=()=>teams, won29=i=>i%2===0, rival24=id=>contacts[id]??={}
     ${src}
     rivalResults29(me,roster24[me]);return contacts`)
@@ -208,4 +209,48 @@ test('Surnames identify the same person without creating extra guesses for bands
     assert.equal(db.get(lookup(short)),lookup(full))
     assert(!db.has('DRAGONS')&&!db.has('CLAN'))
   }
+})
+const partySource=readFileSync('site/index.html','utf8')
+function partySection(from,to){
+ const start=partySource.indexOf(from),end=partySource.indexOf(to,start)
+ assert.ok(start>=0&&end>start)
+ return partySource.slice(start,end)
+}
+test('Tournament winners face each other only after the previous stage completes',()=>{
+ const bracket=new Function('n',`
+ let party33={queue:Array.from({length:n},(_,i)=>i),duels:[]},players=party33.queue.slice(),out,turn,requiredLetter,lives,eventText,placements29=[],rules={uses:1,hearts:1}
+ function clearClock(){}function render(){}function startCountdown(){}
+ ${partySection('function duel33()', 'function debitBank33()')}
+ duel33()
+ while(advanceDuel33(party33.pair[1])){}
+ return party33.duels`)
+ for(const n of [4,8]){
+  const games=bracket(n)
+  assert.equal(games.length,n-1)
+  assert.deepEqual(games.flatMap(g=>g.pair),[...Array.from({length:n},(_,i)=>i),...games.slice(0,-1).map(g=>g.winner)])
+  assert.deepEqual(games.map(g=>g.stage),[...Array(n-4).fill('Quarterfinal'),'Semifinal','Semifinal','Final'])
+ }
+})
+test('Wagers require current consent and settle once per match',()=>{
+ const settle=new Function('accepted33','won',`
+ const s={coins:100},club=()=>s,live=true,party33={stake:10,offer:'new'},offer33={amount:10},roundStart24=123,players=[0,1,2],persist20=()=>{}
+ ${partySection('function stake33()', 'const classicRules=')}
+ stake33();stake33();payout33(s,won);payout33(s,won);return s.coins`)
+ assert.equal(settle('old',true),100)
+ assert.equal(settle('new',false),90)
+ assert.equal(settle('new',true),120)
+})
+test('Quests reset daily and on Mondays, pass progress lasts the season',()=>{
+ const reset=new Function('s','day','season',`const seasonKey29=()=>season
+ ${partySection('function questState33(', 'function quests33(')}
+ return questState33(s,day)`)
+ const s={}
+ reset(s,2,1).xp=500
+ s.day33.wins=2;s.week33.games=5
+ assert.equal(reset(s,3,1).xp,500)
+ assert.equal(s.day33.wins,undefined)
+ assert.equal(s.week33.games,5)
+ assert.equal(reset(s,4,1).xp,500)
+ assert.equal(s.week33.games,undefined)
+ assert.equal(reset(s,32,2).xp,0)
 })
