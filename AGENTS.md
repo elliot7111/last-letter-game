@@ -22,6 +22,6 @@ Two people work on this game, each with their own AI assistant, usually at diffe
 ## Good to know
 
 - Pushing to `main` updates the live site within seconds. For commits that don't change the game, put `[skip render]` in the commit message.
-- Nearly the whole game is in `site/index.html`, about 23 MB with some very long data lines. Search for a name and read only the lines around it. Never print, rewrite or reformat the whole file.
+- Nearly the whole game is in `site/index.html`, about 30 MB with some very long data lines. Search for a name and read only the lines around it. Never print, rewrite or reformat the whole file.
 - `dist` is made by the build. Don't edit or commit it.
 - Add a test to `test.mjs` for new rules, points or prices.

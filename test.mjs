@@ -563,3 +563,65 @@ test('Ranked rewards first and second place, and everyone else loses points',()=
   assert.deepEqual(change(3,[0,1],[2],7),[25,25,-10])
   assert.deepEqual(change(3,[2],[],7),[-10,-10,25])
 })
+
+function lists57(){
+  const html=readFileSync('site/index.html','utf8').replaceAll('\r\n','\n')
+  const from=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)))
+  const json=id=>JSON.parse(from('id="'+id+'">','</script>').slice(id.length+6))
+  const more=json('more57')
+  const code='let category=0,spellings,database;const categories=Array(12).fill(""),eligible=new Map()\n'+
+    from('const clean=','\nlet spellings=')+'\n'+from('const foreign=','// Song title metadata')+
+    from('const moreNames57=','for(const line of moreNames57[5]')+from('const oldKeys57=','function linkTranslations(')
+  const load=new Function('$',code+`
+    return (i,before=[])=>{
+      category=i;spellings=new Map(before.map(n=>[lookup(n),n]));database=new Map([...spellings.keys()].map(k=>[k,k]))
+      moreAnswers57(i)
+      return {id:n=>database.get(lookup(n)),spellings,database,old:oldKeys57[i]}
+    }`)(()=>({textContent:JSON.stringify(more)}))
+  return {html,json,more,load,from}
+}
+test('Obvious answers are listed, best known first',()=>{
+  const {load}=lists57()
+  const obvious={
+    0:['Eusébio','George Weah','Ferenc Puskás','Gerd Müller','Michel Platini','José Mourinho','Lev Yashin','Oliver Kahn','Roberto Carlos','Henrik Larsson','John Barnes'],
+    2:['SpongeBob SquarePants','Futurama','300','1917','Rick and Morty','The Empire Strikes Back'],
+    3:['Kosovo'],
+    4:['Pristina','La Paz','Malabo','Mbabane'],
+    6:['The Carpenters','Weeknd','Beatles','Igor Stravinsky'],
+    8:['Human','Mammal','Red Fox','House Sparrow','Labrador Retriever','T. rex'],
+    9:['Mecca','Frankfurt','Bruges','Aarhus','Saint-Tropez'],
+    10:['Windows','BBC','ChatGPT','iPhone','IBM'],
+    11:['Fallout','Age of Empires','Hearthstone','Halo','2048']
+  }
+  for(const [i,names] of Object.entries(obvious)){
+    const list=load(+i)
+    for(const name of names)assert.ok(list.id(name),name+' is missing')
+  }
+  const top=[...load(0).spellings.values()].slice(0,40)
+  assert.ok(top.includes('Lionel Messi')&&top.includes('Cristiano Ronaldo'))
+})
+test('Two names for the same answer count once, different people stay apart',()=>{
+  const {load}=lists57()
+  const football=load(0,['Edson Arantes do Nascimento','Nobody In Particular'])
+  assert.equal(football.id('Pelé'),football.id('Edson Arantes do Nascimento'))
+  assert.deepEqual(football.old.get('PELE'),['EDSONARANTESDONASCIMENTO'])
+  assert.equal(football.id('Nobody In Particular'),'NOBODYINPARTICULAR')
+  assert.notEqual(football.id('Ronaldo'),football.id('Cristiano Ronaldo'))
+  const cities=load(9,['Vienna','Vienne'])
+  assert.notEqual(cities.id('Vienna'),cities.id('Vienne'))
+  const artists=load(6,['The Weeknd'])
+  assert.equal(artists.id('Weeknd'),artists.id('The Weeknd'))
+})
+test('The answer lists hold no sales notes, credits or sentences',()=>{
+  const {html,json,more}=lists57()
+  const catalog=json('catalog')
+  const games=JSON.parse(html.split('const extraLists=')[1].split('\n')[0])[3]
+  assert.deepEqual(games.filter(n=>/\bsales\)/i.test(n)),[])
+  assert.deepEqual(catalog[1].filter(n=>/Academy Award|^Unknown$|^\(|\)$/.test(n)),[])
+  assert.deepEqual(catalog[2].filter(n=>/\(film\)$|\[1\]$|\u200b/.test(n)),[])
+  for(const [i,text] of Object.entries(more)){
+    const mains=text.split('\n').map(line=>line.split('|')[0])
+    assert.ok(mains.every(n=>n.trim()),'empty line in list '+i)
+    if(i!=='5')assert.equal(new Set(mains).size,mains.length,'repeated answer in list '+i)
+  }
+})

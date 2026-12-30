@@ -7,6 +7,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - In progress: nothing.
 - Known problems: none written down yet.
 - Not tested yet: a full ranked match online with three or more real players since the points changed. The scoring itself has tests.
+- To add a missing answer: put it in `byHand57` in `site/index.html`, under the category number, as `Name|other name|other name` (songs: `Title|Artist`).
 
 ## Decisions
 
@@ -14,6 +15,19 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP.
 
 ## Log
+
+### 2026-12-31, HannesVarga with Claude: much bigger and cleaner answer lists
+
+- Every category got the well-known answers it was missing, from Wikidata. Footballers 49,000 → 79,000, Animals 300 → 16,000, Brands 3,200 → 12,000, Video games 11,600 → 20,000, Movies & series 53,000 → 66,000. Kosovo and four capitals were added too.
+- They are in a new data line, `#more57`, one text per category with the best-known answers first. `moreAnswers57` puts them in front of the older lists when a category is chosen. The computer picks from the front, so it now names people you have heard of.
+- Another name on the same line that used to be an answer of its own is now the same answer (Pelé and Edson Arantes do Nascimento), so it can't be played twice. `oldKeys57` remembers the old key so its picture is still found.
+- Bands count without "The" (Weeknd, Beatles). Films and games that are only a number (1917, 2048) are read digit by digit, as Songs already did. See `digitTitles57`.
+- Music artists also accepts artists with Wikipedia pages in 20 or more languages, even without a place in the listener list. The category text says so.
+- Removed junk: game titles with "(US sales)" and similar, and film credits or whole sentences in the actor list.
+- The first download grows by about 2.5 MB, roughly a quarter. Start-up time is the same.
+- Very obscure names were left out, so a category is still a challenge.
+- In an online room everyone needs the new version, so reload tabs that were open before the update.
+- Three tests added.
 
 ### 2026-12-30, HannesVarga with Claude: coin wheel and ranked points (`ce8975e`)
 
