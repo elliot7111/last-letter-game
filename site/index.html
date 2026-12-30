@@ -988,6 +988,47 @@ dialog:has(#shop32) #question{margin:0 0 10px}
 #shop32 .Rare{background:#89deff}
 #shop32 .Epic{background:#cea6ff}
 #shop32 .Legendary{background:#ffcb54}
+#mods53{display:grid;gap:12px}
+#mods53 .rows24{display:grid;gap:9px}
+#mods53 input{display:block;width:100%;margin:0;padding:12px;border:2px solid var(--violet);border-radius:12px;background:var(--panel);color:var(--type);font-size:17px}
+#mods53 p{margin:0;font-size:15px}
+#mods53 button{border-radius:12px;padding:10px;font-size:15px}
+body dialog :is(#mods53,.gift53,.modEntry53) button{background:var(--lime);color:var(--ink);border:2px solid var(--ink);font-weight:850}
+#mods53 .rows24{overflow:visible;padding:3px}
+#mods53 button.revoke53{background:#ffafbe;color:#33132a}
+#mods53 small,.gift53 strong,.tag24 .custom53{overflow-wrap:anywhere}
+.gift53 strong,.tag24 .custom53{color:#ffdc81;font-weight:900}
+body:not(.dark) :is(.gift53 strong,.tag24 .custom53){color:#784100}
+#mods53 canvas{width:100%;height:130px;object-fit:contain;background:#191432;border-radius:12px}
+#mods53 select{width:100%;border-radius:11px;padding:10px;font-size:16px;background:var(--panel);color:var(--type)}
+#mods53 .palette53{display:flex;gap:8px}
+#mods53 .palette53 input{height:42px;padding:3px;cursor:pointer}
+#mods53 .rows24{max-height:none}
+#mods53 .stat24{flex-wrap:wrap}
+#mods53 .stat24>div{flex:1 0 100%}
+#mods53 .stat24 button{flex:1}
+:is(body,.sample32)[data-scene="gift"]{background-image:var(--gift53,none)}
+body .insignia53{color:#ffdc81;font-weight:900;overflow-wrap:anywhere}
+body .insignia53[data-effect="nova"]{color:#f4edff;text-shadow:0 0 9px #bd81ff}
+.insignia53[data-effect="nova"]::before,.insignia53[data-effect="nova"]::after{content:"✦";display:inline-block;margin:0 4px;color:#dcafff}
+body .insignia53[data-effect="flame"]{color:#ffcd6d;text-shadow:0 -1px 5px #ff5616}
+body .insignia53[data-effect="frost"]{color:#a1eeff;text-shadow:0 0 7px #3da4ff}
+body .insignia53[data-effect="pulse"]{color:#ffb6fa;text-shadow:0 0 8px #f548dd}
+body:not(.dark) .insignia53{color:#521485;text-shadow:none}
+body:not(.dark) .insignia53[data-effect="flame"]{color:#942818}
+body:not(.dark) .insignia53[data-effect="frost"]{color:#005a86}
+body .insignia53[data-effect="prism"]{color:transparent;background:linear-gradient(90deg,#ff9191,#ffec77,#92ffba,#81eaff,#c497ff,#ff9191) 0 50% / 200% auto;background-clip:text}
+body:not(.dark) .insignia53[data-effect="prism"]{background-image:linear-gradient(90deg,#a71430,#814600,#116537,#0656ac,#7425a5,#a71430)}
+@media(prefers-reduced-motion:no-preference){
+ .insignia53[data-effect="nova"]::before,.insignia53[data-effect="nova"]::after{animation:orbit52 4s linear infinite}
+ .insignia53[data-effect="prism"]{animation:glint52 3s linear infinite}
+ .insignia53[data-effect="pulse"]{animation:pulse53 1.6s ease-in-out infinite alternate}
+ .insignia53[data-effect="frost"]{animation:frost53 2.8s ease-in-out infinite alternate}
+ .insignia53[data-effect="flame"]{animation:fire53 1s ease-in-out infinite alternate}
+}
+@keyframes pulse53{to{filter:drop-shadow(0 0 5px #f541eb);opacity:.8}}
+@keyframes frost53{to{filter:drop-shadow(3px 1px 3px #36bcfc)}}
+@keyframes fire53{to{filter:drop-shadow(0 -3px 2px #ff592c)}}
 /* Celestial cosmetics */
 #shop32 .Celestial{background:linear-gradient(110deg,#71f8ff,#c2baff 30%,#ffcffa 40%,#fff 48%,#b4ceff 55%,#71f8ff 75%) 0 50% / 300% 100%;color:#17133b;box-shadow:0 0 10px #67edff70}
 #shop32 .Celestial::before{content:"✦";display:inline-block;margin-right:4px;color:#473197}
@@ -7297,7 +7338,9 @@ function sky52(node,scene){
  node.append(layer)
 }
 function wall38(node,index){
- const wall=shop32[0][1][index],scene=wall?.[2]
+ const wall=shop32[0][1][index],scene=index===-53?'gift':wall?.[2]
+ if(node.dataset.scene!=='gift'||scene!=='gift')node.style.removeProperty('--gift53')
+ if(scene==='gift'&&profile?.club?.ticket)loadGift53(club()).catch(()=>{})
  sky52(node,scene)
  node.style.removeProperty('--picture50')
  delete node.dataset.scene
@@ -7892,6 +7935,255 @@ async function pending26(){
  }catch{}
 }
 setInterval(pending26,60000)
+// Titles are separate from the local shop. Only equipped labels are visible in matches.
+const effects53={gold:'Gold',nova:'Starlight',flame:'Flame',frost:'Frost',prism:'Rainbow',pulse:'Neon pulse'}
+function style53(el,effect){
+ el.classList.add('insignia53')
+ el.dataset.effect=Object.hasOwn(effects53,effect)?effect:'gold'
+}
+function wallEditor53(list,person,send,back){
+ list.replaceChildren()
+ const name=note33(list,'','input')
+ name.setAttribute('aria-label','Background name')
+ name.maxLength=32;name.value=person.wall||person.name+' skies'
+ const canvas=note33(list,'','canvas')
+ canvas.width=1440;canvas.height=900
+ const ctx=canvas.getContext('2d')
+ const colors=note33(list,'')
+ colors.className='palette53'
+ const palette=['#151138','#8135d5','#43f4cc'].map((value,i)=>{
+  const input=note33(colors,'','input')
+  input.type='color';input.value=value
+  input.setAttribute('aria-label',['Base','Glow','Accent'][i]+' color')
+  input.oninput=gradient
+  return input
+ })
+ function gradient(){
+  canvas.width=1440;canvas.height=900
+  ctx.fillStyle=palette[0].value;ctx.fillRect(0,0,1440,900)
+  for(const [x,y,r,i] of [[320,870,1000,1],[1420,0,880,2]]){
+   const g=ctx.createRadialGradient(x,y,0,x,y,r)
+   g.addColorStop(0,palette[i].value);g.addColorStop(1,palette[i].value+'00')
+   ctx.fillStyle=g;ctx.fillRect(0,0,1440,900)
+  }
+ }
+ gradient()
+ const input=note33(list,'','input')
+ input.type='file';input.accept='image/jpeg,image/png,image/webp'
+ input.setAttribute('aria-label','Choose a background image')
+ const info=note33(list,'Pick colors or a photo. Granting uploads this preview to the game for @'+person.name+'. One background per player.','small')
+ info.setAttribute('role','status')
+ const save=button33(list,person.wall?'Replace background':'Grant background',async()=>{
+  if(!validTitle53(name.value.trim())){info.textContent='Give the background a name with 2–32 characters.';return}
+  let picture
+  for(const q of [.85,.65,.45,.28]){
+   picture=canvas.toDataURL('image/webp',q)
+   if(picture.length<=320000)break
+  }
+  if(!validPicture53(picture)){info.textContent='Try a smaller picture in a browser with WebP support.';return}
+  await send('giveWall',JSON.stringify({name:name.value.trim(),picture}),info)
+ })
+ input.onchange=async()=>{
+  if(!input.files.length)return
+  save.disabled=input.disabled=true
+  palette.forEach(el=>el.disabled=true)
+  try{
+   const img=await createImageBitmap(await compressPhoto50(input.files[0]))
+   const scale=Math.min(1,1440/Math.max(img.width,img.height))
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);img.close()
+   info.textContent='Granting shares this image with @'+person.name+' and replaces any previous gift.'
+   save.disabled=false
+  }catch{info.textContent='Choose a readable JPG, PNG or WebP under 20 MB, or pick a color.'}
+  input.value='';input.disabled=false
+  palette.forEach(el=>el.disabled=false)
+ }
+ colors.oninput=()=>{save.disabled=false;info.textContent='Granting shares this gradient with @'+person.name+'.'}
+ if(person.wall){
+  const revoke=button33(list,'Revoke background',()=>{
+   revoke.textContent='Confirm revoke'
+   revoke.onclick=()=>send('revokeWall','',info)
+  })
+  revoke.className='revoke53'
+ }
+ if(!person.friend){name.remove();canvas.remove();colors.remove();input.remove();save.remove();info.textContent='This player is no longer a confirmed friend.'}
+ button33(list,'Back to list',back)
+}
+function validPicture53(src){
+ return typeof src==='string'&&src.length<=320000&&/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/.test(src)
+}
+const giftCache53=new WeakMap()
+async function loadGift53(s,force=false){
+ const old=giftCache53.get(s)
+ if(!force&&old&&Date.now()<old.until)return old.promise
+ const next={until:Date.now()+60000}
+ next.promise=titleRPC53(s,'wall').then(w=>{
+  if(s!==club()||giftCache53.get(s)!==next)return
+  const valid=validPicture53(w.picture)
+  if(s.wall===-53){
+   if(!valid||s.wallVersion53!==w.version){s.wall=0;delete s.wallVersion53;persist20()}
+   else document.body.style.setProperty('--gift53','url("'+w.picture+'")')
+  }
+  return valid?w:null
+ }).catch(e=>{if(giftCache53.get(s)===next)giftCache53.delete(s);throw e})
+ giftCache53.set(s,next)
+ return next.promise
+}
+async function giftBackground53(goods,s){
+ if(!s.handle||!s.ticket||s!==profile?.club)return
+ try{
+  const w=await loadGift53(s,true)
+  if(!w||!goods.isConnected||s!==profile?.club)return
+  const card=document.createElement('article')
+  card.className='gift53'
+  const sample=note33(card,'')
+  sample.className='sample32';sample.dataset.scene='gift'
+  sample.style.setProperty('--gift53','url("'+w.picture+'")')
+  note33(card,w.name,'strong')
+  note33(card,'Custom gift','small')
+  button33(card,s.wall===-53?'Equipped':'Equip',()=>{
+   s.wall=-53;s.wallVersion53=w.version;persist20()
+   document.body.style.setProperty('--gift53','url("'+w.picture+'")')
+   openShop32(0,true)
+  }).disabled=s.wall===-53
+  goods.prepend(card)
+ }catch{if(goods.isConnected)$('#shop32 p').textContent='Gift backgrounds unavailable. Try again later.'}
+}
+setInterval(()=>{if(!document.hidden&&profile?.club?.wall===-53)loadGift53(club()).catch(()=>{})},60000)
+async function titleRPC53(s,action,target='',label_text=''){
+ const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_titles',{
+  method:'POST',headers:{apikey:directory26.key,'Content-Type':'application/json'},
+  body:JSON.stringify({actor:s?.id||'',ticket:s?.ticket||'',action,target,label_text}),signal:AbortSignal.timeout(10000)
+ })
+ if(!r.ok)throw Error('Title service unavailable. Try again.')
+ const result=await r.json()
+ if(result.error)throw Error(result.error)
+ return result
+}
+async function titleAccess53(rows,s,personal){
+ if(!s.handle||!s.ticket||s!==profile?.club)return
+ const slot=document.createElement('div')
+ rows.prepend(slot)
+ try{
+  const {moderator,gift,wall}=await titleRPC53(s,'info')
+  if(!slot.isConnected||s!==profile?.club)return
+  if(!personal&&moderator)line24(slot,'Mod menu','Custom titles and backgrounds','Open',()=>manageTitles53(s)).classList.add('modEntry53')
+  if(!personal&&wall)line24(slot,wall.name,'Custom background','View',()=>openShop32(0,true)).classList.add('gift53')
+  if(!gift)return
+  if(!personal){
+   const item=line24(slot,gift.title,'Your custom title','View',()=>openShop32(4,true))
+   item.classList.add('gift53')
+   style53(item.querySelector('strong'),gift.effect)
+   return
+  }
+  const row=line24(slot,gift.title,'Custom title · Visible to players when equipped',gift.equipped?'Remove':'Equip',async()=>{
+   const b=row.querySelector('button')
+   b.disabled=true
+   try{
+    await titleRPC53(s,gift.equipped?'hide':'equip','',gift.title)
+    if(s!==profile?.club)return
+    s.title=0;persist20();invalidateTitles53()
+    if(slot.isConnected)openShop32(4,true)
+   }catch(e){b.disabled=false;row.querySelector('small').textContent=e.message}
+  })
+  row.classList.add('gift53')
+  style53(row.querySelector('strong'),gift.effect)
+  if(gift.equipped&&s.title){s.title=0;persist20();openShop32(4,true)}
+ }catch{if(slot.isConnected)line24(slot,'Custom titles unavailable','Try again shortly.','Retry',()=>personal?openShop32(4,true):openClub(2))}
+}
+async function manageTitles53(s){
+ if(s!==profile?.club)return
+ ask('Mod menu','<div id="club24"><div class="rows24" id="mods53"></div></div>','Back to friends')
+ $('#yes').onclick=()=>openClub(2)
+ const root=$('#mods53'),status=note33(root,'Loading friends…','p'),list=note33(root,'')
+ status.setAttribute('role','status')
+ list.className='rows24'
+ const active=()=>root.isConnected&&modal.open&&s===profile?.club
+ function draw(friends){
+  list.replaceChildren()
+  if(!friends.length)line24(list,'No confirmed friends yet','Add a friend first to create their title.')
+  for(const person of friends){
+   const detail=[person.title?(person.equipped?'Wearing · ':'Granted · ')+person.title:'No custom title',person.wall?'Background · '+person.wall:''].filter(Boolean).join(' • ')
+   const row=line24(list,'@'+person.name+(person.id===s.id?' (you)':''),detail,person.friend?(person.title?'Edit title':'Create title'):'Manage',()=>edit(person,friends))
+   if(person.friend||person.wall)button33(row,'Background',()=>edit(person,friends,true))
+   if(person.title)row.classList.add('gift53')
+  }
+ }
+ function edit(person,friends,wall=false){
+  list.replaceChildren()
+  status.textContent=(wall?'Background':'Custom title')+' for @'+person.name
+  const input=document.createElement('input')
+  input.type='text';input.maxLength=32;input.value=person.title||person.name
+  input.setAttribute('aria-label','Custom title')
+  input.autocomplete='off'
+  const sample=line24(list,input.value,'Preview · 2–32 characters')
+  sample.classList.add('gift53')
+  list.append(input)
+  const select=note33(list,'','select')
+  select.setAttribute('aria-label','Title effect')
+  for(const [id,name] of Object.entries(effects53))select.add(new Option(name,id))
+  select.value=person.effect||'gold'
+  select.onchange=()=>style53(sample.querySelector('strong'),select.value)
+  select.onchange()
+  const help='Equip in Profile → Titles. Edited titles must be equipped again.'
+  const hint=note33(list,help,'small')
+  hint.setAttribute('role','status')
+  const submit=async(action,payload,feedback=hint)=>{
+   const title=input.value.trim().replace(/\s+/g,' ')
+   if(action==='give'&&!validTitle53(title)){hint.textContent='Use 2–32 characters with a letter or number and no angle brackets.';return}
+   list.querySelectorAll('button,input,select').forEach(el=>el.disabled=true)
+   feedback.textContent='Saving…'
+   try{
+    const result=await titleRPC53(s,action==='give'?'style':action,person.id,action==='give'?JSON.stringify({name:title,effect:select.value}):payload||'')
+    if(!active())return
+    invalidateTitles53()
+    if(wall&&person.id===s.id){giftCache53.delete(s);if(s.wall===-53)loadGift53(s,true).catch(()=>{})}
+    status.textContent=(wall?'Background':'Title')+(action.startsWith('revoke')?' revoked for @':' saved for @')+person.name+'.'
+    draw(result.friends)
+   }catch(e){feedback.textContent=e.message;list.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);input.disabled=!person.friend}
+  }
+  if(wall)return wallEditor53(list,person,submit,()=>{status.textContent='Manage gifts';draw(friends)})
+  if(person.friend){
+   input.oninput=()=>{sample.querySelector('strong').textContent=input.value.trim()||'…';hint.textContent=help}
+   button33(list,person.title?'Save changes':'Grant title',()=>submit('give'))
+   input.focus();input.select()
+  }else{input.disabled=true;hint.textContent='This player is no longer a confirmed friend.'}
+  if(person.title){
+   const revoke=button33(list,'Revoke title',()=>{
+    revoke.textContent='Confirm revoke'
+    revoke.onclick=()=>submit('revoke')
+   })
+   revoke.className='revoke53'
+  }
+  button33(list,'Back to list',()=>{status.textContent='Friend titles';draw(friends)})
+ }
+ try{
+  const result=await titleRPC53(s,'manage')
+  if(!active())return
+  status.textContent='Create a gift for yourself or a confirmed friend.'
+  draw(result.friends)
+ }catch(e){status.textContent=e.message}
+}
+function validTitle53(value){
+ return typeof value==='string'&&value.length>=2&&Array.from(value).length<=32&&/[\p{L}\p{N}]/u.test(value)&&!/[<>\p{Cc}]/u.test(value)
+}
+let display53=null
+setInterval(()=>{if(matchActive&&!document.hidden)syncTitles53()},30000)
+function invalidateTitles53(){
+ display53=null
+ if(matchActive)syncTitles53()
+}
+function syncTitles53(){
+ const ids=roster24.map(c=>c?.id).filter(validId24).slice(0,8).join(',')
+ if(!ids){display53=null;return}
+ if(display53?.ids===ids&&Date.now()<display53.until)return
+ const current=display53={ids,until:Date.now()+30000,labels:{}}
+ titleRPC53(null,'show',ids).then(labels=>{
+  if(display53!==current)return
+  current.labels=labels
+  document.querySelectorAll('#teams .identity .tag24').forEach((el,i)=>{el.outerHTML=tag24(i)})
+ }).catch(()=>{current.until=Date.now()+10000})
+}
 function playerSearch26(rows){
  const owner=profile,s=club()
  const remote=!!directory26
@@ -7951,6 +8243,7 @@ function playerSearch26(rows){
     unlock24();persist20()
    }
    if(action!=='search'){const pending=input.value;setup();if(action==='list')input.value=pending}else status.textContent='Search results'
+   if(action==='claim')titleAccess53(rows,s,false)
    if(action==='claim')status.textContent='@'+s.handle+' is yours. Download a new backup from Profile.'
    list.replaceChildren()
    for(const p of result.players){
@@ -8019,7 +8312,7 @@ function openClub(tab=0){
    line24(rows,lobbyNames24[i],'Friend request · Open the lobby to decline','Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24);openClub(2)})
   })
   line24(rows,'Friends & rivalries','Challenge a confirmed directory friend to a 10-minute invite. W / L shows who outlasted whom in completed games. Teammates are excluded.')
-  if(profile){playerSearch26(rows);inbox29(rows)}
+  if(profile){playerSearch26(rows);inbox29(rows);titleAccess53(rows,s,false)}
  }
 }
 $('#clubOpen').onclick=()=>openClub()
@@ -8053,7 +8346,10 @@ function tag24(i){
  const c=roster24[i]
  if(!c)return ''
  const {rank,lvl,frame}=safeXP32(c)
- const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],rarity39(prices24[c.title])==='Celestial'?'<span class="celestial52">'+titles24[c.title]+'</span>':titles24[c.title],c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
+ const gift=display53?.labels[c.id],label=gift?.text
+ const effect=Object.hasOwn(effects53,gift?.effect)?gift.effect:'gold'
+ const custom=validTitle53(label)?'<span class="custom53 insignia53" data-effect="'+effect+'">'+label.replaceAll('&','&amp;')+'</span>':''
+ const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],custom||(rarity39(prices24[c.title])==='Celestial'?'<span class="celestial52">'+titles24[c.title]+'</span>':titles24[c.title]),c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
  return text?'<span class="tag24">'+text+'</span>':''
 }
 const requests24=new Set(),sent24=new Set()
@@ -8305,6 +8601,7 @@ function resumeOnLoad24(){
  }catch{}
 }
 function paintTeams(){
+ syncTitles53()
  const group=players.length>2
  $('#teams').classList.toggle('many',group)
  $('#teams').innerHTML=players.map((n,i)=>{
@@ -9980,6 +10277,7 @@ function openShop32(group=0,personal=false){
   goods.className='rows24'
   if(group===5){framesPanel32(goods,s,personal);return}
   line24(goods,'Player titles',personal?'Equip a title you own. Earn more through category mastery and the Season Pass.':'Buy a title, then equip it in Profile.')
+  if(personal)titleAccess53(goods,s,true)
   titles24.slice(1).forEach((title,i)=>{
    const n=i+1,cost=prices24[n],owned=s.owned.includes(n)
    if(personal&&!owned||!personal&&!cost)return
@@ -9991,17 +10289,28 @@ function openShop32(group=0,personal=false){
    }
    const action=s.title===n?'Remove':owned?'Equip':cost?'Buy · '+cost:'Locked'
    const detail=(celestial?'':rarity39(cost,!cost&&n>=18)+' · ')+(owned?'Owned':'🪙 '+cost)
-   const row=line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
+   const row=line24(goods,title,detail,action,owned||cost&&s.coins>=cost?async()=>{
     if(!owned){
      if(s.owned.includes(n)||s.coins<cost)return
      s.coins-=cost;s.owned.push(n);persist20();openShop32(4);return
     }
-    s.title=s.title===n?0:n;persist20();openShop32(4,personal)
+    if(s===profile?.club&&s.handle&&s.ticket){
+     row.querySelector('button').disabled=true
+     try{await titleRPC53(s,'hide')}catch{
+      message.textContent='Could not switch titles. Try again.'
+      row.querySelector('button').disabled=false
+      return
+     }
+     if(s!==profile?.club)return
+     invalidateTitles53()
+    }
+    s.title=s.title===n?0:n;persist20();if(goods.isConnected)openShop32(4,personal)
    }:null)
    if(celestial)rarityTag39(row.firstChild,cost)
   })
   return
  }
+ if(personal&&group===0)giftBackground53(goods,s)
  shop32[group][1].forEach(([name,base,id],index)=>{
   const price=price39(name,base)
   const card=document.createElement('article'),preview=document.createElement('div'),action=document.createElement('button')
@@ -10498,6 +10807,8 @@ function saveFace(i,j){
  refreshFaces.forEach(f=>f());home20()
 }
 function useProfile20(p,v){
+ document.body.style.removeProperty('--gift53')
+ if(profile?.club)giftCache53.delete(profile.club)
  profile=p;vault20=v;if(p&&!p.club){p.club=newClub();persist20()}$('#roomAccount').hidden=!!p
  picks=guestFaces.slice()
  if(p)picks[0]=picks[2]=p.face

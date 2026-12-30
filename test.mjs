@@ -250,6 +250,22 @@ function partySection(from,to){
  assert.ok(start>=0&&end>start)
  return partySource.slice(start,end)
 }
+test('Custom titles are validated and only server labels appear in player tags',()=>{
+ const api=new Function(`
+ ${partySection('function validTitle53(', 'let display53=')}
+ const effects53={gold:'Gold',nova:'Starlight'},display53={labels:{}},roster24=[{id:'one',title:0,custom53:'forged'}]
+ const safeXP32=()=>({rank:0,lvl:1,frame:0}),ranks29=['Bronze'],frames32=[[1,'','']]
+ const rarity39=()=>'',prices24=[],titles24=['']
+ ${partySection('function tag24(', 'const requests24=')}
+ return {validTitle53,render:label=>{display53.labels.one={text:label,effect:'nova'};return tag24(0)}}
+ `)()
+ assert.equal(api.validTitle53('Sky the Great'),true)
+ assert.equal(api.validTitle53('A'.repeat(32)),true)
+ for(const bad of ['A'.repeat(33),'<b>Title</b>','X','\nName',null,'   '])assert.equal(api.validTitle53(bad),false)
+ assert.doesNotMatch(api.render(null),/forged|custom53/)
+ assert.doesNotMatch(api.render('<img src=x>'),/<img/)
+ assert.match(api.render('Sky & Stars'),/Sky &amp; Stars/)
+})
 test('Tournament winners face each other only after the previous stage completes',()=>{
  const bracket=new Function('n',`
  let party33={queue:Array.from({length:n},(_,i)=>i),duels:[]},players=party33.queue.slice(),out,turn,requiredLetter,lives,eventText,placements29=[],rules={uses:1,hearts:1}
