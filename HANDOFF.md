@@ -16,7 +16,18 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: the Back button works inside the game
+### 2026-12-31, HannesVarga with Claude: Beat the clock, titles, friends in a game, two backgrounds
+
+- New on the start screen: Beat the clock. One player, no computer, one clock of 1, 2 or 3 minutes for the whole game. Every answer in the chain is a point and a new letter costs 5 seconds. It is `mode===12`. It is hidden from the normal mode lists, and it never counts as a win, a loss or the end of a streak. A run without a single answer gives no XP.
+- High scores: `scores59` in the player's saved progress. Keys are `clock<seconds>:<category>` and `solo<mode>:<category>`; against the computer the score is the player's own correct answers. Shown in setup, during the game, at the end and under Player > Stats. See `saveScore59`.
+- The equipped title now has its own line under the name in games, lobbies, results, the profile and the top bar. Use `title59(i)`. `tag24` no longer contains the title.
+- Own pictures fill the whole round frame in a game. Before, they kept their lobby size.
+- Add friend also works during a game: press a player, then Add friend. The other player gets a small bar with Accept and Not now. With public usernames on both sides the request also goes to the directory. A profile stays open while others play and closes on your own turn.
+- Two backgrounds: `wall` is for the menu, `wall59` for the game (empty means the same as the menu). Each has its own photo. Switch at the top of Profile > Backgrounds.
+- Invites play a sound (`cueSound('invite')`), once each, and never during a game. For this the page also checks for invites while another tab is in front, so friends now stay online as long as the game is open in a tab.
+- Five tests added.
+
+### 2026-12-31, HannesVarga with Claude: the Back button works inside the game (`e1e96cc`)
 
 - Back on the mouse, in the browser or on a phone now undoes one thing at a time instead of leaving the site: it closes a pop-up (or returns to the panel it came from), goes back a setup step, or goes from the lobby to the menu while keeping the room. On the main screen it leaves the site as before.
 - During a match Back asks "Leave game?" first. After a match online it asks before leaving the room, so a rematch isn't lost by accident.

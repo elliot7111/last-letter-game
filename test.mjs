@@ -308,8 +308,8 @@ test('Custom titles are validated and only server labels appear in player tags',
  const effects53={gold:'Gold',nova:'Starlight'},display53={labels:{}},roster24=[{id:'one',title:0,custom53:'forged'}]
  const safeXP32=()=>({rank:0,lvl:1,frame:0}),ranks29=['Bronze'],frames32=[[1,'','']]
  const rarity39=()=>'',prices24=[],titles24=['']
- ${partySection('function tag24(', 'const requests24=')}
- return {validTitle53,render:label=>{display53.labels.one={text:label,effect:'nova'};return tag24(0)}}
+ ${partySection('function titleHTML59(', 'const name59=')}
+ return {validTitle53,render:label=>{display53.labels.one={text:label,effect:'nova'};return title59(0)+tag24(0)}}
  `)()
  assert.equal(api.validTitle53('Sky the Great'),true)
  assert.equal(api.validTitle53('A'.repeat(32)),true)
@@ -635,6 +635,7 @@ test('Back undoes one step or pop-up at a time and asks before leaving a match',
       go(n){at+=n;heard({state:entries[at]})}}
     const window={addEventListener(type,fn){if(type==='popstate')heard=fn;else press=fn}},setTimeout=()=>1,clearTimeout=()=>{},queueMicrotask=()=>{}
     class MutationObserver{observe(){}}
+    const mode=0
     let step=0,ended=false,live=false,hosting=false,roomCode='',behind58=[],room=false
     const seen={welcome:true,setup:false,lobby:false,waiting:false,game:false},asked=[]
     const modal={open:false,close(){this.open=false}}
@@ -681,4 +682,60 @@ test('Pop-ups remember the panel they came from',()=>{
   assert.deepEqual(trail([player],shop,null),[player,shop])
   assert.deepEqual(trail([player],shop,player),[])
   assert.deepEqual(trail([],shop,{name:'shop'}),[])
+})
+test('High scores are kept per length, mode and category and only go up',()=>{
+  const {from}=lists57()
+  const api=new Function(`let mode=12,baseCat=3,party33={};${from('const times59=','function randomIndex(')}
+    return {key59,saveScore59,top59,set(m,playlist){mode=m;party33={playlist}},time(n){seconds59=n}}`)()
+  const s={}
+  assert.equal(api.key59(),'clock120:3')
+  assert.deepEqual(api.saveScore59(s,api.key59(),0),{score:0,old:0,best:0,fresh:false})
+  assert.deepEqual(api.saveScore59(s,api.key59(),8),{score:8,old:0,best:8,fresh:true})
+  assert.deepEqual(api.saveScore59(s,api.key59(),8),{score:8,old:8,best:8,fresh:false})
+  assert.deepEqual(api.saveScore59(s,api.key59(),5),{score:5,old:8,best:8,fresh:false})
+  api.saveScore59(s,api.key59(11),12)
+  assert.deepEqual(api.top59(s,'clock120'),[12,11])
+  api.time(60);assert.equal(api.key59(),'clock60:3');assert.equal(api.top59(s,'clock60'),undefined)
+  api.set(1);api.saveScore59(s,api.key59(),2)
+  // Mode 1 must not pick up the scores of modes 10 and 11.
+  api.set(10);api.saveScore59(s,api.key59(),30)
+  assert.deepEqual(api.top59(s,'solo1'),[2,3])
+  api.set(4,{index:0});assert.equal(api.key59(),'solo11:3')
+})
+test('The menu and the game can have their own background',()=>{
+  const {from}=lists57()
+  const api=new Function(from('let place59=','const placeNow59=')+'return {wallOf59,setWall59}')()
+  const s={wall:4}
+  assert.equal(api.wallOf59(s,'game'),4)
+  api.setWall59(s,0,'game')
+  assert.equal(api.wallOf59(s,'game'),0);assert.equal(api.wallOf59(s,'menu'),4)
+  api.setWall59(s,7,'menu');assert.equal(api.wallOf59(s,'game'),0)
+  api.setWall59(s,null,'game');assert.equal(api.wallOf59(s,'game'),7)
+})
+test('Every invite is heard once',()=>{
+  const {from}=lists57()
+  const isNew=new Function(from('const heardInvites59=','// Also checks while another tab')+'return newInvite59')()
+  const a={id:'a',room:'1'},b={id:'b',room:'2'}
+  assert.equal(isNew([a]),true);assert.equal(isNew([a]),false)
+  assert.equal(isNew([a,b]),true);assert.equal(isNew([b]),false)
+  assert.equal(isNew([{id:'b',room:'3'}]),true)
+})
+test('Friend requests reach the right player during a game',()=>{
+  const {from}=lists57()
+  const sent=[],heard=[]
+  const relay=new Function('sent','heard',`
+    const live=true,players=['A','B','C'],lobbyNames24=[],kinds=['ask','yes','no']
+    // The first guest left, so the seat no longer matches the place in the list.
+    const guests=[{seat:2,c:'C'}],roster24=[{id:'a'},{id:'b'},{id:'c'}]
+    const trySend=(c,m)=>sent.push([c,m]),friendReceive=m=>heard.push(m)
+    ${from('function relay24(','function friendReceive(')}
+    return relay24`)(sent,heard)
+  relay(0,{kind:'ask',to:2,target:'c'});relay(2,{kind:'yes',to:0,target:'a'})
+  relay(0,{kind:'ask',to:2,target:'someone else'})
+  assert.equal(sent.length,1);assert.equal(sent[0][0],'C');assert.equal(heard.length,1)
+})
+test('A picture of your own fills the whole frame in a game',()=>{
+  const css=readFileSync('site/index.html','utf8')
+  assert.ok(/#game #teams \.portrait \.avatar\{[^}]*width:100%;height:100%/.test(css))
+  assert.ok(/\.customPhoto\{[^}]*object-fit:cover/.test(css))
 })

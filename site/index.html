@@ -737,8 +737,42 @@ body.dark #gamePicker #tileGrid button[aria-pressed=true]{background:#443b78;col
  #game #teams:not(.many) .team{text-align:center}
 }
 
-body #welcome .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body #welcome .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 body #welcome .modes #solo{background:#ffb75a}
+body #welcome .modes #clock{background:#ff94b8}
+@media(min-width:721px) and (max-width:900px){body #welcome .modes{grid-template-columns:1fr 1fr}}
+#times59{text-align:center;margin:0 auto;max-width:720px}
+#times59 p{color:var(--muted);margin:0 0 20px}
+#times59 div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#times59 button{display:grid;gap:4px;justify-items:center;padding:20px 8px;font-size:21px;font-weight:850;border:2px solid var(--edge);border-radius:16px;background:var(--panel);color:var(--type);box-shadow:0 3px var(--edge)}
+#times59 button small{font-size:14px;font-weight:600}
+#times59 button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+body .cats .best59{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap;padding:3px 7px;border-radius:9px;background:#ffdf83;color:#181534}
+body #game #teams .team.record59{background:#ffdf83;color:#1d1636;border-color:var(--edge);box-shadow:0 3px var(--edge)}
+.neonClock.long59 span{font-size:.8em;letter-spacing:-.04em}
+body #game #teams .record59 b{color:#1d1636;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+#game #teams .record59 :is(small,span){color:#3b2b10!important;font-size:14px;font-weight:700}
+#teams .cup59{display:grid;place-items:center;font-size:46px;line-height:1}
+#clockEnd59{display:grid;justify-items:center;gap:8px}
+#clockEnd59 button,#ask59 button,.friend59 button,.places59 button{font-size:14px;font-weight:800;color:#181534;background:#a7f34a;border:2px solid var(--edge);border-radius:11px;padding:9px 14px}
+.title59{display:block;font-size:13px;font-weight:800;line-height:1.25;color:#ffdc81;overflow-wrap:anywhere;font-style:normal}
+body:not(.dark) .title59{color:#7a3d00}
+.title59:empty{display:none}
+.podium33 .title59,.podium33 .title59 *{color:#3a2358!important;background:none;text-shadow:none}
+body nav #account20 .me59{display:grid;text-align:left}
+body nav #account20 .me59>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body nav #account20 .me59 .title59{font-size:11px}
+.hero59{display:grid;gap:3px;min-width:0;text-align:left}
+#members .who59{min-width:0;flex:1 1 90px}
+#teams .identity[data-seat]{cursor:pointer}
+#ask59{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:12px auto;padding:10px 14px;border:2px solid var(--edge);border-radius:15px;background:#bdadff;color:#181534;font-weight:800;overflow-wrap:anywhere}
+#ask59 button+button{background:transparent}
+.friend59{text-align:center;margin:4px 0}
+.friend59 small{color:var(--muted);font-size:14px}
+.friend59 button:disabled{opacity:1;background:var(--panel);color:var(--type)}
+.places59{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.places59 button{background:var(--panel);color:var(--type)}
+.places59 button[aria-pressed=true]{background:#ad91ff;color:#181534}
 body #welcome .modes button{min-width:0;padding:20px 10px 24px;text-align:center;line-height:1.15;font-size:clamp(21px,2.6vw,27px)}
 body #welcome .modes small{font-size:clamp(13px,1.5vw,16px);letter-spacing:0}
 body #setup.soloPlay .lineup{grid-template-columns:minmax(0,1fr);max-width:380px}
@@ -812,7 +846,7 @@ svg.avatar{overflow:visible;filter:drop-shadow(0 2px 0 #110d2738)}
 #game #teams .team.active{border-color:var(--edge);box-shadow:0 0 0 3px var(--active),0 7px var(--edge)}
 .dark #game #teams .team.active{background:#352f62;box-shadow:0 0 0 3px var(--lime),0 7px var(--edge)}
 #teams .portrait{grid-row:1/3;position:relative;width:76px;height:76px}
-#game #teams .portrait svg.avatar{display:block;width:100%;height:100%}
+#game #teams .portrait .avatar{display:block;width:100%;height:100%}
 #teams .hearts{position:absolute;bottom:-4px;right:-11px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:1px 7px;min-height:25px;border:3px solid #18142e;border-radius:20px;background:#ff647f;color:#15122c;font-size:15px;font-weight:900;line-height:1}
 #teams .hearts svg{height:13px;width:13px;fill:currentColor}
 #teams .identity{min-width:0;align-self:end}
@@ -996,9 +1030,9 @@ dialog:has(#shop32) #question{margin:0 0 10px}
 body dialog :is(#mods53,.gift53,.modEntry53) button{background:var(--lime);color:var(--ink);border:2px solid var(--ink);font-weight:850}
 #mods53 .rows24{overflow:visible;padding:3px}
 #mods53 button.revoke53{background:#ffafbe;color:#33132a}
-#mods53 small,.gift53 strong,.tag24 .custom53{overflow-wrap:anywhere}
-.gift53 strong,.tag24 .custom53{color:#ffdc81;font-weight:900}
-body:not(.dark) :is(.gift53 strong,.tag24 .custom53){color:#784100}
+#mods53 small,.gift53 strong,.title59 .custom53{overflow-wrap:anywhere}
+.gift53 strong,.title59 .custom53{color:#ffdc81;font-weight:900}
+body:not(.dark) :is(.gift53 strong,.title59 .custom53){color:#784100}
 #mods53 canvas{width:100%;height:130px;object-fit:contain;background:#191432;border-radius:12px}
 #mods53 select{width:100%;border-radius:11px;padding:10px;font-size:16px;background:var(--panel);color:var(--type)}
 #mods53 .palette53{display:flex;gap:8px}
@@ -1058,12 +1092,12 @@ body:not(.dark) .insignia53[data-effect="prism"]{background-image:linear-gradien
 #shop32 .Celestial::before{content:"✦";display:inline-block;margin-right:4px;color:#473197}
 #shop32 :is(article,.stat24):has(.Celestial){border-color:#9cbeff;box-shadow:inset 0 0 16px #855dfb42,0 0 7px #65eaff36}
 #shop32 .stat24 .Celestial{margin:4px 0 0}
-#shop32 .stat24:has(.Celestial) strong,.tag24 .celestial52{
+#shop32 .stat24:has(.Celestial) strong,.title59 .celestial52{
  background:linear-gradient(100deg,#74faff,#edc6ff,#fff,#a5baff,#74faff) 0 50% / 200% auto;
  background-clip:text;color:transparent;font-weight:900
 }
-body:not(.dark) .tag24 .celestial52{background-image:linear-gradient(100deg,#004e8c,#7421a9,#085287,#91417f,#004e8c)}
-.tag24 .celestial52::before{content:"✦ "}
+body:not(.dark) .title59 .celestial52{background-image:linear-gradient(100deg,#004e8c,#7421a9,#085287,#91417f,#004e8c)}
+.title59 .celestial52::before{content:"✦ "}
 .sample32:has(.sky52){position:relative;overflow:hidden}
 .sky52{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
 body>.sky52{position:fixed;z-index:-1}
@@ -1084,7 +1118,7 @@ body:not(.dark)>.sky52{opacity:.42}
 @media(prefers-reduced-motion:no-preference){
  #shop32 .Celestial{animation:glint52 4s ease-in-out infinite alternate}
  #shop32 .Celestial::before{animation:orbit52 6s linear infinite}
- #shop32 .stat24:has(.Celestial) strong,.tag24 .celestial52{animation:glint52 3s ease-in-out infinite alternate}
+ #shop32 .stat24:has(.Celestial) strong,.title59 .celestial52{animation:glint52 3s ease-in-out infinite alternate}
  .sky52::before{animation:float52 12s ease-in-out infinite alternate}
  .sky52::after{animation:float52 9s -5s ease-in-out infinite alternate-reverse}
  .sky52 i{animation:wink52 4s var(--delay) ease-in-out infinite}
@@ -3731,6 +3765,7 @@ var qrcode = function() {
 </div><div class="modes">
 <button id="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span>Online<small>Create or join · 2–8 players</small></span><i>→</i></button>
 <button id="solo"><svg viewBox="0 0 24 24"><path d="M12 7V3m-1 0h2M4 13H2v3h2m16-3h2v3h-2"/><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 12v1m6-1v1m-6 3q3 3 6 0"/></svg><span>Solo<small>Play the computer</small></span><i>→</i></button>
+<button id="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9.500M9 2h6M12 2v4M18.500 6.500l1.500 1.500"/></svg><span>Beat the clock<small id="clockBest59">Just you and the timer</small></span><i>→</i></button>
 <button id="local"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 9h.1m7.9 0h.1M9 12q3 3 6 0"/></svg><span>Same screen<small>Take turns · 2 players</small></span><i>→</i></button>
 </div>
 
@@ -3769,7 +3804,7 @@ var qrcode = function() {
 <div id="party33" hidden></div>
 <div id="extras29" aria-live="polite" hidden></div>
 <div id="switch27" hidden aria-live="polite"></div>
-<button id="crowd55" hidden></button><div class="row" id="teams"></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
+<button id="crowd55" hidden></button><div class="row" id="teams"></div><div id="ask59" role="status" hidden></div><div id="twist" hidden></div><div id="emotes" role="group" aria-label="Send a reaction"></div><span class="reactionStatus" aria-live="polite"></span><div id="hand" hidden></div>
 <section>
 <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
 <g transform="rotate(-16 240 136)"><path fill="#385cfb" d="M0 74H290V219H-20L110 197H13L145 163H-40L140 131H40L182 103Z"/>
@@ -3846,7 +3881,7 @@ function cueSound(loss){
   ctx??=new (window.AudioContext||window.webkitAudioContext)()
   if(ctx.state!=='running')ctx.resume().catch(()=>{})
   const now=ctx.currentTime
-  const layers=loss==='level'?[[0,340,1220,.18,.15,'sine'],[.11,650,2100,.18,.09,'triangle'],[.2,1100,1730,.38,.1,'sine']]:loss?
+  const layers=loss==='invite'?[[0,655,662,.2,.17,'sine'],[.14,875,882,.2,.17,'sine'],[.28,1310,1322,.46,.16,'sine'],[.28,655,661,.46,.07,'triangle']]:loss==='level'?[[0,340,1220,.18,.15,'sine'],[.11,650,2100,.18,.09,'triangle'],[.2,1100,1730,.38,.1,'sine']]:loss?
    [[0,230,54,.31,.29,'sine'],[0,760,190,.11,.09,'triangle'],[.11,340,86,.32,.20,'triangle'],[.22,144,48,.26,.18,'sine']]:
    [[0,430,810,.105,.17,'sine'],[.085,680,1180,.19,.15,'sine'],[.086,1380,2380,.105,.035,'sine']]
   for(const [offset,from,to,duration,volume,type] of layers){
@@ -3865,7 +3900,7 @@ function lifeDrop(){
 }
 function announceTurn(){
  clearTimeout(turnCueJob)
- if(muted||ended||opening||live&&seat!==turn||solo&&turn===1)return
+ if(muted||ended||opening||live&&seat!==turn||solo&&turn===1||mode===12)return
  turnCueJob=setTimeout(()=>{
   if(!ended&&!opening&&matchActive)cueSound(false)
  },Math.max(145,460-(performance.now()-lastDrop)))
@@ -6167,7 +6202,7 @@ function updateBoard(last,letter){
  $('#reset span').textContent=ended?'New game':'Leave game'
  $('#reset').setAttribute('aria-label',$('#reset span').textContent)
  if(!visible)return
- $('#turn').textContent=live&&turn===seat?'Your turn':players[turn]+'’s turn'
+ $('#turn').textContent=mode===12||live&&turn===seat?'Your turn':players[turn]+'’s turn'
  $('#bigLetter').textContent=letter||'?'
  const title=$('#prevTitle')
  title.textContent=last.name
@@ -6283,7 +6318,7 @@ function qualifies33(k,t){
  return [t.length%2===0,t.length%2===1,new Set(t).size<t.length,(t.match(/[AEIOU]/g)||[]).length>=2,t.length>=6][k]
 }
 function init33(){
- party33={bank:players.map(()=>90000),uses:players.map(()=>0),queue:[],duels:[],turns:players.map(()=>0),voted:[],winners:[],stake:live?rules.stake||0:0}
+ party33={bank:players.map(()=>mode===12?seconds59*1000:90000),uses:players.map(()=>0),queue:[],duels:[],turns:players.map(()=>0),voted:[],winners:[],stake:live?rules.stake||0:0}
  secret33={};myRole33=null
  if(mode===7){
   const spy=randomIndex(players.length)
@@ -6318,7 +6353,7 @@ function advanceDuel33(who){
  return true
 }
 function debitBank33(){
- if(mode!==6||!party33.bank)return
+ if(mode!==6&&mode!==12||!party33.bank)return
  party33.bank[turn]=Math.max(0,Math.min(party33.bank[turn],deadline?deadline-performance.now():held||0))
 }
 function resolveSpy33(){
@@ -6395,11 +6430,13 @@ function gamePanel33(){
    root.append(mask)
   }
  }
- if(ended&&mode!==10)podium33(root)
+ if(ended&&mode===12)clockEndPanel59(root)
+ else if(ended&&mode!==10)podium33(root)
  if(ended&&mode===10&&latest24?.bonus33)note33(root,latest24.bonus33)
  root.hidden=!root.children.length
 }
 function medals33(){
+ if(mode===12)return []
  const counts=players.map((_,i)=>chain.filter(e=>e.by===i).length)
  const order=players.map((_,i)=>i).sort((a,b)=>counts[b]-counts[a]||Number(won29(b))-Number(won29(a))||a-b)
  const fast=chain.filter(e=>e.ms>0).sort((a,b)=>a.ms-b.ms)[0]
@@ -6420,7 +6457,7 @@ function podium33(root){
  const deck=note33(root,'');deck.className='podium33'
  for(const [j,i] of order.entries()){
   const tile=note33(deck,'');tile.innerHTML=iconFace(faces[i]);tile.style.order=[2,1,3][j]
-  note33(tile,players[i],'b')
+  note33(tile,players[i],'b').insertAdjacentHTML('afterend',title59(i))
   note33(tile,final?(final.points[i]===final.points[order[0]]?'🏆 ':'')+final.points[i]+' pts':won29(i)?'🏆 Winner':teams29()||mode===7?'Runner-up':j===1?'🥈 2nd':'🥉 3rd','small')
  }
  if(mode===7&&party33.totals)note33(root,players.map((n,i)=>n+' '+party33.totals[i]).join(' · ')+' votes')
@@ -6495,7 +6532,8 @@ const modes=[
  ['Tournament','4 or 8 online · Knockout bracket','Watch each duel in the lobby. Winners advance to a fresh chain. The champion earns a trophy and 30 coins.'],
  ['Category Draft','Ban down to three','Choose at least four categories. Take turns banning one every 20 seconds, then draw from the last three. Miss a ban and the game picks it for you.'],
  ['Cooperative Survival','100 links · 3 shared lives','Build 100 links together. Timeouts cost a shared life. The clock drops from 40 to 20, 15 and 10 seconds at 26, 50 and 75 links. Win the exclusive Team Spirit celebration.'],
- ['Party Playlist','Five games · One champion','Classic, Attack Cards, Blitz, Bomb and Time Bank. Earn one point for each player you outlast per game. Highest total wins. Ties share the crown.']
+ ['Party Playlist','Five games · One champion','Classic, Attack Cards, Blitz, Bomb and Time Bank. Earn one point for each player you outlast per game. Highest total wins. Ties share the crown.'],
+ ['Beat the clock','Solo · Chase your high score','Just you and one running clock. Every answer in the chain is a point. Stuck? A new letter costs five seconds. Your high score is saved for each category and length.']
 ]
 const icons=[
  '<circle cx="13" cy="19" r="10" fill="currentColor"/><path d="M17 9l4-4 4 4-4 4M23 7l4-4M29 6h2M24 2V0"/><path d="M7 18q0-4 4-5" stroke="var(--panel)"/>',
@@ -6505,7 +6543,7 @@ const icons=[
  '<path d="M3 25 11 6l8 19M6 19h10m3-12h11L20 24h10"/>'
 ]
 icons.push('<circle cx="16" cy="16" r="13"/><path d="M16 3V29M3 16H29M7 7L25 25M7 25L25 7"/>','<circle cx="16" cy="18" r="11"/><path d="M16 18V11M11 3H21M16 3V7M16 18L22 20"/>','<path d="M3 8Q16 14 29 8Q29 28 16 22Q3 28 3 8ZM8 15L13 17M24 15L19 17"/>','<path d="M7 5H25V12Q25 23 16 23T7 12ZM16 23V29M9 29H23M7 8H2Q2 17 7 17M25 8H30Q30 17 25 17"/>')
-icons.push('<circle cx="16" cy="16" r="13"/><path d="M7 25L25 7"/>','<path d="M16 28L5 17C-3 6 11 1 16 10C21 1 35 6 27 17Z"/><path d="M9 16H13L16 12L19 20L21 16H24"/>','<path d="M4 6H28M4 14H16M4 22H13M21 13L30 20L21 27Z"/>')
+icons.push('<circle cx="16" cy="16" r="13"/><path d="M7 25L25 7"/>','<path d="M16 28L5 17C-3 6 11 1 16 10C21 1 35 6 27 17Z"/><path d="M9 16H13L16 12L19 20L21 16H24"/>','<path d="M4 6H28M4 14H16M4 22H13M21 13L30 20L21 27Z"/>','<circle cx="16" cy="18" r="11"/><path d="M16 18V11M12 3H20M16 3V7M25 8l2 2"/>')
 const badgeIcon=i=>'<svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+icons[i]+'</svg>'
 const twists=[
  ['Speed round','10 seconds to answer.'],['Category swap','Keep the new category until another category swap.'],['Lockdown','No lifelines for one full round.'],['Wildcard','Start with any letter.'],['Size matters','Use at least eight letters.'],['Sudden death','One wrong answer eliminates you.'],['Lucky break','Rare. Recover one spent lifeline each.'],['Reverse','Start with the previous answer’s second-to-last letter.'],['Revive','Only on the wheel while a connected player is out.'],
@@ -6536,6 +6574,22 @@ const cards=[
 ]
 let mode=0,baseCat=0,seed=1,spin=-1,swapLeft=0,boost='',hands,armed,incoming,reason='',clockLength=10000,matchActive=false
 let fuseEnd=0,fuseJob=0,lastBeep=0,fuseHeld=0,stage=0
+// Beat the clock: one player, one clock for the whole game. High scores are kept per length and category,
+// and games against the computer keep one per mode and category in the same place.
+const times59=[[60,'1 minute'],[120,'2 minutes'],[180,'3 minutes']]
+const letterCost59=5000
+let seconds59=120,before59=null,result59=null
+const key59=(cat=baseCat)=>(mode===12?'clock'+seconds59:'solo'+(party33.playlist?11:mode))+':'+cat
+function saveScore59(s,key,score){
+ s.scores59??={}
+ const old=s.scores59[key]||0,fresh=score>old
+ if(fresh)s.scores59[key]=score
+ return {score,old,best:Math.max(old,score),fresh}
+}
+// The best score whose key starts with the given text, as [score, category].
+function top59(s,start){
+ return Object.entries(s.scores59||{}).filter(([k])=>k.startsWith(start+':')).map(([k,n])=>[n,+k.split(':')[1]]).sort((a,b)=>b[0]-a[0])[0]
+}
 function randomIndex(max){
  seed=(Math.imul(seed,1664525)+1013904223)>>>0
  return Math.floor((seed/4294967296)*max)
@@ -6555,6 +6609,7 @@ modes.forEach(([title,sub],i)=>{
  btn.id='mode'+i
  btn.innerHTML=badgeIcon(i)+'<span>'+title+'<small>'+sub+'</small></span>'
  btn.onclick=()=>selectMode(i)
+ btn.hidden=i===12
  $('#modeGrid').append(btn)
 })
 selectMode(0)
@@ -6588,7 +6643,7 @@ function startMode(key=crypto.getRandomValues(new Uint32Array(1))[0],series=null
   mode=playlist39[0]
  }
  if(series)rules.seconds=mode===3?60:series.seconds
- finale29=-1;ghosts29=players.map(()=>null);reward29='';placements29=[]
+ result59=null;finale29=-1;ghosts29=players.map(()=>null);reward29='';placements29=[]
  nav25(false)
  votes27=[];changedTurn27=-1
  roundStart24=Date.now();hostSnapshot24=null
@@ -6691,8 +6746,13 @@ function extras29(){
  const labels=[]
  if(teams29())labels.push('Team battle · '+players.length/2+'v'+players.length/2)
  if(live&&rules.ranked)labels.push('Ranked')
+ if(solo){
+  const best=result59?.best||club().scores59?.[key59()]
+  if(ended&&result59)labels.push(result59.fresh?'🏆 New high score · '+count24(result59.score,'answer'):'🏆 High score · '+result59.best+' · This game · '+result59.score)
+  else if(!ended&&best)labels.push('🏆 High score · '+best)
+ }
  if(ended&&latest24?.progress)labels.push(latest24.progress)
- if(ended&&latest24?.xp)labels.push('+'+latest24.xp.total+' XP · '+level32(club()).name)
+ if(ended&&latest24?.xp?.total)labels.push('+'+latest24.xp.total+' XP · '+level32(club()).name)
  if(!ended){
   if(finalCap29()<Infinity)labels.push('Sudden death · '+turnLimit()+'s')
   if(rules.bounty&&requiredLetter&&/[JQXZ]/.test(requiredLetter))labels.push('★ '+(spin===14?'':requiredLetter+' ')+'bounty · Earn a lifeline')
@@ -6721,7 +6781,7 @@ function extras29(){
 let placements29=[]
 function turnLimit(){
  if(mode===10)return coopSeconds39(chain.length)
- if(mode===6)return Math.max(.001,(party33.bank?.[turn]??90000)/1000)
+ if(mode===6||mode===12)return Math.max(.001,(party33.bank?.[turn]??90000)/1000)
  const seconds=pace(baseLimit()),cap=finalCap29()
  return cap===Infinity?seconds:Math.min(seconds||cap,cap)
 }
@@ -6744,7 +6804,7 @@ function beginTurn(){
  if(spin===14&&!chain.length)eventText='Start with any letter.'
  hideAt=spin===14?performance.now()+4000:0
  const seconds=turnLimit()
- if(seconds)startClock(seconds*1000,seconds*1000)
+ if(seconds)startClock(seconds*1000,(mode===12?seconds59:seconds)*1000)
  render();queueBot();if(newTurn)announceTurn()
 }
 function sameDuel33(x){return mode!==8||x.duel33===party33.duels.length}
@@ -6918,7 +6978,7 @@ function countIn(){
  for(const node of $('#game').children)if(node.id!=='roulette')node.inert=true
  $('#roulette').hidden=false;$('#roulette').classList.add('starting')
  $('#drawCaption').textContent=modes[mode][0]+' · '+categories[category]
- $('#drawDetail').textContent=players[turn]+' starts'
+ $('#drawDetail').textContent=mode===12?turnLimit()+' seconds on the clock':players[turn]+' starts'
  const result=$('#drawResult')
  let count=3
  const tick=()=>{
@@ -6947,7 +7007,7 @@ function rematchDialog(){
    rules.pool=[...chosen27]
    replay({mode:m,cat:c})
   })
-  modes.forEach(([n],i)=>{if(i<7||i>=9||live&&modeOk33(i,hosting?guests.filter(g=>g.c.open).length+1:players.length))$('#againMode').add(new Option(n,i))})
+  modes.forEach(([n],i)=>{if(i!==12&&(i<7||i>=9||live&&modeOk33(i,hosting?guests.filter(g=>g.c.open).length+1:players.length)))$('#againMode').add(new Option(n,i))})
   categories.concat(['Random']).forEach((n,i)=>$('#againCat').add(new Option(n,i)))
   $('#againMode').value=party33.playlist?11:mode
   $('#againCat').value=randomCategory?categories.length:baseCat
@@ -7145,6 +7205,7 @@ function drawMode(){
  if(mode===4)desc=(rules.seconds?turnLimit()+' seconds per turn':'Untimed')+' · Three misses trigger a '+pace(10)+'-second limit.'
  if(mode===9)desc='Drawn from '+(party33.finalists||[]).map(k=>categories[k]).join(' · ')
  if(mode===10)desc=turnLimit()+'s per answer · '+(chain.length<26?'20s at link 26':chain.length<50?'15s at link 50':chain.length<75?'10s at link 75':'Final stretch')
+ if(mode===12)desc='Keep the chain going until the time runs out. A new letter costs '+letterCost59/1000+' seconds.'
  if(mode===5)desc='New category after each answer · '+categories[category]
  if(mode===6)desc='Remaining banks · '+players.map((n,i)=>n+' '+(out[i]?'out':Math.ceil(party33.bank[i]/1000)+'s')).join(' · ')
  if(mode===7)desc='Three turns each, then a secret vote. Check your private role.'
@@ -7153,7 +7214,7 @@ function drawMode(){
  bar.className='style'+mode
  bar.innerHTML=icon+'<div><strong></strong><span></span></div>'
  if(spin===0||spin===13)desc=turnLimit()+' seconds per turn.'
- if(mode!==6&&mode!==10&&chain.length>25)title+=' · ½ time'
+ if(mode!==6&&mode!==10&&mode!==12&&chain.length>25)title+=' · ½ time'
  if(spin===17)desc=(secondAnswer?'Second answer':'First answer')+' · '+desc
  bar.querySelector('strong').textContent=title
  bar.querySelector('span').textContent=desc
@@ -7172,7 +7233,7 @@ function suddenLoss(){
 }
 function ruleBook(){
  const items=[...modes.map(m=>[m[0],m[2]]),...twists,...cards,...categories.map((n,i)=>[n,catNotes[i]])]
- ask('Modes & categories','<div class="ruleBook">'+items.map(([a,b],i)=>(i===5?'<h3>Wheel effects</h3>':i===5+twists.length?'<h3>Cards</h3>':i===5+twists.length+cards.length?'<h3>Categories</h3>':'')+'<p><b>'+a+'</b> '+b+'</p>').join('')+'</div>','Close')
+ ask('Modes & categories','<div class="ruleBook">'+items.map(([a,b],i)=>(i===modes.length?'<h3>Wheel effects</h3>':i===modes.length+twists.length?'<h3>Cards</h3>':i===modes.length+twists.length+cards.length?'<h3>Categories</h3>':'')+'<p><b>'+a+'</b> '+b+'</p>').join('')+'</div>','Close')
 }
 $('#rulesMode').onclick=ruleBook
 $('#inRules').onclick=ruleBook
@@ -7315,25 +7376,44 @@ function bonus33(s,me,won){
 function claimPass33(s){pay38(s,questState33(s,todayIndex()))}
 const badge38='<svg viewBox="0 0 80 80" aria-hidden="true" class="badge38"><g stroke="#211437" stroke-width="3" stroke-linejoin="round"><path fill="#8151de" d="M22 41L9 73L26 67L34 77L45 47L53 76L61 66L73 70L57 38Z"/><path fill="#ffac27" d="M40 3L69 15L65 45Q61 57 40 66Q19 57 15 45L11 15Z"/><path fill="#673bcc" stroke="#fff4a8" d="M40 10L62 20L59 42Q55 51 40 58Q25 51 21 42L18 20Z"/><path fill="#ffdc58" stroke-width="2" d="M24 24L34 31L40 18L46 31L56 24L52 44H28Z"/><path stroke="#fff3a2" d="M30 40H50"/><path fill="#fff7ab" stroke-width="2" d="M66 2L69 10L77 13L69 16L66 25L63 16L55 13L63 10Z M10 33L13 40L20 43L13 46L10 53L7 46L1 43L7 40Z"/></g></svg>'
 // Only the unlock and selection travel with a profile. Images stay on this device.
+// The main menu and the game can each have their own background and their own photo.
+// An empty wall59 means the game uses the same one as the menu.
+let place59='menu'
+const wallOf59=(s,place)=>place==='game'&&s.wall59!=null?s.wall59:s.wall||0
+function setWall59(s,index,place=place59){
+ if(place==='game')s.wall59=index
+ else s.wall=index||0
+}
+const placeNow59=()=>$('#game').hidden?'menu':'game'
+const placeOf59=node=>node===document.body?wallPlace59():node.dataset.place||place59
+const wallPlace59=()=>placeNow59()==='game'&&club().wall59!=null?'game':'menu'
+function paintWall59(){wall38(document.body,wallOf59(club(),placeNow59()))}
+const photoSlots59=new WeakMap()
+function photoSlot59(s,place){
+ if(!photoSlots59.has(s))photoSlots59.set(s,{menu:{},game:{}})
+ return photoSlots59.get(s)[place]
+}
+const photoKey59=(s,place)=>(place==='game'?'wallGame:':'wall:')+s.id
 const pictures50=new WeakMap()
-function cachePhoto50(s,blob){
- const old=pictures50.get(s)
+function cachePhoto50(s,blob,place){
+ const slot=photoSlot59(s,place),old=pictures50.get(slot)
  if(old?.url)URL.revokeObjectURL(old.url)
  const record={url:blob?URL.createObjectURL(blob):''}
- pictures50.set(s,record)
+ pictures50.set(slot,record)
  return record
 }
 async function loadPhoto50(s,node){
- let record=pictures50.get(s)
+ const place=placeOf59(node),slot=photoSlot59(s,place)
+ let record=pictures50.get(slot)
  if(!record){
   record={}
-  pictures50.set(s,record)
-  record.ready=deviceKey('read',null,'wall:'+s.id).then(blob=>{
-   if(pictures50.get(s)===record&&blob instanceof Blob)record.url=URL.createObjectURL(blob)
-  }).catch(()=>{if(pictures50.get(s)===record)pictures50.delete(s)})
+  pictures50.set(slot,record)
+  record.ready=deviceKey('read',null,photoKey59(s,place)).then(blob=>{
+   if(pictures50.get(slot)===record&&blob instanceof Blob)record.url=URL.createObjectURL(blob)
+  }).catch(()=>{if(pictures50.get(slot)===record)pictures50.delete(slot)})
  }
  await record.ready
- if(s===club()&&node.dataset.scene==='photo'&&pictures50.get(s)===record&&record.url)
+ if(s===club()&&node.dataset.scene==='photo'&&placeOf59(node)===place&&pictures50.get(slot)===record&&record.url)
   node.style.setProperty('--picture50','url("'+record.url+'")')
 }
 async function compressPhoto50(file){
@@ -7350,10 +7430,11 @@ async function compressPhoto50(file){
  return blob
 }
 function photoStudio50(s,index,personal){
+ const place=personal?place59:'menu',slot=photoSlot59(s,place)
  const [name,price]=shop32[0][1][index],owned=owns32(s,name)
  ask(name,'<div id="studio50"><div class="sample32" data-scene="photo"></div><p>Choose a JPG, PNG or WebP up to 20 MB. Your picture stays in this browser. Change it anytime for free.</p><input aria-label="Choose background photo" type="file" accept="image/jpeg,image/png,image/webp"><p role="status"></p></div>',owned?'Use photo':'Buy & equip · '+price,()=>{})
  const box=$('#studio50'),input=box.querySelector('input'),sample=box.firstChild,msg=box.lastChild,save=$('#yes')
- sky52(sample,'photo')
+ sample.dataset.place=place;sky52(sample,'photo')
  let fileBlob,previewURL
  const active=()=>box.isConnected&&modal.open&&s===club()
  const back=()=>openShop32(0,personal)
@@ -7383,7 +7464,7 @@ function photoStudio50(s,index,personal){
   save.disabled=input.disabled=true
   if(removeButton)removeButton.disabled=true
   try{
-   await deviceKey(remove?'clear':'write',fileBlob,'wall:'+s.id)
+   await deviceKey(remove?'clear':'write',fileBlob,photoKey59(s,place))
   }catch{
    msg.textContent='Could not save in this browser. Check device storage and try again.'
    save.disabled=!fileBlob;input.disabled=false
@@ -7392,13 +7473,13 @@ function photoStudio50(s,index,personal){
   }
   if(s!==club())return
   if(!owned&&!buy32(s,0,index,price))return back()
-  cachePhoto50(s,remove?null:fileBlob)
-  if(!remove)s.wall=index
-  else if(s.wall===index)s.wall=0
+  cachePhoto50(s,remove?null:fileBlob,place)
+  if(!remove)setWall59(s,index,place)
+  else if(wallOf59(s,place)===index)setWall59(s,null,place)
   persist20();playFX(1)
   if(active()){modal.close();back()}
  }
- const removeButton=owned&&pictures50.get(s)?.url?button33(box,'Remove saved photo',()=>finish(true)):null
+ const removeButton=owned&&pictures50.get(slot)?.url?button33(box,'Remove saved photo',()=>finish(true)):null
  save.onclick=()=>finish(false)
 }
 function sky52(node,scene){
@@ -7424,7 +7505,7 @@ function sky52(node,scene){
 function wall38(node,index){
  const wall=shop32[0][1][index],scene=index===-53?'gift':wall?.[2]
  if(node.dataset.scene!=='gift'||scene!=='gift')node.style.removeProperty('--gift53')
- if(scene==='gift'&&profile?.club?.ticket)loadGift53(club()).catch(()=>{})
+ if(scene==='gift'&&profile?.club?.ticket)loadGift53(club()).then(w=>{if(w&&node===document.body&&node.dataset.scene==='gift')node.style.setProperty('--gift53','url("'+w.picture+'")')}).catch(()=>{})
  sky52(node,scene)
  node.style.removeProperty('--picture50')
  delete node.dataset.scene
@@ -7592,12 +7673,14 @@ function safeStats33(x){
 function showcase33(i){
  const own=i==null,c=own?playerCard24():roster24[i]
  if(!c)return
- const x=safeStats33(c.stats),name=own?(profile?.name||'Your profile'):(live?players:lobbyNames24)[i]
+ const x=safeStats33(c.stats),name=own?(profile?.name||'Your profile'):name59(i)
  ask('Player showcase','<div class="rows24" id="showcase33"></div>','Close')
  const rows=$('#showcase33'),hero=note33(rows,'')
  hero.className='xpHero32';hero.innerHTML=iconFace(own?picks[0]:faces[i]);ring32(hero,c)
  const rank=safeXP32(c)
- note33(hero,name+' · '+ranks29[rank.rank]+' · '+(rank.lvl>100?'P'+(rank.lvl-100):'Lv '+rank.lvl),'strong')
+ const who=note33(hero,'','span');who.className='hero59'
+ note33(who,name+' · '+ranks29[rank.rank]+' · '+(rank.lvl>100?'P'+(rank.lvl-100):'Lv '+rank.lvl),'strong').insertAdjacentHTML('afterend','<span class="title59" data-seat59="'+(own?'me':i)+'"></span>');paintTitles59()
+ if(!own){const slot=note33(rows,'');slot.className='friend59';slot.dataset.i=i;friendRow59(slot)}
  line24(rows,x.wins+' wins / '+x.games+' games',Math.round(100*x.wins/(x.games||1))+'% won · Best streak '+x.best+' · '+x.cups+' trophies')
  line24(rows,'Favourite · '+(categories[x.fav]||'No matches yet'),'Longest chain · '+x.longest)
  if(!own){
@@ -7802,6 +7885,8 @@ function trackXP32(){
  if(amount){awardXP32(amount);persist20()}
 }
 function finishXP32(s,me,won,earned){
+ // Starting and stopping the clock without an answer earns nothing.
+ if(mode===12&&!chain.length)return {parts:[],total:0}
  const xp=matchXP32(chain.filter(e=>e.by===me).length,won,s.run,earned.length,chain.length>=100)
  if(s.xpRound?.id===roundStart24&&s.xpRound.finished)return xp
  // Answer, century and badge XP have already been credited at their own milestones.
@@ -7987,12 +8072,23 @@ function pulse55(force=false){
   if($('#inbox55'))drawInvites55($('#inbox55'),s,pending)
   const alert=$('#inviteAlert55')
   alert.hidden=!pending.length||live||matchActive
-  if(!alert.hidden)alert.textContent='✉ '+pending[0].name+' invited you · View'
+  if(!alert.hidden){
+   alert.textContent='✉ '+pending[0].name+' invited you · View'
+   if(newInvite59(pending))cueSound('invite')
+  }else if(!pending.length)heardInvites59.clear()
  }).catch(()=>{if(seq===epoch55){friends55=null;refresh55()}})
  .finally(()=>{if(pendingPulse55===seq)pendingPulse55=0})
 }
+// Each invite is heard once. Invites that arrive during a game are heard when it's over.
+const heardInvites59=new Set()
+function newInvite59(list){
+ const keys=list.map(x=>x.id+x.room),fresh=keys.some(k=>!heardInvites59.has(k))
+ heardInvites59.clear();keys.forEach(k=>heardInvites59.add(k))
+ return fresh
+}
+// Also checks while another tab is in front, otherwise nobody would hear an invite there.
 function pollPresence55(){
- if(!visible55||!signed55()||pendingPulse55||document.hidden&&!playing55())return
+ if(!visible55||!signed55()||pendingPulse55)return
  const interval=$('[data-friend55]')?3000:6000
  if(performance.now()-lastPulse55>=interval)pulse55(true)
 }
@@ -8394,9 +8490,9 @@ async function loadGift53(s,force=false){
  next.promise=titleRPC53(s,'wall').then(w=>{
   if(s!==club()||giftCache53.get(s)!==next)return
   const valid=validPicture53(w.picture)
-  if(s.wall===-53){
-   if(!valid||s.wallVersion53!==w.version){s.wall=0;delete s.wallVersion53;persist20()}
-   else document.body.style.setProperty('--gift53','url("'+w.picture+'")')
+  if(s.wall===-53||s.wall59===-53){
+   if(!valid||s.wallVersion53!==w.version){if(s.wall===-53)s.wall=0;if(s.wall59===-53)s.wall59=null;delete s.wallVersion53;persist20()}
+   else if(document.body.dataset.scene==='gift')document.body.style.setProperty('--gift53','url("'+w.picture+'")')
   }
   return valid?w:null
  }).catch(e=>{if(giftCache53.get(s)===next)giftCache53.delete(s);throw e})
@@ -8415,15 +8511,14 @@ async function giftBackground53(goods,s){
   sample.style.setProperty('--gift53','url("'+w.picture+'")')
   note33(card,w.name,'strong')
   note33(card,'Custom gift','small')
-  button33(card,s.wall===-53?'Equipped':'Equip',()=>{
-   s.wall=-53;s.wallVersion53=w.version;persist20()
-   document.body.style.setProperty('--gift53','url("'+w.picture+'")')
+  button33(card,wallOf59(s,place59)===-53?'Equipped':'Equip',()=>{
+   setWall59(s,-53);s.wallVersion53=w.version;persist20()
    openShop32(0,true)
-  }).disabled=s.wall===-53
+  }).disabled=wallOf59(s,place59)===-53
   goods.prepend(card)
  }catch{if(goods.isConnected)$('#shop32 p').textContent='Gift backgrounds unavailable. Try again later.'}
 }
-setInterval(()=>{if(!document.hidden&&profile?.club?.wall===-53)loadGift53(club()).catch(()=>{})},60000)
+setInterval(()=>{if(!document.hidden&&[profile?.club?.wall,profile?.club?.wall59].includes(-53))loadGift53(club()).catch(()=>{})},60000)
 async function titleRPC53(s,action,target='',label_text=''){
  const r=await fetch(directory26.url+'/rest/v1/rpc/last_letter_titles',{
   method:'POST',headers:{apikey:directory26.key,'Content-Type':'application/json'},
@@ -8504,7 +8599,7 @@ async function manageTitles53(s){
     const result=await titleRPC53(s,action==='give'?'style':action,person.id,action==='give'?JSON.stringify({name:title,effect:select.value}):payload||'')
     if(!active())return
     invalidateTitles53()
-    if(wall&&person.id===s.id){giftCache53.delete(s);if(s.wall===-53)loadGift53(s,true).catch(()=>{})}
+    if(wall&&person.id===s.id){giftCache53.delete(s);if([s.wall,s.wall59].includes(-53))loadGift53(s,true).catch(()=>{})}
     status.textContent=(wall?'Background':'Title')+(action.startsWith('revoke')?' revoked for @':' saved for @')+person.name+'.'
     draw(result.friends)
    }catch(e){feedback.textContent=e.message;list.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);input.disabled=!person.friend}
@@ -8535,20 +8630,20 @@ function validTitle53(value){
  return typeof value==='string'&&value.length>=2&&Array.from(value).length<=32&&/[\p{L}\p{N}]/u.test(value)&&!/[<>\p{Cc}]/u.test(value)
 }
 let display53=null
-setInterval(()=>{if(matchActive&&!document.hidden)syncTitles53()},30000)
+setInterval(()=>{if((matchActive||inRoom25()||signed55())&&!document.hidden)syncTitles53()},30000)
 function invalidateTitles53(){
  display53=null
- if(matchActive)syncTitles53()
+ syncTitles53()
 }
 function syncTitles53(){
- const ids=roster24.map(c=>c?.id).filter(validId24).slice(0,8).join(',')
+ const ids=[...new Set([signed55()?.id,...roster24.map(c=>c?.id)])].filter(validId24).slice(0,8).join(',')
  if(!ids){display53=null;return}
  if(display53?.ids===ids&&Date.now()<display53.until)return
  const current=display53={ids,until:Date.now()+30000,labels:{}}
  titleRPC53(null,'show',ids).then(labels=>{
   if(display53!==current)return
   current.labels=labels
-  document.querySelectorAll('#teams .identity .tag24').forEach((el,i)=>{el.outerHTML=tag24(i)})
+  paintTitles59()
  }).catch(()=>{current.until=Date.now()+10000})
 }
 function playerSearch26(rows){
@@ -8736,8 +8831,10 @@ $('#seasonOpen').onclick=seasonScreen35
 function updateClub(){
  chat33()
  const s=club()
- wall38(document.body,s.wall||0)
- xpHeader32()
+ paintWall59()
+ xpHeader32();paintTitles59()
+ const best=top59(s,'clock'+(s.seconds59||120))
+ $('#clockBest59').textContent=best?'🏆 High score · '+best[0]:'Just you and the timer'
  $('#coinBalance b').textContent=s.coins.toLocaleString('en-US')
  const pass=s.pass33?.id===seasonKey29()?s.pass33:null
  const tier=Math.min(30,Math.floor((pass?.xp||0)/100))
@@ -8757,15 +8854,75 @@ function playerCard24(){
 function safeCard24(c){
  return {...safeXP32(c),fx39:[0,1].map(k=>Number.isInteger(c?.fx39?.[k])&&effectsList39[k][c.fx39[k]]?c.fx39[k]:0),stats:safeStats33(c?.stats),id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
 }
+// The title someone is wearing. It gets its own line right under their name, wherever the name of a player is shown.
+function titleHTML59(c){
+ if(!c)return ''
+ const gift=display53?.labels[c.id],label=gift?.text
+ const effect=Object.hasOwn(effects53,gift?.effect)?gift.effect:'gold'
+ const custom=validTitle53(label)?'<span class="custom53 insignia53" data-effect="'+effect+'">'+label.replaceAll('&','&amp;')+'</span>':''
+ return custom||(rarity39(prices24[c.title])==='Celestial'?'<span class="celestial52">'+titles24[c.title]+'</span>':titles24[c.title]||'')
+}
+function title59(i){return '<span class="title59" data-seat59="'+i+'">'+titleHTML59(roster24[i])+'</span>'}
+function paintTitles59(){
+ const s=club(),me={id:profile?s.id:'',title:s.title}
+ for(const el of document.querySelectorAll('[data-seat59]')){
+  const html=titleHTML59(el.dataset.seat59==='me'?me:roster24[el.dataset.seat59])
+  if(el.innerHTML!==html)el.innerHTML=html
+ }
+}
 function tag24(i){
  const c=roster24[i]
  if(!c)return ''
  const {rank,lvl,frame}=safeXP32(c)
- const gift=display53?.labels[c.id],label=gift?.text
- const effect=Object.hasOwn(effects53,gift?.effect)?gift.effect:'gold'
- const custom=validTitle53(label)?'<span class="custom53 insignia53" data-effect="'+effect+'">'+label.replaceAll('&','&amp;')+'</span>':''
- const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],custom||(rarity39(prices24[c.title])==='Celestial'?'<span class="celestial52">'+titles24[c.title]+'</span>':titles24[c.title]),c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
+ const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
  return text?'<span class="tag24">'+text+'</span>':''
+}
+const name59=i=>($('#game').hidden?lobbyNames24:players)[i]
+// Friends can be added from a player's profile in the lobby and during a game.
+function friendRow59(slot){
+ const i=+slot.dataset.i,id=roster24[i]?.id
+ slot.replaceChildren()
+ if(!live&&!inRoom25()||i===seat||id&&id===club().id)return
+ friendButton24(slot,i)
+ if(!slot.children.length)note33(slot,!id?name59(i)+' is playing as a guest, so they can’t be added as a friend.':!profile?'Sign in from the main menu to add friends.':'You joined this room as a guest, so you can’t add friends here.','small')
+}
+function friendsChanged59(){
+ if(!live)roster(lobbyNames24)
+ paintAsk59()
+ const slot=$('#showcase33 .friend59')
+ if(slot)friendRow59(slot)
+}
+// A request during a game waits in a small bar. It never covers the answer field or takes the cursor out of it.
+function paintAsk59(){
+ const box=$('#ask59'),i=live?roster24.findIndex((c,i)=>i!==seat&&c?.id&&requests24.has(c.id)):-1
+ const key=i<0?'':i+roster24[i].id
+ if(box.dataset.key===key&&box.hidden===(i<0))return
+ box.dataset.key=key;box.hidden=i<0;box.replaceChildren()
+ if(i<0)return
+ note33(box,'👋 '+players[i]+' wants to be your friend','span')
+ for(const [label,yes] of [['Accept',true],['Not now',false]])button33(box,label,()=>answerFriend59(i,yes)).onpointerdown=e=>e.preventDefault()
+}
+function askFriend59(i){
+ const id=roster24[i].id
+ sent24.add(id);friendMessage(i,'ask');directory59('request',id);friendsChanged59()
+}
+function answerFriend59(i,yes){
+ const id=roster24[i]?.id
+ if(!id||!requests24.has(id))return
+ friendMessage(i,yes?'yes':'no');directory59(yes?'accept':'remove',id)
+ if(yes)addFriend24(i);else requests24.delete(id)
+ friendsChanged59()
+}
+// With public usernames on both sides the friendship also goes to the directory, so invites and spectating work right away.
+function directory59(action,id){
+ const s=signed55()
+ if(s)request26(s,action,id).then(()=>pulse55(true)).catch(()=>{})
+}
+function toast59(text){
+ document.querySelectorAll('.toast55').forEach(x=>x.remove())
+ const node=note33(document.body,text)
+ node.className='toast55';node.setAttribute('role','status')
+ setTimeout(()=>node.remove(),2300)
 }
 const requests24=new Set(),sent24=new Set()
 function friendMessage(to,kind){
@@ -8774,21 +8931,21 @@ function friendMessage(to,kind){
 }
 function relay24(from,m){
  const {to,kind}=m
- if(live||!Number.isInteger(to)||from===to||!roster24[from]?.id||!roster24[to]?.id||m.target!==roster24[to].id||!['ask','yes','no'].includes(kind))return
+ if(!Number.isInteger(to)||from===to||!roster24[from]?.id||!roster24[to]?.id||m.target!==roster24[to].id||!['ask','yes','no'].includes(kind))return
  const msg={t:'friend',from,kind}
- if(to===0)friendReceive(msg);else trySend(guests[to-1]?.c,msg)
+ if(to===0)friendReceive(msg);else trySend(guests.find(g=>g.seat===to)?.c,msg)
 }
 function friendReceive(m){
  const id=roster24[m.from]?.id
- if(live||!profile||!id||id===club().id)return
- if(m.kind==='ask')requests24.add(id)
- else if(sent24.delete(id)&&m.kind==='yes')addFriend24(m.from)
- roster(lobbyNames24)
+ if(!profile||!id||id===club().id)return
+ if(m.kind==='ask'){if(live&&!requests24.has(id))cueSound('invite');requests24.add(id)}
+ else if(sent24.delete(id)&&m.kind==='yes'){addFriend24(m.from);if(live)toast59('★ '+name59(m.from)+' is now your friend')}
+ friendsChanged59()
 }
 let lobbyNames24=[]
 function addFriend24(i){
  const id=roster24[i].id
- rival24(id,lobbyNames24[i]).friend=true
+ rival24(id,name59(i)).friend=true
  requests24.delete(id);sent24.delete(id);unlock24();persist20()
 }
 function friendButton24(div,i){
@@ -8799,11 +8956,11 @@ function friendButton24(div,i){
   const b=document.createElement('button');b.className='friend24';b.textContent=label;b.disabled=!fn;b.onclick=fn;div.append(b)
  }
  if(requests24.has(id)){
-  add('Accept',()=>{friendMessage(i,'yes');addFriend24(i);roster(lobbyNames24)})
-  add('Decline',()=>{friendMessage(i,'no');requests24.delete(id);roster(lobbyNames24)})
+  add('Accept',()=>answerFriend59(i,true))
+  add('Decline',()=>answerFriend59(i,false))
  }else if(known)add('★ Friend')
  else if(sent24.has(id))add('Sent')
- else add('Add friend',()=>{sent24.add(id);friendMessage(i,'ask');roster(lobbyNames24)})
+ else add('Add friend',()=>askFriend59(i))
 }
 let misses39={},eliminatedAt39=null,seenOut39=[]
 function recordStats39(s,me){
@@ -8814,7 +8971,7 @@ function recordStats39(s,me){
  }
  for(const [letter,n] of Object.entries(misses39))stats.letters[letter]=(stats.letters[letter]||0)+n
  const duration=Math.max(0,Math.floor(((eliminatedAt39||Date.now())-(party33.started39||roundStart24))/1000))
- stats.survival=Math.max(duration,stats.survival||0)
+ if(mode!==12)stats.survival=Math.max(duration,stats.survival||0)
  if(party33.playlist?.index===4&&party33.playlist.points[me]===Math.max(...party33.playlist.points))stats.crowns=(stats.crowns||0)+1
  if(mode===10&&party33.success)stats.coop=(stats.coop||0)+1
 }
@@ -8826,6 +8983,14 @@ function dashboard39(rows,s){
   const cell=note33(grid,'')
   note33(cell,String(value),'strong');note33(cell,name,'small')
  }
+ note33(rows,'High scores','strong')
+ const scored=[...times59.map(([n,label])=>['Beat the clock · '+label,'clock'+n]),...modes.map(([name],i)=>['Solo · '+name,'solo'+i])]
+ let any=false
+ for(const [label,start] of scored){
+  const top=top59(s,start)
+  if(top){any=true;line24(rows,label+' · '+top[0],categories[top[1]])}
+ }
+ if(!any)note33(rows,'Play Solo or Beat the clock to set your first high score.','small')
  const ranked=obj=>Object.entries(obj||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1])
  if(v.coop)line24(rows,'Cooperative Survival',count24(v.coop,'team win')+' · Team Spirit unlocked')
  line24(rows,'Strongest categories',ranked(s.categories33).slice(0,3).map(([k,n])=>categories[k]+' · '+n+' correct').join(' / ')||'Finish a game to see your top categories.')
@@ -8837,9 +9002,12 @@ function dashboard39(rows,s){
  note33(rows,'Timing and misses are tracked from this update onward. Same-screen stats count the first player.','small')
 }
 function finishStats24(){
- const me=live?seat:0,s=club(),won=won29(me)
+ // A run against the clock has no opponent, so it never counts as a win, a loss or the end of a streak.
+ const me=live?seat:0,s=club(),alone=mode===12,won=!alone&&won29(me)
  recordStats39(s,me)
- s.games++;s.wins+=Number(won);s.run=won?s.run+1:0;s.best=Math.max(s.best,s.run);s.longest=Math.max(s.longest,chain.length)
+ if(alone||solo)result59=saveScore59(s,key59(),chain.filter(e=>e.by===0).length)
+ if(!alone){s.games++;s.wins+=Number(won);s.run=won?s.run+1:0;s.best=Math.max(s.best,s.run)}
+ s.longest=Math.max(s.longest,chain.length)
  if(live&&hosting){
   for(const g of guests){
    g.card.run=won29(g.seat)?g.card.run+1:0
@@ -8865,15 +9033,15 @@ function finishStats24(){
 function recap24(r){
  ask('Game recap','<div class="rows24" id="recap24"></div>','Close')
  const box=$('#recap24'),a=r.recap
- line24(box,r.winner+(r.coop?'':' won')+' · '+r.reason,r.mode+' · '+r.category)
+ line24(box,(r.score59!=null?count24(r.score59,'answer')+(r.fresh59?' · New high score':''):r.winner+(r.coop?'':' won'))+' · '+r.reason,r.mode+' · '+r.category)
  line24(box,count24(r.length,'link')+' · '+Math.floor(a.duration/60)+'m '+a.duration%60+'s',a.counts.map(([n,c])=>n+' × '+c).join('  ·  '))
  if(a.progress)line24(box,'Progress',a.progress)
- if(a.xp)line24(box,'+'+a.xp.total+' XP',a.xp.parts.map(([label,value])=>label+' +'+value).join(' · '))
+ if(a.xp?.total)line24(box,'+'+a.xp.total+' XP',a.xp.parts.map(([label,value])=>label+' +'+value).join(' · '))
  if(a.bonus33)line24(box,'Rewards',a.bonus33)
  if(a.medals?.length)line24(box,'Match awards',a.medals.join(' · '))
  if(a.longest)line24(box,'Longest answer',a.longest)
  if(a.fastest)line24(box,'Fastest answer',a.fastest)
- line24(box,'🔥 '+count24(a.run,'consecutive win'),a.rivalry)
+ if(r.score59==null)line24(box,'🔥 '+count24(a.run,'consecutive win'),a.rivalry)
  if(a.earned.length)line24(box,'New badges · +'+a.earned.length*5+' coins',a.earned.join(' · '))
 }
 let lastGame24
@@ -9021,30 +9189,33 @@ function paintTeams(){
  $('#teams').classList.toggle('many',group)
  $('#teams').innerHTML=players.map((n,i)=>{
  const active=ended?won29(i):i===(party33.draft?.seat??turn)
- const status=(mode===10?'Team · ':teams29()?side29(i)+' · ':'')+(out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?(won29(i)?'Winner':mode===10?'Run ended':'Runner-up'):party33.draft?(active?'Banning':'Waiting'):active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting'))
+ const status=mode===12?count24(chain.length,'answer'):(mode===10?'Team · ':teams29()?side29(i)+' · ':'')+(out[i]||(!ended&&live&&roster24[i]?.offline?'Reconnecting…':'')||(ended?(won29(i)?'Winner':mode===10?'Run ended':'Runner-up'):party33.draft?(active?'Banning':'Waiting'):active?'Playing':group&&spin!==19&&nextSeat()===i?'Up next':'Waiting'))
  const hp=out[i]?0:lives[i].hp
- const heart='<span class="hearts" aria-label="'+hp+(hp===1?' life':' lives')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L3 13C-4 5 6-2 12 5C18-2 28 5 21 13Z"/></svg>'+hp+'</span>'
+ const heart=mode===12?'':'<span class="hearts" aria-label="'+hp+(hp===1?' life':' lives')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22L3 13C-4 5 6-2 12 5C18-2 28 5 21 13Z"/></svg>'+hp+'</span>'
  const tools=['skip','draw'].map(kind=>{
   const count=lives[i][kind],label=(kind==='skip'?'Skip':'Random letter')+' · '+count+' left'
   return '<span class="toolIcon'+(count?'':' spent')+'" title="'+label+'" aria-label="'+label+'">'+$('#'+kind+' svg').outerHTML+(count>1?count:'')+'</span>'
  }).join('')
- return '<div class="team '+(teams29()?side29(i).toLowerCase()+'29 ':'')+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b><small>'+status+'</small>'+tag24(i)+'</div><div class="available">'+tools+'</div></div>'
- }).join(group?'':'<div class="vs">'+(mode===10?'+':'VS')+'</div>')
+ return '<div class="team '+(teams29()?side29(i).toLowerCase()+'29 ':'')+(active?'active ':'')+(out[i]?'eliminated':'')+'"><div class="portrait">'+iconFace(faces[i])+heart+'</div><div class="identity"><b>'+safeName(i)+(live&&seat===i?'<em> (you)</em>':'')+'</b>'+title59(i)+'<small>'+status+'</small>'+tag24(i)+'</div><div class="available">'+tools+'</div></div>'
+ }).join(group?'':'<div class="vs">'+(mode===10?'+':'VS')+'</div>')+(mode===12?clockCard59():'')
  document.querySelectorAll('#teams .portrait').forEach((el,i)=>{ring32(el,roster24[i]);profileLink33(el,i)})
- $('#emotes').hidden=ended||!!(live&&out[seat])
+ document.querySelectorAll('#teams .identity').forEach((el,i)=>{if(players[i]&&roster24[i]){el.dataset.seat=i;el.onclick=()=>showcase33(i)}})
+ paintAsk59()
+ $('#emotes').hidden=ended||mode===12||!!(live&&out[seat])
  for(const i of bubbles.keys())reactionBubble(i)
 }
 function saveResult(){
  if(out[live?seat:0]&&eliminatedAt39==null)eliminatedAt39=Date.now()
  finishStats24()
  const losers=players.filter((_,i)=>!won29(i)).join(', ')
- recent(lastGame24={coop:mode===10,recap:latest24,time:Date.now(),winner:victor29(),loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
+ recent(lastGame24={coop:mode===10,...(mode===12?{score59:chain.length,fresh59:result59.fresh}:{}),recap:latest24,time:Date.now(),winner:victor29(),loser:losers,category:categories[baseCat],mode:modes[mode][0]+' · '+(mode===12?times59.find(([n])=>n===seconds59)[1]:live?'Online':solo?'Solo':'Same screen'),length:chain.length,timedOut,reason})
 }
 function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  if(ended||out[who]||live&&!hosting)return
  if(modal.open)modal.close()
  clearTimeout(botJob)
  if(review)cancelReview()
+ if(mode===12){clockEnd59(timeout);return}
  const lifeLost=timeout||why==='Sudden death'||why==='Computer stuck'
  if(lifeLost){
   lifeDrop()
@@ -9102,6 +9273,33 @@ function finish(timeout=false,why=timeout?'Time expired':'Gave up',who=turn){
  if(solo&&winner===1)playFX(4);else if(!live||won29(seat))playFX(3)
  saveResult();render()
 }
+function clockEnd59(timeout){
+ debitBank33();clearClock()
+ timedOut=timeout;reason=timeout?'Time’s up':'Stopped early'
+ winner=0;ended=true
+ saveResult();playFX(result59.fresh?3:1);render()
+}
+function newLetter59(){
+ if(!canAct()||expired()||!requiredLetter)return
+ const next=drawLetter()
+ if(!next){$('#notice').textContent='No other letters have enough answers.';return}
+ debitBank33();clearClock()
+ party33.bank[0]-=letterCost59
+ if(party33.bank[0]<=0){finish(true);return}
+ requiredLetter=next;eventText='New letter · −'+letterCost59/1000+' seconds'
+ startClock(party33.bank[0],seconds59*1000)
+ playFX(2);render();field.focus({preventScroll:true})
+}
+function clockCard59(){
+ const best=result59?result59.best:club().scores59?.[key59()]||0,n=chain.length
+ const line=ended?(result59?.fresh?'Your new record!':best?'Next time!':'No score yet'):!best&&!n?'Set your first one':n>best?'New high score!':best-n+1+' more to beat it'
+ return '<div class="vs">VS</div><div class="team record59"><div class="portrait cup59" aria-hidden="true">🏆</div><div class="identity"><b>'+Math.max(best,n)+'</b><small>High score</small><span>'+line+'</span></div></div>'
+}
+function clockEndPanel59(root){
+ const box=note33(root,'');box.id='clockEnd59'
+ note33(box,times59.find(([n])=>n===seconds59)[1]+' · '+categories[baseCat],'strong')
+ button33(box,'Change time or category',clockSetup59)
+}
 function trySend(c,m){
  if(!c?.open)return
  try{c.send(m)}catch{}
@@ -9112,7 +9310,7 @@ function roomNames(){
  return list.map((name,i)=>name===''?'Guest '+(i+1):name).map((name,i,a)=>a.some((n,j)=>i!==j&&name.toLowerCase()===n.toLowerCase())?name+' ('+(i+1)+')':name)
 }
 const roomMode=$('#roomMode'),roomCategory=$('#roomCategory')
-modes.forEach(([name],i)=>roomMode.add(new Option(name,i)))
+modes.forEach(([name],i)=>{if(i!==12)roomMode.add(new Option(name,i))})
 ;[...categories,'Random'].forEach((name,i)=>roomCategory.add(new Option(name,i)))
 roomMode.onchange=()=>{
  if(!hosting||live)return
@@ -9200,10 +9398,11 @@ function roster(names){
  $('#members').replaceChildren()
  names.forEach((n,i)=>{
   const div=document.createElement('div')
-  div.textContent=(rules.teams?side29(i)+' · ':'')+(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':'')
+  const who=note33(div,(rules.teams?side29(i)+' · ':'')+(i+1)+'. '+n+(i===0?' · Host':'')+(seat===i?' · You':''),'span')
+  who.className='who59';who.insertAdjacentHTML('beforeend',title59(i))
   div.insertAdjacentHTML('afterbegin',iconFace(faces[i]));ring32(div,roster24[i]);profileLink33(div.querySelector('.avatar'),i);if(roster24[i]?.offline){
 
-    div.append(' · Reconnecting…')
+    who.append(' · Reconnecting…')
     if(hosting){
      const g=guests[i-1],b=document.createElement('button')
      b.className='friend24';b.textContent='Free seat'
@@ -9217,7 +9416,7 @@ function roster(names){
  $('#hostStart').disabled=reconnecting||names.length<2||rules.teams&&!balanced29(names.length)||setupBlocked27()
  $('#hostStart').textContent=reconnecting?'Waiting for reconnection…':rules.teams&&!balanced29(names.length)?'Teams need 4, 6 or 8 players':names.length<2?'Waiting for players…':'Start with '+names.length+' players'
  lobbyExtra33(names)
- refresh55()
+ refresh55();syncTitles53()
  net(roster24.filter(c=>!c.offline).length+'/8 ready'+(hosting?'':' · Waiting for host'))
 }
 function updateLobby(){
@@ -9260,7 +9459,8 @@ function takeState(m){
  wheelPending=!!m.wheelPending;turnNumber=m.turnNumber;cycleSeats=m.cycleSeats
  const prev=turn,oldLen=chain.length,oldField=field.value,wasLive=live,eliminated=!!out[seat],usedHint=hintUsed[seat]
  const continuing=wasLive&&category===m.category&&prev===m.turn&&oldLen===m.chain.length&&!m.ended
- if(!continuing&&modal.open)modal.close()
+ // A profile stays open while others play. It closes when it's your turn.
+ if(!continuing&&modal.open&&!($('#showcase33')&&!m.ended&&m.turn!==seat))modal.close()
  clearClock();clearInterval(fuseJob);fuseHeld=0;live=true;matchActive=true
  if(!continuing)pending=null
  serial=m.serial;faces=m.faces;players=m.players;out=m.out;turn=m.turn;lives=m.lives;hintUsed=m.hintUsed;hintUsed[seat]||=usedHint;misses=m.misses
@@ -9429,7 +9629,7 @@ function receive(m){
  if(m.t==='closed'||m.t==='full'){retry24=null;seatKey24='';lost(m.t==='full'?'Room full or game already started.':'The host closed the room.');return}
  if(m.t==='emote'&&live){react(m.from,m.index);return}
  if(m.t==='lostLife'&&live){lifeDrop();return}
-  if(m.t==='friend'&&!live){friendReceive(m);return}
+  if(m.t==='friend'){friendReceive(m);return}
  if(m.t==='lobby'&&!live){receiveChat39(m.messages);if(m.offer33?.id!==accepted33)accepted33='';offer33=m.offer33;retry24=null;roster24=m.roster24.map(c=>({...safeCard24(c),offline:!!c.offline}));seatKey24=m.key;rules=m.rules;seat=m.seat;faces=m.faces;randomCategory=m.randomCategory;if(category!==m.category)choose(m.category);selectMode(m.mode);roster(m.names);return}
  if(m.t==='countIn'||m.t==='drawStart'){
   if(modal.open)modal.close()
@@ -9527,7 +9727,7 @@ function pulse(){
   lastTick=seconds
   for(const clock of document.querySelectorAll('.neonClock')){
    clock.dataset.phase=seconds<=3?'red':seconds<=5?'amber':'lime'
-   clock.querySelector('span').textContent=seconds
+   clock.querySelector('span').textContent=seconds;clock.classList.toggle('long59',seconds>99)
    clock.setAttribute('aria-label',seconds+' seconds remaining')
   }
   if(seconds>0&&seconds<=10)playFX(2)
@@ -9571,7 +9771,7 @@ function miss(){
  if(requiredLetter&&(!live?turn===0:turn===seat))misses39[requiredLetter]=(misses39[requiredLetter]||0)+1
  misses++
  if(live&&misses<=3)send({t:'miss',count:misses})
- if(misses===3)pressureClock()
+ if(misses===3&&mode!==12)pressureClock()
 }
 function resetFeedback(){
  $('#appeal').hidden=$('#spelling').hidden=true
@@ -9623,8 +9823,8 @@ function showHistory(){
  for(const result of list){
   const row=document.createElement('div')
   const heading=document.createElement('b'),info=document.createElement('small'),date=document.createElement('small')
-  heading.textContent=result.coop?result.winner:result.winner+' beat '+result.loser
-  info.textContent=result.category+' · '+result.mode+' · '+result.length+(result.length===1?' answer':' answers')+(result.timedOut?' · Time expired':'')
+  heading.textContent=result.score59!=null?count24(result.score59,'answer')+(result.fresh59?' · New high score':''):result.coop?result.winner:result.winner+' beat '+result.loser
+  info.textContent=result.category+' · '+result.mode+(result.score59!=null?'':' · '+result.length+(result.length===1?' answer':' answers'))+(result.timedOut?' · Time expired':'')
   date.textContent=new Date(result.time).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
   row.append(heading,info,date)
   if(result.recap){const b=document.createElement('button');b.textContent='Recap';b.onclick=()=>recap24(result);row.append(b)}
@@ -9719,6 +9919,7 @@ function useLife(kind,letter,remote=false){
 }
 $('#skip').onclick=()=>useLife('skip')
 $('#draw').onclick=()=>{
+ if(mode===12){newLetter59();return}
  const next=drawLetter()
  if(next)useLife('draw',next)
  else $('#notice').textContent='No other letters have enough answers.'
@@ -9726,6 +9927,7 @@ $('#draw').onclick=()=>{
 function lifelineUI(wait){
  $('#lifeRow').hidden=ended;$('#historyEnd').hidden=!ended;$('#recapOpen').hidden=!ended
  if(ended)return
+ $('#skip').hidden=mode===12
  const owner=live?seat:turn
  $('#skip').classList.toggle('spent',!lives[owner].skip);$('#draw').classList.toggle('spent',!lives[owner].draw)
  $('#skip').disabled=spin===2||wait||!requiredLetter||!lives[owner].skip
@@ -9737,6 +9939,11 @@ function lifelineUI(wait){
  if(rules.uses>1||lives[owner].skip>1||lives[owner].draw>1){
   if(lives[owner].skip)$('#skipText').textContent+=' ×'+lives[owner].skip
   if(lives[owner].draw)$('#drawText').textContent+=' ×'+lives[owner].draw
+ }
+ if(mode===12){
+  $('#lifeRow').hidden=false;$('#draw').classList.remove('spent')
+  $('#draw').disabled=wait||!requiredLetter
+  $('#drawText').textContent='New letter · −'+letterCost59/1000+' s'
  }
  $('#skip').title=requiredLetter?'Pass the current letter to your opponent':'Available once a letter is in play'
  $('#draw').title='Get a different random letter and keep your turn'
@@ -9992,7 +10199,7 @@ function replay(settings){
   return
  }
  rules.stake=0;offer33=null;accepted33=''
- const seats=live?[0,...available.map(g=>g.seat)]:[0,1]
+ const seats=live?[0,...available.map(g=>g.seat)]:mode===12?[0]:[0,1]
  const next=seats.findIndex(s=>s>starter)
  const names=seats.map(i=>players[i]),avatars=seats.map(i=>faces[i])
  const oldSerial=serial
@@ -10011,7 +10218,7 @@ function replay(settings){
  startMode(undefined,settings?.series)
  if(canAct())field.focus({preventScroll:true})
 }
-$('#rematch').onclick=nextPlaylist39
+$('#rematch').onclick=()=>mode===12?replay():nextPlaylist39()
 
 function render(){
  pulse55();crowd55()
@@ -10024,10 +10231,10 @@ resetFeedback()
 const p=current(),last=chain.length&&sameDuel33(chain.at(-1))?chain.at(-1):null,letter=requiredLetter
 paintTeams();drawMode();gamePanel33()
  effects39()
-$('#turn').textContent=ended&&party33.playlist?.index===4?'Final game · '+modes[mode][0]:ended?(timedOut?'0 · Time’s up':'Game over'):players[p]+'’s turn'
+$('#turn').textContent=ended&&party33.playlist?.index===4?'Final game · '+modes[mode][0]:ended?(timedOut?'0 · Time’s up':'Game over'):mode===12?'Your turn':players[p]+'’s turn'
 $('#game section').classList.toggle('finished',ended)
-$('#heading').innerHTML=ended&&mode===10?victor29():ended?(teams29()||mode===7&&party33.winners?.length>1?victor29():safeName(winner))+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
-$('#prompt').textContent=ended?players[p]+' · '+reason+'. Game over.':eventText?eventText:last?'“'+last.display+'” ends in '+letter+'. Your turn!':'Start with '+items[category]+'.'
+$('#heading').innerHTML=ended&&mode===12?(result59.fresh?'New high score!':count24(chain.length,'answer')):ended&&mode===10?victor29():ended?(teams29()||mode===7&&party33.winners?.length>1?victor29():safeName(winner))+' wins!':letter?(spin===11?'End':'Start')+' with <em>'+letter+'</em>':'Start the chain'
+$('#prompt').textContent=ended&&mode===12?reason+(result59.fresh?' · '+count24(chain.length,'answer')+(result59.old?', up from '+result59.old:''):result59.best?' · High score · '+result59.best:''):ended?players[p]+' · '+reason+'. Game over.':eventText?eventText:last?'“'+last.display+'” ends in '+letter+'. Your turn!':'Start with '+items[category]+'.'
 const song=last?.cat===5&&!ended&&!eventText
 $('#songCredit').hidden=!song
 if(song){
@@ -10035,12 +10242,12 @@ if(song){
  $('#songCredit').textContent=(eventText?displayTitle(last)+' · ':'')+(last.artist||'Artist not listed')
 }
 $('#notice').textContent=ended&&latest24?.earned.length?'🏅 '+latest24.earned.join(' · '):ended?(temporary?'Saved for this session':'Saved to game history'):'International answers · No repeats'
-$('#give').hidden=field.hidden=ended
+$('#give').hidden=field.hidden=ended;$('#give').lastChild.textContent=mode===12?'Stop':'Give up'
 $('form').style.background=ended?'transparent':'white'
 $('#action').textContent=ended?'Main menu':'Play'
  $('#rematch').hidden=!ended
  $('#rematch').disabled=false
- $('#rematch').textContent=party33.playlist?.index<4?(live&&!hosting?'Ask for next game':'Next game →'):live&&!hosting?'Ask for rematch':'Rematch'
+ $('#rematch').textContent=party33.playlist?.index<4?(live&&!hosting?'Ask for next game':'Next game →'):live&&!hosting?'Ask for rematch':mode===12?'Play again':'Rematch'
 
 updateBoard(last,letter);$('#count').textContent=chain.length
 $('#list').innerHTML=last?'':'<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Your first answer will appear here.</div>'
@@ -10164,7 +10371,7 @@ function unlisted(){
  miss()
  $('#spelling').hidden=false
  $('#spelling').textContent='Did you spell this correctly?'
- $('#notice').textContent=misses===2?(!deadline?'One more wrong answer and a timer starts':deadline-performance.now()>pace(10)*1000?'One more miss cuts your time to '+pace(10)+' seconds.':'The clock is running.'):'Answer not found'
+ $('#notice').textContent=misses===2&&mode!==12?(!deadline?'One more wrong answer and a timer starts':deadline-performance.now()>pace(10)*1000?'One more miss cuts your time to '+pace(10)+' seconds.':'The clock is running.'):'Answer not found'
  $('#appeal').hidden=solo||!rules.vote
  $('#appeal').onclick=()=>{if(canAct()&&!expired())propose(name)}
  field.focus({preventScroll:true});field.setSelectionRange(0,field.value.length)
@@ -10192,8 +10399,8 @@ $('#question').textContent=title;$('#details').innerHTML=body;$('#yes').textCont
 $('#yes').onclick=()=>{modal.close();if(fn)fn()};modal.showModal()
 }
 $('#cancel').onclick=()=>modal.close()
-$('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. For an unlisted artist, give a song or album for the other players to review. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
-$('#give').onclick=()=>mode===10?ask('End the run?','Giving up ends the run for everyone.','End run',()=>{if(canAct())live?send({t:'give'}):finish()}):ask('Give up?','<p>'+safeName(current())+' will be eliminated. '+(remaining()===2?safeName(nextSeat())+' wins immediately.':'The remaining players keep playing.')+'</p>','Give up',()=>{if(!canAct())return;if(live){send({t:'give'});return}finish()})
+$('#help').onclick=()=>ask('How to play','<p>Choose Solo to challenge the computer, Beat the clock to chase your own high score, Online to share a room code with up to seven friends or Same screen to take turns on one device. Pick a category and enter your names or play as guests. Player 1 starts with '+items[category]+'. Use the last letter of each answer to start the next. After 26 accepted answers, turn timers and the three-miss countdown are halved for the rest of the game. If fewer than two unused answers start with it, move left until a letter works. If none do, start with any letter.</p><p><b>'+['Alexis Sánchez → Zlatan → Neymar','Tom Hanks → Sandra Bullock','Titanic → Casablanca','Sweden → Norway','Paris → Stockholm','Imagine → Espresso','Adele → Eminem','Eminem → Migos'][category]+'</b></p><p>Accents and punctuation are optional. Ignore numbers unless a song title is entirely numeric. Read those digits one at a time in English (200 → two zero zero, T to O). Linked translations count as the same answer. Latin spellings use the letters you play. For linked non-Latin names, use the displayed Latin title. Otherwise, continue in the same script. '+(category?'Use the full name or title, including any leading “The”.':'Known nicknames and surnames count. Kanté and N’Golo Kanté refer to the same person.')+'</p><p>No repeats in a game. Shared titles automatically use the highest-ranked match in the catalog. The title alone sets the next letter. All versions and numbered sequels count as one answer. ✓ means listed. For an unlisted answer, check your spelling or ask for review with a supporting fact. Artist names require at least 50,000 monthly Spotify listeners. For an unlisted artist, give a song or album for the other players to review. The game uses public image and metadata services to look up answers. It shows an illustrated card if no image loads.</p><p>Each turn starts with 60 seconds unless a mode or attack shortens it. Two misses trigger a warning. A third caps your remaining time at 10 seconds. Give a valid answer before zero or lose. Further misses and random letters never restart the clock. A skip passes the turn and clears the clock. The timer pauses while players review your answer.</p><p>Each player has two lifelines per game. Skip passes the current letter to your opponent. Random letter gives you a different letter and keeps your turn. Each can be used once.</p><p>Giving up eliminates you. In online rooms of 2–8 players, the last player standing wins. With 2–3 active players, the next player decides. With 4 or more, at least half the other active players must approve within 30 seconds, rounded up. The host must keep the room open. See Mode guide for special rules. Finished games stay in Game history on this device for seven days. Leaving or resetting an unfinished game does not record a result.</p>','Got it')
+$('#give').onclick=()=>mode===12?ask('Stop the clock?','<p>Your answers so far count as your score.</p>','Stop',()=>{if(canAct())finish()}):mode===10?ask('End the run?','Giving up ends the run for everyone.','End run',()=>{if(canAct())live?send({t:'give'}):finish()}):ask('Give up?','<p>'+safeName(current())+' will be eliminated. '+(remaining()===2?safeName(nextSeat())+' wins immediately.':'The remaining players keep playing.')+'</p>','Give up',()=>{if(!canAct())return;if(live){send({t:'give'});return}finish()})
 
 const inRoom25=()=>!!peer&&!live&&$('#game').hidden&&!$('#waiting').hidden&&!retry24
 function nav25(inRoom){
@@ -10236,15 +10443,15 @@ for(const n of [1,2]){
 }
 $('#start').onclick=()=>{
  if(setupBlocked27())return
- faces=picks.slice(0,2)
- const names=[1,2].map(n=>$('#name'+n).value.trim())
+ faces=picks.slice(0,mode===12?1:2)
+ const names=mode===12?[profile?.name||$('#name1').value.trim()||'Guest']:[1,2].map(n=>$('#name'+n).value.trim())
  if(solo){names[1]='Computer';faces[1]=faces[0]===0?1:0}
  const blank=names.indexOf('')
  if(blank>=0){
   $('#hint').textContent='Player '+(blank+1)+', enter a name or choose Play as guest.'
   $('#name'+(blank+1)).focus();return
  }
- players=names.map((name,i)=>name.toLowerCase()===names[1-i].toLowerCase()?name+' ('+(i+1)+')':name)
+ players=names.map((name,i)=>name.toLowerCase()===names[1-i]?.toLowerCase()?name+' ('+(i+1)+')':name)
  $('#back').hidden=true;$('#setup').hidden=true
  $('#game').hidden=$('#reset').hidden=false
  startMode();field.focus({preventScroll:true})
@@ -10279,6 +10486,8 @@ function home(){
  starter=0
  stopPeer();view('welcome');window.scrollTo(0,0)
  freshGame()
+ // Beat the clock has its own settings. Put back the ones for the other modes.
+ if(before59){rules=before59.rules;selectMode(before59.mode);before59=null}
 }
 function lobby(host){
  stopPeer();view('lobby');hosting=host;$('#lobby h2').textContent='Online play'
@@ -10524,7 +10733,7 @@ function effects39(){
   }
   seenOut39[i]=lost
  }
- if(ended&&celebrated39!==roundStart24){
+ if(ended&&celebrated39!==roundStart24&&(mode!==12||result59.fresh)){
   celebrated39=roundStart24
   const series=party33.playlist,final=series?.index===4
   const champions=final?series.order.filter(i=>series.points[i]===series.points[series.order[0]]):players.map((_,i)=>i).filter(won29)
@@ -10682,7 +10891,8 @@ function openShop32(group=0,personal=false){
  const current=profile?.face??picks[0],summary=root.querySelector('.summary24')
  if(personal){
   summary.className='profile38'
-  note33(summary,profile?.name||'Guest','strong')
+  const who=note33(summary,'','span')
+  note33(who,profile?.name||'Guest','strong').insertAdjacentHTML('afterend','<span class="title59" data-seat59="me"></span>');paintTitles59()
   button33(summary,profile?'Account settings':'Sign in / Register',()=>account20())
  }else summary.textContent='🪙 '+s.coins.toLocaleString('en-US')+' coins'
  const groups=personal?[1,0,4,5,6,7,9,10]:[11,0,1,2,3,4,8,6,7,9,10]
@@ -10750,14 +10960,27 @@ function openShop32(group=0,personal=false){
   })
   return
  }
- if(personal&&group===0)giftBackground53(goods,s)
+ if(personal&&group===0){
+  const bar=document.createElement('div')
+  bar.className='places59';bar.setAttribute('role','group');bar.setAttribute('aria-label','Where to show it')
+  for(const [place,label] of [['menu','Main menu'],['game','In a game']])
+   button33(bar,label,()=>{place59=place;openShop32(0,true)}).setAttribute('aria-pressed',String(place59===place))
+  goods.before(bar)
+  if(place59==='game'){
+   const card=note33(goods,'','article'),sample=note33(card,'')
+   sample.className='sample32';sample.dataset.place='menu';wall38(sample,s.wall||0)
+   note33(card,'Same as main menu','strong')
+   button33(card,s.wall59==null?'Equipped':'Equip',()=>{s.wall59=null;persist20();openShop32(0,true)}).disabled=s.wall59==null
+  }
+  giftBackground53(goods,s)
+ }
  shop32[group][1].forEach(([name,base,id],index)=>{
   const price=price39(name,base)
   const card=document.createElement('article'),preview=document.createElement('div'),action=document.createElement('button')
   const owned=(!price&&index===0)||owns32(s,name)
   if(personal?!owned:!price)return
   const face=group?shopFace32(current,group,id):null
-  const equipped=personal&&(s.wall||0)===index
+  const equipped=personal&&(place59==='game'?s.wall59:s.wall||0)===index
   preview.className='sample32'
   if(group)preview.innerHTML=iconFace(face)
   else wall38(preview,index)
@@ -10767,9 +10990,9 @@ function openShop32(group=0,personal=false){
   if(!group&&id==='photo'){
    note33(card,owned?'Change anytime for free':'Your own picture · Preview first','small')
    if(owned&&personal){
-    const equip=button33(card,equipped?'Equipped':'Equip',()=>{s.wall=index;persist20();openShop32(0,true)})
+    const equip=button33(card,equipped?'Equipped':'Equip',()=>{setWall59(s,index);persist20();openShop32(0,true)})
     equip.disabled=equipped;equip.hidden=true
-    loadPhoto50(s,preview).then(()=>{equip.hidden=!pictures50.get(s)?.url})
+    loadPhoto50(s,preview).then(()=>{equip.hidden=!pictures50.get(photoSlot59(s,place59))?.url})
     action.className='edit50'
    }
    action.textContent=owned?'Choose photo':'Preview · 🪙 '+price
@@ -10787,12 +11010,12 @@ function openShop32(group=0,personal=false){
     $('#shop32 p').textContent=name+' unlocked. Equip it whenever you like.'
     return
    }
-   s.wall=index;persist20()
+   setWall59(s,index);persist20()
    openShop32(group,personal)
   }
   card.append(action);goods.append(card)
  })
- message.textContent=personal?'Choose a background for this device.':'Equip your purchases in Profile.'
+ message.textContent=personal?(place59==='game'?'Shown while you play.':'Shown on the main menu.'):'Equip your purchases in Profile.'
 
 }
 $('#level32').onclick=()=>openClub(3)
@@ -10886,6 +11109,42 @@ function offlineSetup(againstBot){
  $('.lineup').before(categoryBox);setup();view('setup');stageSetup(0)
 }
 $('#solo').onclick=()=>offlineSetup(true)
+const timeBox59=document.createElement('div')
+timeBox59.id='times59';timeBox59.innerHTML='<h2>How long?</h2><p>One clock for the whole game. Every answer in the chain is a point.</p><div role="group" aria-label="Time"></div>'
+$('#variants').after(timeBox59)
+function paintTimes59(){
+ const box=timeBox59.lastChild,s=club()
+ box.replaceChildren()
+ for(const [n,label] of times59){
+  const b=button33(box,label,()=>{seconds59=s.seconds59=n;persist20();paintTimes59()}),top=top59(s,'clock'+n)
+  b.setAttribute('aria-pressed',String(n===seconds59))
+  note33(b,top?'🏆 '+top[0]+' · '+categories[top[1]]:'No high score yet','small')
+ }
+}
+function clockSetup59(){
+ if(inRoom25()){
+  ask('Leave lobby?',hosting?'Leaving closes the room for everyone.':'Leave this room to start another game?','Leave lobby',()=>{home();clockSetup59()})
+  return
+ }
+ if(!$('#game').hidden)home()
+ const saved=club().seconds59
+ if(times59.some(([n])=>n===saved))seconds59=saved
+ solo=false
+ before59??={rules,mode}
+ rules={...classicRules(),uses:0,vote:0,pool:rules.pool}
+ selectMode(12)
+ $('.lineup').before(categoryBox);setup();view('setup');stageSetup(1)
+}
+$('#clock').onclick=clockSetup59
+// High scores on the category buttons, for the mode or length that is picked.
+function catScores59(){
+ const s=club(),on=localSetup()&&(solo||mode===12)
+ categories.forEach((_,i)=>{
+  const b=$('#cat'+i),best=on&&s.scores59?.[key59(i)]
+  b.querySelector('.best59')?.remove()
+  if(best){const tag=note33(b,'🏆 '+best,'em');tag.className='best59';tag.title='High score · '+best}
+ })
+}
 $('#local').onclick=()=>offlineSetup(false)
 const international=document.createElement('p');international.id='intl'
  international.textContent='Other languages welcome! Sverige and Sweden count as one answer. For other scripts, follow the Latin spelling shown.'
@@ -10957,6 +11216,7 @@ twists.forEach(([name,desc],i)=>{
 })
 let previousWheel=false
 function paintRules(readOnly){
+ catScores59()
  for(const key of ['seconds','hearts','finale'])$('#hint-'+key).closest('.ruleLine').hidden=mode===6||mode===10||mode===11&&key==='finale'
  $('#hint-stake').closest('.ruleLine').hidden=localSetup()||mode>=10||mode===7||!!rules.teams
  for(const key of ['teams','ranked','ghost']){
@@ -10975,7 +11235,7 @@ function paintRules(readOnly){
  $('#start').disabled=setupBlocked27()
  $('.choose').dataset.mode=modes[mode][0]
  $('#hint-vote').closest('.ruleLine').hidden=solo
- panel.hidden=false;panel.classList.toggle('watching',readOnly)
+ panel.hidden=mode===12;panel.classList.toggle('watching',readOnly)
  $('#classicReset').hidden=readOnly
  const notes=[
   mode===3?'Changing the timer switches to Classic':mode===0?'The bomb has its own hidden fuse':rules.seconds?'Three misses cap your time at 10 s':'Only three misses start a timer',
@@ -11009,12 +11269,17 @@ const localSetup=()=>!$('#setup').hidden
 function stageSetup(n){
  if(localSetup()&&[7,8].includes(mode))selectMode(4)
  for(const i of [7,8])$('#mode'+i).hidden=localSetup()
+ // Beat the clock needs no names, so it starts at the second step.
+ const quick=localSetup()&&mode===12
+ if(quick)n=Math.max(1,n)
  step=n;international.hidden=true;$('#rulePanel').hidden=n!==2;if(n===2)paintRules(false)
  const local=localSetup(),joinOnly=!local,root=local?$('#setup'):$('#prefs')
  const action=local?$('#start'):$('#connect')
  root.prepend(stepnav)
  action.before(summary,forward)
  stepnav.hidden=joinOnly
+ timeBox59.hidden=!quick||n!==1;if(quick)paintTimes59()
+ stepnav.querySelectorAll('button').forEach((b,i)=>{b.hidden=quick&&!i;b.firstChild.textContent=quick?i:i+1;b.lastChild.textContent=['Players',quick?'Time':'Mode','Category'][i]})
  stepnav.querySelectorAll('button').forEach((b,i)=>{b.disabled=i>n;b.setAttribute('aria-current',String(i===n));b.onclick=()=>stageSetup(i)})
  $('#setup section').hidden=n!==0
  $('.lineup').hidden=n!==0
@@ -11022,7 +11287,7 @@ function stageSetup(n){
  $('#lobby .tabs').hidden=n!==0
  $('#lobby h2').hidden=n!==0
  categoryBox.hidden=n===0
- $('#variants').hidden=n!==1
+ $('#variants').hidden=n!==1||quick
  for(const x of ['.choose','.cats','#catDesc'])$(x).hidden=n!==2
  $('#listenerNote').hidden=n!==2||mode===1||randomCategory||category!==6
  action.hidden=!joinOnly&&n!==2
@@ -11030,7 +11295,7 @@ function stageSetup(n){
  forward.textContent=n===0?'Choose mode →':'Choose category →'
  summary.hidden=true
  summary.textContent=modes[mode][0]+' · '+(local?'Same screen':'Online')
- $('#back').textContent=n?'← Back':'← Home'
+ $('#back').textContent=n>(quick?1:0)?'← Back':'← Home'
  $('#hint').textContent=''
  if(!local)net('')
  window.scrollTo(0,0);queueMicrotask(syncBack58)
@@ -11043,7 +11308,7 @@ forward.onclick=()=>{
  }
  stageSetup(step+1)
 }
-$('#back').onclick=()=>{if(step&&($('#waiting').hidden||localSetup()))stageSetup(step-1);else home()}
+$('#back').onclick=()=>{if(step>(mode===12?1:0)&&($('#waiting').hidden||localSetup()))stageSetup(step-1);else home()}
 
 $('#host').onclick=()=>lobby(true)
 $('#join').onclick=()=>lobby(false)
@@ -11249,7 +11514,7 @@ function saveFace(i,j){
 function useProfile20(p,v){
  if(profile)leave55()
  visible55=true
- $('#inviteAlert55').hidden=true
+ $('#inviteAlert55').hidden=true;heardInvites59.clear()
  document.body.style.removeProperty('--gift53')
  if(profile?.club)giftCache53.delete(profile.club)
  profile=p;vault20=v;if(p&&!p.club){p.club=newClub();persist20()}$('#roomAccount').hidden=!!p
@@ -11388,8 +11653,9 @@ function home20(){
  updateClub()
  const d=todayIndex(),stats=profile?.daily||guestDaily
  const account=$('#account20')
- account.innerHTML=iconFace(profile?.face??picks[0])+'<span></span>'
- account.querySelector('span').textContent=profile?.club?.handle||profile?.name||'Profile'
+ account.innerHTML=iconFace(profile?.face??picks[0])+'<span class="me59"><b></b><span class="title59" data-seat59="me"></span></span>'
+ paintTitles59();if(signed55())syncTitles53()
+ account.querySelector('b').textContent=profile?.club?.handle||profile?.name||'Profile'
  $('#today20').textContent=stats.day===d&&stats.done?'Solved · '+stats.streak+' day streak':'Six links, three decoys'
 }
 function openDaily20(){
@@ -11471,6 +11737,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDail
 window.addEventListener('pageshow',updateDailyClock)
 $('#daily20').onclick=openDaily20
 home20()
+new MutationObserver(paintWall59).observe($('#game'),{attributes:true,attributeFilter:['hidden']})
 // Back on the mouse, browser or phone goes through the browser's history. Every setup step, screen and pop-up
 // gets a place there, so Back undoes one thing at a time and only leaves the site from the main screen.
 // Browsers skip places that a page adds without a click or key press. So rooms and matches start with a few to spare,
@@ -11479,7 +11746,7 @@ let place58=history.state?.place58||0,moving58=0,touched58=false
 function depth58(){
  // A match is one screen, so pop-ups during play never touch the history.
  if(!$('#game').hidden)return 5
- const screen=inRoom25()?($('#lobby').hidden?3:4):$('#welcome').hidden?1+($('#waiting').hidden||localSetup()?step:0):0
+ const screen=inRoom25()?($('#lobby').hidden?3:4):$('#welcome').hidden?1+($('#waiting').hidden||localSetup()?step-(mode===12?1:0):0):0
  return screen+(modal.open?1+behind58.length:0)
 }
 function syncBack58(){
