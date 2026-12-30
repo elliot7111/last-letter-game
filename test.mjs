@@ -417,6 +417,18 @@ test('Song aliases share identities, respect prior credits and support artist-qu
   assert.equal(songChoice42(key,artist).id,songChoice42(alias,artist).id)
  }
  assert.equal(vaultDefaults42.get('THECURSE').credit,'Travis Scott')
+ assert.equal(vaultDefaults42.get('NEWBODY').artist,'Kanye West')
+ assert.equal(songInput42('New Body by Lil Uzi Vert').artist,'Lil Uzi Vert')
+ assert.equal(songInput42('Shroom Clouds by ASAP Rocky').id,songInput42('Mushroom Clouds by A$AP Rocky').id)
+ for(const [title,artist] of [
+  ['Super Max','Drake'],['Mogul Mode','Future'],['Fantasize','Ariana Grande'],
+  ['Heavenly Creatures','The Weeknd'],['Queen of Disaster','Lana Del Rey'],
+  ['Chicago 1945','Michael Jackson'],['Dark Blue Tennessee','Taylor Swift']
+ ]){
+  const song=songInput42(title+' by '+artist)
+  assert.equal(song.artist,artist)
+  assert.equal(song.unreleased,true)
+ }
  for(const title of ['Benji','Compromise','Personality Disorder','My Way Home Pt 2','911','Bad Boy']){
   assert.ok(songInput42(title+' by Juice WRLD'),title)
  }
