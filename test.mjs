@@ -298,3 +298,60 @@ test('Monthly passes grant only earned tiers and never settle twice',()=>{
  assert.equal(api.claim(active),1)
  assert.equal(active.coins,50)
 })
+test('Playlist awards one point per opponent outlasted, preserving ties across games',()=>{
+ const score=new Function(partySection('function score39(', 'function nextPlaylist39(')+'return score39')()
+ const p={order:[0,1,2,3],points:[0,0,0,0]}
+ score(p,[1,3,2,0])
+ assert.deepEqual(p.points,[0,3,1,2])
+ score(p,[0,2,3,1])
+ assert.deepEqual(p.points,[3,3,3,3])
+ score(p,[3,0,1,2])
+ assert.deepEqual(p.points,[5,4,3,6])
+ assert.deepEqual(p.order,[3,0,1,2])
+})
+test('Survival keeps the team together and speeds up as milestones are reached',()=>{
+ const testRun=new Function(`
+ let lives=[{hp:3},{hp:3},{hp:3}],turn=0,eventText='',ended=false
+ const players=['A','B','C'],clearClock=()=>{},expireEffect=()=>{},beginTurn=()=>{},advanceSeat=()=>turn+1,coopEnd39=()=>{ended=true}
+ ${partySection('function coopLoss39(', 'let party33=')}
+ return {lives,loss:()=>coopLoss39(turn,true,'Timeout'),over:()=>ended,time:coopSeconds39}`)()
+ assert.deepEqual([0,25,26,50,75,99].map(testRun.time),[40,40,20,15,10,10])
+ testRun.loss();testRun.loss()
+ assert.equal(testRun.over(),false)
+ assert.ok(testRun.lives.every(l=>l.hp===1))
+ testRun.loss()
+ assert.equal(testRun.over(),true)
+})
+test('Featured deals rotate daily and stale prices cannot charge players',()=>{
+ const api=new Function(`
+ let day=1000
+ const todayIndex=()=>day
+ ${partySection('const effectsList39=', 'function rarityTag39(')}
+ ${partySection('function offerList39(', 'function buyEffect39(')}
+ ${partySection('const shop32=', 'function shopFace32(')}
+ return {deals:offerList39,buy:buy32,price:price39,tomorrow:()=>day++}`)()
+ const d=api.deals(1000)
+ assert.equal(new Set(d.map(x=>x.name)).size,3)
+ assert.notDeepEqual(d,api.deals(1001))
+ const x=d.find(x=>x.k<9)
+ const price=api.price(x.name,x.price),s={coins:500}
+ assert.equal(price,Math.floor(x.price*.75))
+ assert(api.buy(s,x.k,x.j,price))
+ assert.equal(s.coins,500-price)
+ assert.equal(api.buy(s,x.k,x.j,price),false)
+ api.tomorrow()
+ assert.equal(api.buy({coins:500},x.k,x.j,price),false)
+})
+test('Complete seasonal sets unlock exactly one collector title, including past sets',()=>{
+ const api=new Function(`
+ ${partySection('const themes38=', 'function pay38(')}
+ const titles24=['',...themes38.map(t=>t.name+' collector')],owns32=(s,name)=>s.collection.includes(name)
+ ${partySection('function completeSets39(', 'function collections39(')}
+ return {complete:completeSets39,items:Object.values(themes38[0].gifts)}`)()
+ const s={coins:0,collection:api.items.slice(0,5),owned:[]}
+ api.complete(s);assert.deepEqual(s.owned,[])
+ s.collection.push(api.items[5])
+ api.complete(s);api.complete(s)
+ assert.deepEqual(s.owned,[1])
+ assert.equal(s.coins,0)
+})
