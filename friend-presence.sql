@@ -4,6 +4,7 @@ create table last_letter.presence (
  tab text not null check (tab ~ '^[0-9a-f]{32}$'),
  expires timestamptz not null,
  playing boolean not null,
+ closed boolean not null default false,
  channel text check (channel ~ '^[0-9a-f]{32}$'),
  watch_for text,
  watch_pass uuid,
@@ -27,7 +28,11 @@ begin
   or not exists(select 1 from last_letter.players p where p.player_id=actor and p.credential=sha256(convert_to(ticket,'UTF8')))
  then return jsonb_build_object('error','Sign in with your registered profile.'); end if;
  if action='leave' then
-  delete from last_letter.presence where player=actor and tab=tab_id;
+  -- Keep a short marker so a delayed heartbeat cannot reopen a closed tab.
+  insert into last_letter.presence(player,tab,expires,playing,closed)
+   values(actor,tab_id,now()+interval '15 seconds',false,true)
+   on conflict(player,tab) do update set expires=excluded.expires,closed=true,
+    playing=false,channel=null,watch_for=null,watch_pass=null,watch_until=null;
   return '{}'::jsonb;
  elsif action='watch' then
   select p.channel into route from last_letter.presence p
@@ -38,7 +43,7 @@ begin
   if route is null then return jsonb_build_object('error','That game is no longer available.'); end if;
   proof:=gen_random_uuid();
   update last_letter.presence set watch_for=route,watch_pass=proof,watch_until=now()+interval '30 seconds'
-   where player=actor and tab=tab_id and expires>now();
+   where player=actor and tab=tab_id and not closed and expires>now();
   if not found then return jsonb_build_object('error','Refresh Friends and try again.'); end if;
   return jsonb_build_object('channel',route,'pass',proof);
  elsif action='verify' then
@@ -55,8 +60,9 @@ begin
   if action='playing' and arg<>'' and arg !~ '^[0-9a-f]{32}$' then return jsonb_build_object('error','Invalid channel.'); end if;
   delete from last_letter.presence where expires<=now();
   insert into last_letter.presence(player,tab,expires,playing,channel)
-   values(actor,tab_id,now()+interval '65 seconds',action='playing',case when action='playing' then nullif(arg,'') end)
-   on conflict(player,tab) do update set expires=excluded.expires,playing=excluded.playing,channel=excluded.channel;
+   values(actor,tab_id,now()+interval '15 seconds',action='playing',case when action='playing' then nullif(arg,'') end)
+   on conflict(player,tab) do update set expires=excluded.expires,playing=excluded.playing,channel=excluded.channel
+   where not presence.closed;
  else return jsonb_build_object('error','Unknown action.');
  end if;
  select coalesce(jsonb_object_agg(x.id,jsonb_build_object('state',x.state,'watch',x.watch)), '{}')
@@ -65,7 +71,7 @@ begin
    case when bool_or(p.playing) then 'playing' when count(p.player)>0 then 'online' else 'offline' end as state,
    bool_or(p.channel is not null) as watch
   from last_letter.friends f left join last_letter.presence p
-   on p.player=case when f.sender=actor then f.recipient else f.sender end and p.expires>now()
+   on p.player=case when f.sender=actor then f.recipient else f.sender end and not p.closed and p.expires>now()
   where f.accepted and actor in(f.sender,f.recipient)
   group by 1
  ) x;

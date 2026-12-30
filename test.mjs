@@ -250,6 +250,33 @@ function partySection(from,to){
  assert.ok(start>=0&&end>start)
  return partySource.slice(start,end)
 }
+test('Leaving retires the tab before cleanup and only signs off once',()=>{
+ const run=new Function(`
+ let visible55=true,epoch55=1,friends55={},activity55='online',tab55='old'
+ const events=[],signed55=()=>({}),token24=()=>'fresh'
+ const rpc55=async(s,action)=>events.push([action,tab55])
+ const stopWatching55=()=>events.push(['cleanup',tab55]),closeStudio55=()=>{}
+ ${partySection('function leave55(', 'function pulse55(')}
+ leave55();leave55()
+ return events
+ `)
+ assert.deepEqual(run(),[['leave','old'],['cleanup','fresh']])
+})
+test('Friends refreshes quickly without overlapping presence requests',()=>{
+ const poll=new Function('now','list','pendingPulse55',`
+ const visible55=true,signed55=()=>true,document={hidden:false},$=()=>list,
+ performance={now:()=>now},lastPulse55=0
+ let sent=false
+ const pulse55=force=>sent=force
+ ${partySection('function pollPresence55(', 'setInterval(pollPresence55')}
+ pollPresence55()
+ return sent
+ `)
+ assert.equal(poll(3000,true,0),true)
+ assert.equal(poll(3000,false,0),false)
+ assert.equal(poll(6000,false,0),true)
+ assert.equal(poll(6000,true,1),false)
+})
 test('Spectator boards omit private fields and hide the chain during Lights Out',()=>{
  const snapshot=new Function('spin',`
  const modes=[['Classic']],mode=0,categories=['Songs'],category=0,turn=0,ended=false,review=null,deadline=0,requiredLetter='R',opening=false,wheelPending=false,

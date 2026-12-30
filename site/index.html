@@ -7873,7 +7873,8 @@ function applyHandle26(){
  field.readOnly=!!profile?.club?.handle
  if(field.readOnly)field.value=profile.club.handle
 }
-const tab55=token24(),sent55=new Map()
+const sent55=new Map()
+let tab55=token24(),pendingPulse55=0,lastPulse55=-Infinity
 let friends55=null,epoch55=0,activity55='',studio55=null,watching55=null,visible55=true
 const playing55=()=>matchActive&&!ended
 const signed55=()=>profile?.club?.handle&&profile.club.ticket?profile.club:null
@@ -7889,10 +7890,12 @@ async function rpc55(s,action,arg=''){
  return result
 }
 function leave55(){
+ if(!visible55)return
  visible55=false;epoch55++;friends55=null;activity55=''
- stopWatching55();closeStudio55()
  const s=signed55()
  if(s)rpc55(s,'leave').catch(()=>{})
+ tab55=token24()
+ stopWatching55();closeStudio55()
 }
 function pulse55(force=false){
  const s=signed55()
@@ -7905,6 +7908,7 @@ function pulse55(force=false){
  if(!force&&activity55===key)return
  activity55=key
  const seq=++epoch55
+ pendingPulse55=seq;lastPulse55=performance.now()
  rpc55(s,action,channel).then(({people,inbox})=>{
   if(s!==signed55()||seq!==epoch55)return
   friends55=people
@@ -7917,8 +7921,15 @@ function pulse55(force=false){
   alert.hidden=!pending.length||live||matchActive
   if(!alert.hidden)alert.textContent='✉ '+pending[0].name+' invited you · View'
  }).catch(()=>{if(seq===epoch55){friends55=null;refresh55()}})
+ .finally(()=>{if(pendingPulse55===seq)pendingPulse55=0})
 }
-setInterval(()=>{if(!document.hidden||playing55())pulse55(true)},20000)
+function pollPresence55(){
+ if(!visible55||!signed55()||pendingPulse55||document.hidden&&!playing55())return
+ const interval=$('[data-friend55]')?3000:6000
+ if(performance.now()-lastPulse55>=interval)pulse55(true)
+}
+setInterval(pollPresence55,500)
+window.addEventListener('online',()=>pulse55(true))
 window.addEventListener('pagehide',leave55)
 window.addEventListener('pageshow',()=>{visible55=true;pulse55(true)})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse55(true)})
