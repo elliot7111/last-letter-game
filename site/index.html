@@ -8604,7 +8604,7 @@ function oneAnswerEdit(a,b){
  return a.slice(i+1)===b.slice(i+1)||
   (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
 }
-function answerKey(key,names){
+function answerKey(key,names,isSong=false){
  if(names.has(key)||key.length<5||!/\p{L}/u.test(key))return key
  const numbers=key.replace(/[^\p{N}]/gu,'')
  let match,identity
@@ -8618,7 +8618,15 @@ function answerKey(key,names){
   if(!match||candidate===id)match=candidate
   identity=id
  }
- return match||key
+ // Check after resolving ambiguity so a rejected edit can't promote another guess.
+ if(!match||key[0]!==match[0])return key
+ if(isSong){
+  if(key.at(-1)!==match.at(-1))return key
+  // Short titles often differ by a single letter. Allow swaps, not substitutions.
+  if(match.length<=7&&key.length===match.length&&
+     [...key].sort().join('')!==[...match].sort().join(''))return key
+ }
+ return match
 }
 $('form').onsubmit=async e=>{
 e.preventDefault()
@@ -8630,7 +8638,7 @@ function error(msg){if(suddenLoss())return;$('#notice').textContent=msg;field.se
 if(!name)return
 const selected42=category===5?songInput42(name):undefined
 if(selected42){name=selected42.label;key=lookup(name)}
-const corrected=answerKey(key,database)
+const corrected=answerKey(key,database,category===5)
 if(corrected!==key||spellings.get(key)?.includes('$')){
  name=spellings.get(corrected)
  key=lookup(name)
