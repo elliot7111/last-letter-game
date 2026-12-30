@@ -391,7 +391,6 @@ body[data-scene]{background-attachment:fixed}
 :is(body,.sample32)[data-scene="sunset"]{background-image:linear-gradient(transparent 62%,#211635 62.5%),radial-gradient(circle at 50% 68%,#ffb566 0 23%,transparent 23.5%),linear-gradient(#422079,#fe5983 65%)}
 :is(body,.sample32)[data-scene="lagoon"]{background-image:repeating-radial-gradient(ellipse at 90% 125%,transparent 0 14px,#54f8dd44 15px 16px,transparent 17px 26px),linear-gradient(125deg,#0d193c,#007e87)}
 :is(body,.sample32)[data-scene="prism"]{background-image:repeating-conic-gradient(from 25deg at 20% 85%,#ff71cc47 0 8deg,transparent 9deg 20deg,#6affeb33 21deg 29deg),linear-gradient(135deg,#7324bb,#28124d 55%,#164e81)}
-:is(body,.sample32)[data-scene="eclipse"]{background-image:radial-gradient(circle at 67% 46%,#120c2b 0 22%,#fff5b4 22.5%,#ffb64b 23%,#eb672d88 26%,transparent 39%),radial-gradient(ellipse at 60% 70%,#752449,#100e25 72%)}
 :is(body,.sample32)[data-scene="photo"]{background-image:var(--picture50,linear-gradient(135deg,#3b2883,#c478b5))}
 body[data-scene]::before{content:"";position:fixed;inset:0;background:var(--base);opacity:.62;z-index:-1;pointer-events:none}
 body[data-scene]{isolation:isolate}
@@ -989,8 +988,47 @@ dialog:has(#shop32) #question{margin:0 0 10px}
 #shop32 .Rare{background:#89deff}
 #shop32 .Epic{background:#cea6ff}
 #shop32 .Legendary{background:#ffcb54}
-#shop32 .Celestial{background:linear-gradient(115deg,#74faff,#bcbdff 65%,#f1deff);color:#17133b;box-shadow:0 0 9px #67edff70}
-#shop32 .Celestial::before{content:"✦ ";color:#473197}
+/* Celestial cosmetics */
+#shop32 .Celestial{background:linear-gradient(110deg,#71f8ff,#c2baff 30%,#ffcffa 40%,#fff 48%,#b4ceff 55%,#71f8ff 75%) 0 50% / 300% 100%;color:#17133b;box-shadow:0 0 10px #67edff70}
+#shop32 .Celestial::before{content:"✦";display:inline-block;margin-right:4px;color:#473197}
+#shop32 :is(article,.stat24):has(.Celestial){border-color:#9cbeff;box-shadow:inset 0 0 16px #855dfb42,0 0 7px #65eaff36}
+#shop32 .stat24 .Celestial{margin:4px 0 0}
+#shop32 .stat24:has(.Celestial) strong,.tag24 .celestial52{
+ background:linear-gradient(100deg,#74faff,#edc6ff,#fff,#a5baff,#74faff) 0 50% / 200% auto;
+ background-clip:text;color:transparent;font-weight:900
+}
+body:not(.dark) .tag24 .celestial52{background-image:linear-gradient(100deg,#004e8c,#7421a9,#085287,#91417f,#004e8c)}
+.tag24 .celestial52::before{content:"✦ "}
+.sample32:has(.sky52){position:relative;overflow:hidden}
+.sky52{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
+body>.sky52{position:fixed;z-index:-1}
+.sky52::before,.sky52::after{content:"";position:absolute;inset:-36px;background:
+ radial-gradient(1.5px circle at 19% 23%,#fff,transparent),
+ radial-gradient(1px circle at 74% 40%,#b1fdff,transparent),
+ radial-gradient(2px circle at 51% 85%,#fce5ff,transparent);
+ background-size:104px 117px,81px 79px,159px 147px;opacity:.73}
+.sky52::after{transform:rotate(180deg);opacity:.36}
+body>.sky52::before,body>.sky52::after{background-size:190px 195px,134px 127px,225px 209px}
+.sky52 i{position:absolute;left:var(--x);top:var(--y);width:clamp(5px,5cqmin,13px);aspect-ratio:1;background:#e6fcff;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 36%);opacity:.75}
+:is(body,.sample32)[data-scene="eclipse"]{background-image:radial-gradient(ellipse at 63% 50%,#9c462c,#4e2046 42%,#110f29 78%)}
+.sky52 b{position:absolute;left:67%;top:46%;width:60cqmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(#ff9942,#fff7be,#ff922f,#ff7139,#fff4a9,#ff9942);box-shadow:0 0 4cqmin #ffbc58,0 0 12cqmin #ff7036ad}
+.sky52 b::before{content:"";position:absolute;inset:1.6%;border-radius:50%;background:#130e29;box-shadow:inset 0 0 5cqmin #633049}
+.sky52 b::after{content:"";position:absolute;top:-3%;left:46%;width:8%;aspect-ratio:1;border-radius:50%;background:#fffcea;box-shadow:0 0 2cqmin 1cqmin #ffeda4,0 0 6cqmin 2cqmin #ff8e31}
+body>.sky52 b{opacity:.68}
+body:not(.dark)>.sky52{opacity:.42}
+@media(prefers-reduced-motion:no-preference){
+ #shop32 .Celestial{animation:glint52 4s ease-in-out infinite alternate}
+ #shop32 .Celestial::before{animation:orbit52 6s linear infinite}
+ #shop32 .stat24:has(.Celestial) strong,.tag24 .celestial52{animation:glint52 3s ease-in-out infinite alternate}
+ .sky52::before{animation:float52 12s ease-in-out infinite alternate}
+ .sky52::after{animation:float52 9s -5s ease-in-out infinite alternate-reverse}
+ .sky52 i{animation:wink52 4s var(--delay) ease-in-out infinite}
+ .sky52 b{animation:orbit52 18s linear infinite}
+}
+@keyframes glint52{to{background-position:100% 50%}}
+@keyframes orbit52{to{transform:rotate(360deg)}}
+@keyframes float52{from{translate:-10px 24px;opacity:.3}to{translate:13px -28px;opacity:.9}}
+@keyframes wink52{0%,100%{opacity:.1;transform:scale(.45)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
 #shop32 .Mythic{background:linear-gradient(115deg,#ff89b9,#f7acff,#86e8ff)}
 #shop32 .goods32 article button.preview39{display:grid;grid-template:1fr auto / minmax(0,1fr);justify-items:center;position:relative;overflow:hidden;isolation:isolate;margin:0;padding:0;width:100%;height:clamp(150px,23dvh,196px);border:2px solid #7361b0;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#6553ad,#221b48 78%);color:white;box-shadow:none;transform:none}
 #shop32 button.preview39:hover,#shop32 button.preview39:focus-visible{border-color:var(--lime)}
@@ -7190,6 +7228,7 @@ function photoStudio50(s,index,personal){
  const [name,price]=shop32[0][1][index],owned=owns32(s,name)
  ask(name,'<div id="studio50"><div class="sample32" data-scene="photo"></div><p>Choose a JPG, PNG or WebP up to 20 MB. Your picture stays in this browser. Change it anytime for free.</p><input aria-label="Choose background photo" type="file" accept="image/jpeg,image/png,image/webp"><p role="status"></p></div>',owned?'Use photo':'Buy & equip · '+price,()=>{})
  const box=$('#studio50'),input=box.querySelector('input'),sample=box.firstChild,msg=box.lastChild,save=$('#yes')
+ sky52(sample,'photo')
  let fileBlob,previewURL
  const active=()=>box.isConnected&&modal.open&&s===club()
  const back=()=>openShop32(0,personal)
@@ -7237,8 +7276,29 @@ function photoStudio50(s,index,personal){
  const removeButton=owned&&pictures50.get(s)?.url?button33(box,'Remove saved photo',()=>finish(true)):null
  save.onclick=()=>finish(false)
 }
+function sky52(node,scene){
+ const old=node.querySelector(':scope > .sky52')
+ if(old?.dataset.sky===scene)return
+ old?.remove()
+ if(scene!=='photo'&&scene!=='eclipse')return
+ const layer=document.createElement('span')
+ layer.className='sky52'
+ layer.dataset.sky=scene
+ layer.setAttribute('aria-hidden','true')
+ if(scene==='eclipse')layer.append(document.createElement('b'))
+ const count=node===document.body?22:7
+ for(let i=0;i<count;i++){
+  const star=document.createElement('i')
+  star.style.setProperty('--x',(8+i*37%87)+'%')
+  star.style.setProperty('--y',(12+i*53%81)+'%')
+  star.style.setProperty('--delay',(-i*.73)+'s')
+  layer.append(star)
+ }
+ node.append(layer)
+}
 function wall38(node,index){
  const wall=shop32[0][1][index],scene=wall?.[2]
+ sky52(node,scene)
  node.style.removeProperty('--picture50')
  delete node.dataset.scene
  if(scene){
@@ -7993,7 +8053,7 @@ function tag24(i){
  const c=roster24[i]
  if(!c)return ''
  const {rank,lvl,frame}=safeXP32(c)
- const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],titles24[c.title],c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
+ const text=[ranks29[rank]+' · '+(lvl>100?'P'+(lvl-100):'Lv '+lvl),frames32[frame][2],rarity39(prices24[c.title])==='Celestial'?'<span class="celestial52">'+titles24[c.title]+'</span>':titles24[c.title],c.run?'<i>🔥</i> '+c.run:''].filter(Boolean).join(' · ')
  return text?'<span class="tag24">'+text+'</span>':''
 }
 const requests24=new Set(),sent24=new Set()
@@ -9923,16 +9983,22 @@ function openShop32(group=0,personal=false){
   titles24.slice(1).forEach((title,i)=>{
    const n=i+1,cost=prices24[n],owned=s.owned.includes(n)
    if(personal&&!owned||!personal&&!cost)return
-   if(!personal&&owned){line24(goods,title,'Owned');return}
+   const celestial=rarity39(cost)==='Celestial'
+   if(!personal&&owned){
+    const row=line24(goods,title,'Owned')
+    if(celestial)rarityTag39(row.firstChild,cost)
+    return
+   }
    const action=s.title===n?'Remove':owned?'Equip':cost?'Buy · '+cost:'Locked'
-   const detail=rarity39(cost,!cost&&n>=18)+' · '+(owned?'Owned':'🪙 '+cost)
-   line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
+   const detail=(celestial?'':rarity39(cost,!cost&&n>=18)+' · ')+(owned?'Owned':'🪙 '+cost)
+   const row=line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
     if(!owned){
      if(s.owned.includes(n)||s.coins<cost)return
      s.coins-=cost;s.owned.push(n);persist20();openShop32(4);return
     }
     s.title=s.title===n?0:n;persist20();openShop32(4,personal)
    }:null)
+   if(celestial)rarityTag39(row.firstChild,cost)
   })
   return
  }
