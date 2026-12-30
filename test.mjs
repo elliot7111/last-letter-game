@@ -364,15 +364,23 @@ test('Featured deals rotate daily and stale prices cannot charge players',()=>{
  ${partySection('function offerList39(', 'function buyEffect39(')}
  ${partySection('const shop32=', 'function shopFace32(')}
  ${partySection("shop32[0][1].push(['My photo'", 'let faces=')}
- return {deals:offerList39,buy:buy32,price:price39,tomorrow:()=>++day,photo:shop32[0][1].findIndex(x=>x[2]==='photo')}`)()
- const wallet={coins:999}
- assert.equal(api.buy(wallet,0,api.photo,1000),false)
- wallet.coins=1200
- assert.equal(api.buy(wallet,0,api.photo,750),false)
- assert.equal(api.buy(wallet,0,api.photo,1000),true)
- assert.equal(api.buy(wallet,0,api.photo,1000),false)
- assert.equal(wallet.coins,200)
- for(let i=1000;i<1100;i++)assert.equal(api.price('My photo',1000,i),1000)
+ return {deals:offerList39,buy:buy32,price:price39,tomorrow:()=>++day,rarity:rarity39,walls:shop32[0][1]}`)()
+ assert.equal(api.rarity(999),'Legendary')
+ assert.equal(api.rarity(1000),'Celestial')
+ assert.equal(api.rarity(5000),'Celestial')
+ assert.equal(api.rarity(0,true),'Mythic')
+ const photo=api.walls.findIndex(x=>x[2]==='photo')
+ assert.equal(api.walls[photo][1],3000)
+ assert.ok(api.walls.every(([,cost],i)=>i===photo||cost<3000))
+ const wallet={coins:2999}
+ assert.equal(api.buy(wallet,0,photo,3000),false)
+ wallet.coins=3200
+ assert.equal(api.buy(wallet,0,photo,1000),false)
+ assert.equal(api.buy(wallet,0,photo,3000),true)
+ wallet.coins+=3000
+ assert.equal(api.buy(wallet,0,photo,3000),false)
+ assert.equal(wallet.coins,3200)
+ for(let i=1000;i<1100;i++)assert.equal(api.price('My photo',3000,i),3000)
  let d=api.deals(1000)
  assert.equal(new Set(d.map(x=>x.name)).size,3)
  assert.notDeepEqual(d,api.deals(1001))

@@ -989,6 +989,8 @@ dialog:has(#shop32) #question{margin:0 0 10px}
 #shop32 .Rare{background:#89deff}
 #shop32 .Epic{background:#cea6ff}
 #shop32 .Legendary{background:#ffcb54}
+#shop32 .Celestial{background:linear-gradient(115deg,#74faff,#bcbdff 65%,#f1deff);color:#17133b;box-shadow:0 0 9px #67edff70}
+#shop32 .Celestial::before{content:"✦ ";color:#473197}
 #shop32 .Mythic{background:linear-gradient(115deg,#ff89b9,#f7acff,#86e8ff)}
 #shop32 .goods32 article button.preview39{display:grid;grid-template:1fr auto / minmax(0,1fr);justify-items:center;position:relative;overflow:hidden;isolation:isolate;margin:0;padding:0;width:100%;height:clamp(150px,23dvh,196px);border:2px solid #7361b0;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#6553ad,#221b48 78%);color:white;box-shadow:none;transform:none}
 #shop32 button.preview39:hover,#shop32 button.preview39:focus-visible{border-color:var(--lime)}
@@ -9631,7 +9633,7 @@ const effectsList39=[
  [['Confetti',0,'🎉'],['Starburst',80,'✨'],['Royal landing',160,'👑'],['Thunderstrike',120,'⚡'],['Team Spirit',0,'💞'],['Weekend fireworks',200,'🎆'],['Diamond rain',1800,'💎']],
  [['Fade',0,'💨'],['Deep freeze',70,'❄️'],['Pixel burst',100,'🟪'],['Vortex',140,'🌀'],['Ghost exit',90,'👻'],['Supernova',1200,'💥']]
 ]
-const rarity39=(price,season=false)=>season?'Mythic':price>=150?'Legendary':price>=90?'Epic':price>=40?'Rare':'Common'
+const rarity39=(price,season=false)=>price>=1000?'Celestial':season?'Mythic':price>=150?'Legendary':price>=90?'Epic':price>=40?'Rare':'Common'
 function rarityTag39(el,price,season=false){
  const r=rarity39(price,season),tag=note33(el,r,'small')
  tag.className='rarity39 '+r
@@ -9998,7 +10000,7 @@ for(const t of themes38){
  shop32[0][1].push([t.wall,0])
 }
 // Append after seasonal rewards to keep existing saved background IDs stable.
-shop32[0][1].push(['My photo',1000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
+shop32[0][1].push(['My photo',3000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
 let faces=[0,1],picks=[0,1,0]
 try{const saved=JSON.parse(localStorage.getItem('lastLetter.mascots'));if(saved?.length===3&&saved.every(validFace))picks=saved}catch{}
 const refreshFaces=[]
