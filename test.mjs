@@ -399,7 +399,7 @@ test('Song aliases share identities, respect prior credits and support artist-qu
  const credits=k=>k==='CAKE'?['Melanie Martinez']:[]
  ${partySection('const vaultTitles42=', 'const sources=[')}
  includeSongs42()
- return {sharedSong42,database,songInput42,songChoice42,vaultDefaults42}
+ return {unreleasedSong46,sharedSong42,database,songInput42,songChoice42,vaultDefaults42}
  `)()
  const {database,songInput42,songChoice42,vaultDefaults42}=songs
  assert.equal(database.get('CAKE'),'CAKE')
@@ -423,6 +423,15 @@ test('Song aliases share identities, respect prior credits and support artist-qu
  assert.equal(songInput42('Upper Echelon by Travis Scott').credit,'Travis Scott, T.I.')
  assert.equal(songInput42('SDP Interlude by Travis Scott').id,songInput42('SDP Extended by Travis Scott').id)
  assert.equal(songInput42('Autograph by Juice WRLD').id,songInput42('On My Line by Juice WRLD').id)
+ for(const key of ['RIKERS','RENTAL','CHACHING']){
+  const song=songChoice42(key,'Juice WRLD')
+  assert.ok(songs.unreleasedSong46({cat:5,key,id:song.id,artist:song.credit}))
+  assert.equal(songs.unreleasedSong46({cat:5,key,id:key,artist:'Another artist'}),false)
+ }
+ assert.equal(songChoice42('LUCIDDREAMS','Juice WRLD').unreleased,false)
+ assert.equal(songChoice42('UPPERECHELON','Travis Scott').unreleased,false)
+ assert.equal(songChoice42('CAKE','Juice WRLD').unreleased,true)
+ assert.equal(songs.unreleasedSong46({cat:5,key:'CAKE',id:'CAKE',artist:'Melanie Martinez'}),false)
  assert.ok(database.has('RENTAL'))
  assert.equal(database.get('RENTAL'),database.get('CHACHING'))
 })
