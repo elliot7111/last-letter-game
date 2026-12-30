@@ -405,6 +405,12 @@ test('Song aliases share identities, respect prior credits and support artist-qu
   assert.equal(songChoice42(key,artist).id,songChoice42(alias,artist).id)
  }
  assert.equal(vaultDefaults42.get('THECURSE').credit,'Travis Scott')
+ for(const title of ['Benji','Compromise','Personality Disorder','My Way Home Pt 2','911','Bad Boy']){
+  assert.ok(songInput42(title+' by Juice WRLD'),title)
+ }
+ assert.equal(songInput42('Upper Echelon by Travis Scott').credit,'Travis Scott, T.I.')
+ assert.equal(songInput42('SDP Interlude by Travis Scott').id,songInput42('SDP Extended by Travis Scott').id)
+ assert.equal(songInput42('Autograph by Juice WRLD').id,songInput42('On My Line by Juice WRLD').id)
  assert.ok(database.has('RENTAL'))
  assert.equal(database.get('RENTAL'),database.get('CHACHING'))
 })
