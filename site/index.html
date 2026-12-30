@@ -4010,6 +4010,7 @@ function choose(i){
  linkTranslations(i)
 
  surnameAliases27(i)
+ if(i===6||i===7)linkArtistSpellings(database,spellings,lookup)
  $('#source').innerHTML=i?(sources[i]||sources[i-1])+' + selected entries':defaultSource
  if(i>=8)$('#source').innerHTML=['Animal names','<a href="https://www.geonames.org/">GeoNames</a> · selected city names (CC BY 4.0)','Brand names · <a href="https://simpleicons.org/">Simple Icons</a>','Game titles · <a href="https://www.kaggle.com/datasets/gregorut/videogamesales">Video Game Sales</a>'][i-8]
  if(i===1||i===2)$('#source').innerHTML+=' · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset">The Movies Dataset</a>'
@@ -7323,8 +7324,17 @@ $('#list').prepend(row)
 field.value=''
 showPictures();syncTurn();sendState()
 }
-// Compare normalized names without generating a list of possible answers.
-function oneFootballEdit(a,b){
+// Keep stage names and plain spellings tied to the same eligible artist.
+function linkArtistSpellings(names,labels,normalize){
+ for(const [key,label] of labels){
+  if(!label.includes('$'))continue
+  const plain=normalize(label.replaceAll('$','s')),id=names.get(key)
+  if(!plain||!id||names.has(plain)&&names.get(plain)!==id)continue
+  names.set(plain,id)
+  labels.set(plain,label)
+ }
+}
+function oneAnswerEdit(a,b){
  if(Math.abs(a.length-b.length)>1)return false
  if(a.length>b.length)[a,b]=[b,a]
  let i=0
@@ -7334,14 +7344,19 @@ function oneFootballEdit(a,b){
  return a.slice(i+1)===b.slice(i+1)||
   (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
 }
-function footballKey(key,names){
- if(names.has(key)||key.length<6||!/^\p{Lu}+$/u.test(key))return key
- let match
- for(const candidate of names.keys()){
-  if(candidate.length<6||!oneFootballEdit(key,candidate))continue
-  // Even a used player counts toward ambiguity. Never guess between two names.
-  if(match)return key
-  match=candidate
+function answerKey(key,names){
+ if(names.has(key)||key.length<5||!/\p{L}/u.test(key))return key
+ const numbers=key.replace(/[^\p{N}]/gu,'')
+ let match,identity
+ for(const [candidate,id] of names){
+  if(candidate.length<6||!oneAnswerEdit(key,candidate))continue
+  // Don't turn one numbered sequel, game or song into another.
+  if(candidate.replace(/[^\p{N}]/gu,'')!==numbers)continue
+  // Translations and aliases can point to the same answer. Used answers
+  // still count here so repeats can't force a different correction.
+  if(match&&identity!==id)return key
+  if(!match||candidate===id)match=candidate
+  identity=id
  }
  return match||key
 }
@@ -7353,12 +7368,10 @@ resetFeedback()
 let name=field.value.trim().replace(/\s+/g,' '),key=lookup(name),required=requiredLetter
 function error(msg){if(suddenLoss())return;$('#notice').textContent=msg;field.select()}
 if(!name)return
-if(category===0){
- const corrected=footballKey(key,database)
- if(corrected!==key){
-  key=corrected
-  name=spellings.get(key)
- }
+const corrected=answerKey(key,database)
+if(corrected!==key||spellings.get(key)?.includes('$')){
+ name=spellings.get(corrected)
+ key=lookup(name)
 }
 if(limited(name))return error(limited(name))
 if(!letters(name))return error('Include at least one letter.')

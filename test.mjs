@@ -45,12 +45,23 @@ test('Daily Links has a single six-tile solution for every day in a year',()=>{
     assert.deepEqual(solutions,[path])
   }
 })
-test('Football autocorrect accepts only a unique single edit',()=>{
+test('Autocorrect accepts a unique single edit across categories and preserves football checks',()=>{
   const html=readFileSync('site/index.html','utf8')
-  const code=html.slice(html.indexOf('function oneFootballEdit('),html.indexOf("$('form').onsubmit="))
-  const check=new Function(code+';return footballKey')()
+  const code=html.slice(html.indexOf('function linkArtistSpellings('),html.indexOf("$('form').onsubmit="))
+  const {check,link}=new Function(code+';return {check:answerKey,link:linkArtistSpellings}')()
   const original='OLEKSANDRZINCHENKO'
-  const names=new Set([original,'RONALDO','RIVALDO','MESSI','KANTE','HAALAND','HAALEND'])
+  const names=new Map([original,'RONALDO','RIVALDO','MESSI','KANTE','HAALAND','HAALEND','RIHANNA','ARGENTINA','FRANCE','HALFLIFE2','AAPROCKY','СТОКГОЛЬМ'].map(k=>[k,k]))
+  names.set('ARGENTYNA','ARGENTINA')
+  const labels=new Map([['AAPROCKY','A$AP Rocky']])
+  link(names,labels,s=>s.toUpperCase().replace(/[^A-Z]/g,''))
+  assert.equal(names.get('ASAPROCKY'),'AAPROCKY')
+  assert.equal(labels.get('ASAPROCKY'),'A$AP Rocky')
+  assert.equal(check('RIHANA',names),'RIHANNA')
+  assert.equal(check('ARGENTNA',names),'ARGENTINA')
+  assert.equal(check('FRNCE',names),'FRANCE')
+  assert.equal(check('СТОКГОЛМ',names),'СТОКГОЛЬМ')
+  assert.equal(check('HALFLIFE3',names),'HALFLIFE3')
+  assert.equal(check('HALFLIE2',names),'HALFLIFE2')
   for(const typo of ['OLEKSANDERZINCHENKO','OLEKSANDZINCHENKO','OLEKSANDRZINCHENKOX','OLEKSANDRZINCHENK','OLEKSANDRZINCHNEKO','OLEKSANDRZINCHENKA']){
     assert.equal(check(typo,names),original)
   }
