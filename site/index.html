@@ -1054,7 +1054,7 @@ dialog:has(#club24) #question{margin:0 0 12px}
 #party33:not([hidden]),#pot33:not([hidden]){padding:14px 18px;border:2px solid var(--edge);background:var(--panel);color:var(--type);border-radius:17px;margin:12px auto;font-size:15px;overflow-wrap:anywhere}
 #party33 summary,#club24 summary{cursor:pointer;font-weight:850}
 #party33 details>div{padding-top:6px}
-#party33 button,#pot33 button,.inv33 button,#emotes .quick33{color:var(--ink);background:var(--lime);border-radius:12px;padding:8px 13px;border:2px solid var(--edge);font-size:14px}
+#party33 button,#pot33 button,.inv33 button{color:var(--ink);background:var(--lime);border-radius:12px;padding:8px 13px;border:2px solid var(--edge);font-size:14px}
 .voteRow33,.inv33{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .inv33{margin:0 auto 10px;padding:5px;border-radius:16px;background:var(--panel)}
 .inv33 button{flex:1;background:var(--ui);color:var(--type)}
@@ -1066,8 +1066,8 @@ dialog:has(#club24) #question{margin:0 0 12px}
 .podium33 .avatar{width:50px;height:50px}
 .podium33 div:first-child .avatar{width:70px;height:70px}
 .podium33 b{max-width:100%;overflow-wrap:anywhere}
-#emotes{flex-wrap:wrap}
-#emotes .quick33{height:auto;width:auto;background:var(--panel);color:var(--type);font-size:13px;padding:7px 10px}
+#emotes{flex-wrap:wrap;row-gap:8px}
+#game #emotes button.quick33{flex:none;width:max-content;min-width:44px;white-space:nowrap;color:var(--type);font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;padding:0 12px}
 #teams .reaction.phrase33{font-size:14px;min-width:72px;width:auto;max-width:95%;height:auto;padding:7px;line-height:1.15;text-align:center;color:#191335}
 #members [role=button],#teams .portrait[role=button]{cursor:pointer}
 #modeGrid{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}
