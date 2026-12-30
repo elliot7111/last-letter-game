@@ -241,10 +241,10 @@ test('Wagers require current consent and settle once per match',()=>{
  assert.equal(settle('new',true),120)
 })
 test('Quests reset daily and on Mondays, pass progress lasts the season',()=>{
- const reset=new Function('s','day','season',`const seasonKey29=()=>season
- ${partySection('function questState33(', 'function quests33(')}
+ const reset=new Function('s','day','season',`const seasonKey29=()=>season===1?'2027-01':'2027-02',titles24=[]
+ ${partySection('const themes38=', 'function quests33(')}
  return questState33(s,day)`)
- const s={}
+ const s={coins:0,owned:[]}
  reset(s,2,1).xp=500
  s.day33.wins=2;s.week33.games=5
  assert.equal(reset(s,3,1).xp,500)
@@ -260,4 +260,41 @@ test('Pass countdown follows UTC month ends including leap years and December',(
  assert.equal(left(new Date('2027-12-30T21:44:00Z')),'Ends in 1d 2h 16m')
  assert.equal(left(new Date('2027-12-31T23:59:59Z')),'Ends in 0d 0h 1m')
  assert.equal(left(new Date('2028-01-01T00:00:00Z')),'Ends in 31d 0h 0m')
+})
+test('Monthly passes grant only earned tiers and never settle twice',()=>{
+ const api=new Function(`
+ ${partySection('const passGifts33=', 'function quests33(')}
+ let month
+ const seasonKey29=()=>month,titles24=['',...passTitles33,...themes38.map(t=>t.title)]
+ return {themes:themes38,settle:(s,m)=>{month=m;rollover38(s)},claim:s=>pay38(s,s.pass33)}
+ `)()
+ assert.equal(api.themes.length,12)
+ assert.equal(new Set(api.themes.flatMap(t=>Object.values(t.gifts))).size,72)
+ const s={coins:0,owned:[]}
+ api.settle(s,'2027-01')
+ s.pass33.xp=550
+ assert.equal(api.claim(s),5)
+ assert.equal(s.coins,40)
+ s.pass33.xp=1099
+ api.settle(s,'2027-03')
+ assert.equal(s.coins,80)
+ assert.equal(s.lastPass38.count,5)
+ assert.deepEqual(s.collection,[api.themes[0].gifts[5],api.themes[0].title])
+ assert.equal(s.owned.length,1)
+ assert.equal(s.pass33.xp,0)
+ api.settle(s,'2027-03')
+ assert.equal(s.coins,80)
+ s.pass33.xp=5000
+ api.settle(s,'2027-04')
+ assert.equal(s.coins,320)
+ assert.equal(s.collection.length,8)
+ const prior={coins:10,owned:[],pass33:{id:'2026-12',xp:1050,claimed:4}}
+ api.settle(prior,'2027-01')
+ assert.deepEqual(prior.collection,['Comet trail','Trailblazer'])
+ assert.equal(prior.coins,50)
+ const active={coins:40,owned:[],collection:['Comet trail'],pass33:{id:'2027-01',xp:600,claimed:5}}
+ api.settle(active,'2027-01')
+ assert.deepEqual(active.collection,['Comet trail',api.themes[0].gifts[5]])
+ assert.equal(api.claim(active),1)
+ assert.equal(active.coins,50)
 })

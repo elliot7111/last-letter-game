@@ -901,13 +901,55 @@ body #switch27 button[aria-pressed=true]{background:#bca6ff}
 .searchLine26 button{color:#181534;background:#a7f34a;border:2px solid var(--edge);border-radius:12px;padding:12px}
 #search26 small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin:6px 0}
 #search26 .stat24{margin:6px 0}
+#seasonOpen .badge38{width:34px;height:34px;margin:-5px 0}
+.sky35 h3{margin:5px 0 0;font-size:clamp(18px,4vw,25px);max-width:76%;line-height:1.15}
+#pass35 .sky35 strong{font-size:19px;margin:6px 0 10px}
+#track35 article.special35{background:radial-gradient(circle at 50% 33%,var(--deep38),#272049 78%);border-color:var(--season38)}
+#track35 article.special35.ready35{border-color:#a6f548}
+#track35 .emoji38,#track35 .wall38,#track35 .aura38{display:grid;place-items:center;width:75px;height:75px;font-size:42px}
+#track35 .wall38{border-radius:16px;background-color:#211b45;--tile38:44px}
+#track35 .aura38 .avatar{width:60px;height:60px;border-radius:50%;border:3px solid var(--season38)}
+#track35 .aura38 .avatar,.ring32[data-season38]>.avatar,.ring32[data-season38]>i,.portrait.ring32[data-season38],#account20[data-season38]{animation:halo38 1.65s ease-in-out infinite alternate}
+@keyframes halo38{from{filter:drop-shadow(0 0 2px var(--season38))}to{filter:drop-shadow(0 0 7px var(--season38)) brightness(1.13)}}
+@media(prefers-reduced-motion:reduce){#track35 .aura38 .avatar,.ring32[data-season38]>.avatar,.ring32[data-season38]>i,.portrait.ring32[data-season38],#account20[data-season38]{animation:none}}
+body[style*="--pattern38"],.sample32[style*="--pattern38"],#track35 .wall38{background-image:var(--pattern38);background-size:var(--tile38,100px) var(--tile38,100px),100% 100%}
+#pass35 [role=status]:not(:empty){font-size:14px;padding-top:10px}
+#shop32 .tabs24 button{white-space:normal;overflow-wrap:anywhere}
+#shop32 .profile38{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+#shop32 .profile38 button,#restore38{background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:14px}
+#shop32 #options22{max-height:29dvh;overflow:auto;padding:3px}
+#shop32 #options22 button{overflow-wrap:anywhere}
+#shop32 #stage22 .avatar{width:clamp(72px,14vh,130px)}
+#shop32 #closet{min-width:0}
+#shop32 #closet #options22 button{font-size:clamp(11px,3vw,13px)}
+#shop32 #closet #stage22{padding:10px}
+body dialog:has(#shop32){width:min(94vw,540px);max-width:94vw;padding:16px;text-align:center}
+dialog:has(#shop32) #question{margin:0 0 10px}
+#shop32 .tabs24{margin:8px auto}
+#shop32 .tabs24 button{padding:8px 1px}
+#shop32 .summary24{margin:0}
+#shop32 p:empty{display:none}
+@media(max-width:390px),(max-height:780px){
+ body dialog:has(#shop32){padding:12px}
+ #shop32 #stage22 .avatar{width:85px}
+ #shop32 .profile38{font-size:14px;overflow-wrap:anywhere}
+ #shop32 .profile38 button{font-size:13px;flex-shrink:0}
+ #shop32 #tabs22,#shop32 #options22,#shop32 #swatches22{margin:6px 0}
+ #shop32 #options22 .avatar{width:42px}
+ body dialog #pass35 .sky35{padding:10px}
+ #pass35 .sky35 strong{font-size:17px;margin:3px 0 7px}
+ #pass35 .sky35 [role=timer]{margin-top:7px}
+ body #pass35 .browse35{margin:8px 0 4px}
+ body #pass35 #track35 article{padding:8px 5px}
+ body #pass35 .bottom35{font-size:12px;margin-top:5px}
+}
 body dialog:has(#pass35){width:min(94vw,870px);max-width:94vw;padding:clamp(14px,3vw,26px);text-align:left}
 dialog:has(#pass35) #question{margin:0 50px 16px 0;font-size:26px}
 body dialog:has(#pass35) #yes{position:absolute;right:14px;top:14px;width:38px;height:38px;margin:0;padding:0;border-radius:12px;background:var(--panel);color:var(--type);box-shadow:none;border:2px solid var(--edge);font-size:0}
 dialog:has(#pass35) #yes::before,dialog:has(#pass35) #yes::after{content:'';position:absolute;inset:0;margin:auto;width:18px;height:4px;background:currentColor;border-radius:4px;transform:rotate(45deg)}
 dialog:has(#pass35) #yes::after{transform:rotate(-45deg)}
 #pass35{font-size:15px;font-weight:650;line-height:1.35;color:var(--type)}
-#pass35 .sky35{background:radial-gradient(circle at 90% 25%,#ac67fa,transparent 35%),linear-gradient(115deg,#231948,#5235a7);border:2px solid #16102e;color:white;border-radius:19px;padding:20px;position:relative;overflow:hidden}
+#pass35 .sky35{background:radial-gradient(circle at 92% 10%,var(--season38),transparent 30%),linear-gradient(120deg,#1b1740 15%,var(--deep38));border:2px solid #16102e;color:white;border-radius:19px;padding:20px;position:relative;overflow:hidden}
 .sky35>svg{position:absolute;width:100px;right:4%;top:1px;transform:rotate(12deg)}
 .sky35 strong{display:block;font-size:30px;margin:4px 0 12px}
 .sky35 small{color:#ffe28d;font-weight:850;font-size:13px;letter-spacing:1px;text-transform:uppercase}
@@ -920,7 +962,6 @@ dialog:has(#pass35) #yes::after{transform:rotate(-45deg)}
 #pass35 .browse35{margin:16px 0 10px;font-size:17px}
 #track35{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/5);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;scrollbar-width:thin;scrollbar-color:#987de4 transparent}
 #track35 article{scroll-snap-align:start;text-align:center;border:2px solid #16102e;border-radius:16px;background:linear-gradient(#42366e,#2c2552);color:white;display:flex;flex-direction:column;align-items:center;padding:11px 6px;gap:5px;font-size:14px}
-#track35 article.special35{background:radial-gradient(circle at 50% 34%,#af65fa,#5937a1 55%,#332257);border-color:#ffcf68}
 #track35 article.ready35{border-color:#a6f548;box-shadow:inset 0 0 0 2px #a6f548}
 #track35 article strong{margin-bottom:auto;line-height:1.15;font-size:16px}
 #track35 article small{color:#e1dbff;font-weight:700;font-size:12px}
@@ -1054,11 +1095,8 @@ dialog:has(#club24) #question{margin:0 0 12px}
 #party33:not([hidden]),#pot33:not([hidden]){padding:14px 18px;border:2px solid var(--edge);background:var(--panel);color:var(--type);border-radius:17px;margin:12px auto;font-size:15px;overflow-wrap:anywhere}
 #party33 summary,#club24 summary{cursor:pointer;font-weight:850}
 #party33 details>div{padding-top:6px}
-#party33 button,#pot33 button,.inv33 button{color:var(--ink);background:var(--lime);border-radius:12px;padding:8px 13px;border:2px solid var(--edge);font-size:14px}
-.voteRow33,.inv33{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.inv33{margin:0 auto 10px;padding:5px;border-radius:16px;background:var(--panel)}
-.inv33 button{flex:1;background:var(--ui);color:var(--type)}
-.inv33 button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#party33 button,#pot33 button{color:var(--ink);background:var(--lime);border-radius:12px;padding:8px 13px;border:2px solid var(--edge);font-size:14px}
+.voteRow33{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #party33 .podium33{display:flex;justify-content:center;align-items:end;gap:7px;min-height:145px}
 .podium33 div{border-radius:15px 15px 6px 6px;display:grid;justify-items:center;align-content:start;width:min(30%,160px);gap:4px;padding:10px 4px;min-height:108px;color:#1b1633;background:#d6d7ef;animation:rise33 .48s ease both}
 .podium33 div:first-child{min-height:145px;background:linear-gradient(150deg,#fff5a2,#ffbc42);animation-delay:.15s}
@@ -3517,7 +3555,7 @@ var qrcode = function() {
 
 <button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button>
 <div class="clubLinks34">
-<button id="seasonOpen"><span aria-hidden="true">🎟️</span>Season Pass <b>0 / 30</b></button>
+<button id="seasonOpen"><span aria-hidden="true"></span>Season Pass <b>0 / 30</b></button>
 <button id="clubOpen">Player</button>
 </div>
 <div class="foot20"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
@@ -4993,11 +5031,66 @@ const questList33=[
 ]
 const passGifts33={5:'Comet trail',10:'Trailblazer',15:'Prism pulse',20:'Stargazer',25:'Meteor shower',30:'Season champion'}
 const passTitles33=['Trailblazer','Stargazer','Season champion']
+// Month order also determines saved inventory IDs. Append new content without reordering.
+const themes38=[
+ ['Frozen Kingdom','❄️','#78ecff','#3052ab','Icebound','Glacier coat','Ice palace','Flurry','Frost halo',3],
+ ['Love & Chaos','💘','#ff99cb','#a82e74','Heartbreaker','Cupid jacket','Candy hearts','Cheri','Love pulse',5],
+ ['Cosmic Legends','🪐','#bfa1ff','#593bb2','Star Voyager','Flight suit','Deep space','Cosmo','Orbit flare',4],
+ ['Sakura Bloom','🌸','#ffb9cf','#9d497d','Petal Sage','Petal robe','Blossom grove','Hana','Bloom aura',5],
+ ['Neon Storm','⚡','#ddff54','#346586','Storm Rider','Volt jacket','Electric sky','Zappy','Thunder loop',0],
+ ['Tropical Paradise','🌴','#59ffbf','#007381','Island Royalty','Palm shirt','Lagoon','Coco','Sunset glow',0],
+ ['Solar Festival','☀️','#ffdc56','#ae4c22','Sun King','Sun cape','Golden hour','Sol','Solar crown',7],
+ ['Ocean Odyssey','🐚','#60dbff','#185897','Tide Keeper','Reef suit','Coral cove','Pearl','Tidal ring',3],
+ ['Enchanted Forest','🍄','#abfa7f','#33724a','Forest Guardian','Moss cloak','Firefly woods','Sprig','Emerald mist',0],
+ ['Midnight Haunt','🎃','#ff984b','#6c349b','Phantom Lord','Vampire coat','Haunted dusk','Boo','Ghost flame',2],
+ ['Ember Forge','🌋','#ff9470','#8c3533','Flame Keeper','Forge armour','Lava caves','Cinder','Ember wheel',2],
+ ['Starlit Winter','🎄','#80f4cb','#1f6183','Winter Legend','Festive coat','Snowy night','Noel','Polar lights',0]
+].map(([name,icon,color,shade,title,coat,wall,avatar,frame,tone],i)=>({
+ name,icon,color,shade,title,coat,wall,avatar,frame,tone,i,
+ gifts:{5:name+' reaction',10:title,15:coat,20:wall,25:avatar,30:frame}
+}))
+const themeFor38=id=>themes38[Number(id.slice(5,7))-1]
+function grant38(s,gift,retro=false){
+ if(!gift){s.coins+=10;return}
+ s.collection??=[]
+ if(!s.collection.includes(gift))s.collection.push(gift)
+ else if(!retro)s.coins+=20
+ const id=titles24.indexOf(gift)
+ if(id>0&&!s.owned.includes(id))s.owned.push(id)
+}
+function pay38(s,p){
+ const tier=Math.min(30,Math.floor(p.xp/100))
+ const gifts=p.themed?themeFor38(p.id).gifts:passGifts33
+ const before=p.claimed
+ while(p.claimed<tier)grant38(s,gifts[++p.claimed])
+ return p.claimed-before
+}
+function rollover38(s){
+ const id=seasonKey29(),p=s.pass33
+ if(p?.id===id){
+  if(p.themed)return false
+  // Preserve all earned classic milestones when migrating the active pass.
+  for(let n=5;n<=Math.min(30,p.xp/100);n+=5)if(n>p.claimed)grant38(s,passGifts33[n],true)
+  for(let n=5;n<=Math.min(p.claimed,30);n+=5)grant38(s,themeFor38(id).gifts[n],true)
+  p.themed=true
+ }else{
+  if(p){
+   const count=pay38(s,p)
+   s.lastPass38=count?{id:p.id,count}:null
+  }
+  s.pass33={id,xp:0,claimed:0,themed:true}
+ }
+ return true
+}
+function syncSeason38(){
+ const s=club()
+ if(rollover38(s))persist20()
+}
 function questState33(s,day){
  const week=Math.floor((day+3)/7)
  if(s.day33?.id!==day)s.day33={id:day}
  if(s.week33?.id!==week)s.week33={id:week,cats:[]}
- if(s.pass33?.id!==seasonKey29())s.pass33={id:seasonKey29(),xp:0,claimed:0}
+ rollover38(s)
  return s.pass33
 }
 function quests33(s,me,won){
@@ -5048,17 +5141,39 @@ function bonus33(s,me,won){
  if(mode===8&&won){s.coins+=30;parts.push('🏆 Trophy · +30 coins')}
  return parts.filter(Boolean).join(' • ')
 }
-function claimPass33(s){
- const p=questState33(s,todayIndex()),tier=Math.min(30,Math.floor(p.xp/100))
- while(p.claimed<tier){
-  const n=++p.claimed,gift=passGifts33[n]
-  if(!gift){s.coins+=10;continue}
-  s.collection??=[]
-  if(!s.collection.includes(gift))s.collection.push(gift)
-  else s.coins+=20
-  const id=titles24.indexOf(gift)
-  if(id>0&&!s.owned.includes(id))s.owned.push(id)
- }
+function claimPass33(s){pay38(s,questState33(s,todayIndex()))}
+const badge38='<svg viewBox="0 0 80 80" aria-hidden="true" class="badge38"><g stroke="#211437" stroke-width="3" stroke-linejoin="round"><path fill="#8151de" d="M22 41L9 73L26 67L34 77L45 47L53 76L61 66L73 70L57 38Z"/><path fill="#ffac27" d="M40 3L69 15L65 45Q61 57 40 66Q19 57 15 45L11 15Z"/><path fill="#673bcc" stroke="#fff4a8" d="M40 10L62 20L59 42Q55 51 40 58Q25 51 21 42L18 20Z"/><path fill="#ffdc58" stroke-width="2" d="M24 24L34 31L40 18L46 31L56 24L52 44H28Z"/><path stroke="#fff3a2" d="M30 40H50"/><path fill="#fff7ab" stroke-width="2" d="M66 2L69 10L77 13L69 16L66 25L63 16L55 13L63 10Z M10 33L13 40L20 43L13 46L10 53L7 46L1 43L7 40Z"/></g></svg>'
+function wall38(node,index){
+ const t=themes38[index-6]
+ node.dataset.wall=index
+ if(!t){node.style.removeProperty('--pattern38');return}
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><text x="20" y="33" font-size="21" opacity=".19">'+t.icon+'</text><path fill="'+t.color+'" opacity=".65" d="M74 63l2 7 6 2-6 2-2 7-2-7-6-2 6-2z"/><circle fill="'+t.color+'" opacity=".5" cx="8" cy="82" r="2"/></svg>'
+ node.style.setProperty('--pattern38','url("data:image/svg+xml,'+encodeURIComponent(svg)+'"),radial-gradient(ellipse at 75% 15%,'+t.shade+'50,transparent 65%)')
+}
+function themedArt38(t,n){
+ if(n===5)return '<div class="emoji38">'+t.icon+'</div>'
+ if(n===10)return prize35(30)
+ if(n===20)return '<div class="wall38"></div>'
+ if(n===15||n===25)return iconFace(faceCode38([n===15?1:t.i+10,t.tone,n===15?t.i+8:0,0,t.tone]))
+ return '<div class="aura38">'+iconFace(faceCode38([t.i+10,t.tone,t.i+8,0,t.tone]))+'</div>'
+}
+function seasonMascot38(t){
+ const ears=[
+ 'M13 44L9 6L37 29M59 29L87 6L83 44',
+ 'M18 45Q-4 0 25 6Q43 8 37 39M59 39Q53 8 71 6Q100 0 78 45',
+ 'M20 53L1 26L26 28L48 3L70 28L95 26L76 53',
+ 'M15 46Q-3 15 22 17Q18-3 41 16L48 34M81 46Q99 15 74 17Q78-3 55 16L48 34',
+ 'M8 49L2 17L25 25L35 2L49 31L73 5L69 28L93 20L85 49',
+ 'M40 37Q8 38 6 14Q23 8 40 24Q43-8 59 5L57 22Q78 3 91 18L61 37',
+ 'M10 60L1 42L15 34L14 12L37 20L48 2L59 20L82 12L81 34L95 42L86 60',
+ 'M16 62Q-10 39 15 24Q20 4 38 13Q48-4 58 13Q76 4 81 24Q106 39 80 62',
+ 'M13 42Q-3 13 3 6Q31 7 43 36M83 42Q99 13 93 6Q65 7 53 36',
+ 'M16 48Q2 33 8 6L39 35M80 48Q94 33 88 6L57 35',
+ 'M13 47L5 12L27 23L45 2L59 24L78 11L87 46',
+ 'M22 44L11 22L5 18L15 18L12 3L23 19L33 8L28 29L39 42M74 44L85 22L91 18L81 18L84 3L73 19L63 8L68 29L57 42'
+ ]
+ return ['M10 57Q9 21 48 21T86 57Q86 86 48 86T10 57Z','<path fill="'+t.color+'" d="'+ears[t.i]+'"/>',
+ '<path fill="'+t.shade+'" d="M23 32Q48 18 73 32L59 41H37Z"/><path fill="'+t.color+'" stroke-width="2" d="M48 22l9 10-9 12-9-12Z"/><path fill="white" opacity=".65" stroke="none" d="M17 63Q48 76 79 63Q78 82 48 82Q18 82 17 63"/>']
 }
 function prize35(n){
  const star='<path d="M50 30l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#fff5a2"/>'
@@ -5080,7 +5195,8 @@ function passTime36(now){
  return 'Ends in '+Math.floor(mins/1440)+'d '+Math.floor(mins%1440/60)+'h '+mins%60+'m'
 }
 function seasonScreen35(){
- ask('Season Pass','<div id="pass35"><div class="sky35">'+prize35(30)+'<small></small><strong></strong><progress max="3000" aria-label="Season XP"></progress><div class="between35"><span></span><b></b></div></div><div class="between35 browse35"><strong>Tier rewards</strong><div class="between35"><button aria-label="Previous tiers">←</button><button aria-label="Next tiers">→</button></div></div><div id="track35" tabindex="0" role="region" aria-label="Season rewards"></div><div class="between35 bottom35"><span>Earn XP in matches and quests. Claim before the monthly reset at 00:00 UTC. Duplicate cosmetics give 20 coins.</span><button id="claim35"></button></div><div role="status"></div></div>','Close')
+ syncSeason38()
+ ask('Season Pass','<div id="pass35"><div class="sky35">'+badge38+'<small></small><h3></h3><strong></strong><progress max="3000" aria-label="Season XP"></progress><div class="between35"><span></span><b></b></div></div><div class="between35 browse35"><strong>Tier rewards</strong><div class="between35"><button aria-label="Previous tiers">←</button><button aria-label="Next tiers">→</button></div></div><div id="track35" tabindex="0" role="region" aria-label="Season rewards"></div><div class="between35 bottom35"><span>Earn XP in matches and quests. Unclaimed rewards are collected automatically at the monthly reset. Duplicate items give 20 coins.</span><button id="claim35"></button></div><div role="status"></div></div>','Close')
  const root=$('#pass35'),track=$('#track35'),claim=$('#claim35'),s=club()
  const [prev,next]=root.querySelectorAll('.browse35 button')
  function nav(){
@@ -5102,8 +5218,8 @@ function seasonScreen35(){
   const now=new Date()
   if(month!==now.toISOString().slice(0,7)){
    root.querySelector('[role=status]').textContent=''
+   syncSeason38()
    draw(true)
-   updateClub()
   }
   const left=passTime36(now)
   if(timer.textContent!==left)timer.textContent=left
@@ -5114,6 +5230,14 @@ function seasonScreen35(){
  function draw(first){
   const p=questState33(s,todayIndex()),tier=Math.min(30,Math.floor(p.xp/100)),ready=tier-p.claimed
   month=p.id
+  const t=themeFor38(month)
+  root.style.setProperty('--season38',t.color)
+  root.style.setProperty('--deep38',t.shade)
+  $('.sky35 h3').textContent=t.icon+' '+t.name
+  if(s.lastPass38){
+   const {count,id}=s.lastPass38
+   root.querySelector('[role=status]').textContent='Auto-collected '+count+(count===1?' reward':' rewards')+' from '+new Date(id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})+'.'
+  }
   const label=new Date(p.id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})
   $('.sky35 small').textContent=label+' · Free'
   $('.sky35 strong').textContent='Tier '+tier+' / 30'
@@ -5123,10 +5247,11 @@ function seasonScreen35(){
   const offset=track.scrollLeft
   track.replaceChildren()
   for(let n=1;n<=30;n++){
-   const gift=passGifts33[n],got=p.claimed>=n,open=n<=tier
+   const gift=t.gifts[n],got=p.claimed>=n,open=n<=tier
    const card=document.createElement('article')
    card.className=(gift?'special35 ':'')+(got?'got35':open?'ready35':'')
-   card.innerHTML='<small>Tier '+n+'</small>'+prize35(n)+'<strong>'+(gift||'10 coins')+'</strong><small>'+(gift?passTitles33.includes(gift)?'Title':n===25?'Background':'Animated frame':'Currency')+'</small><span>'+(got?'✓ Claimed':open?'Ready':n*100+' XP')+'</span>'
+   card.innerHTML='<small>Tier '+n+'</small>'+(gift?themedArt38(t,n):prize35(n))+'<strong>'+(n===5?t.name:gift||'10 coins')+'</strong><small>'+({5:'Emoji',10:'Title',15:'Outfit',20:'Background',25:'Avatar',30:'Legendary frame'}[n]||'Currency')+'</small><span>'+(got?'✓ Claimed':open?'Ready':n*100+' XP')+'</span>'
+   if(n===20)wall38(card.querySelector('.wall38'),6+t.i)
    track.append(card)
   }
   track.scrollLeft=first?track.children[Math.min(p.claimed,29)].offsetLeft-track.children[0].offsetLeft:offset
@@ -5134,7 +5259,8 @@ function seasonScreen35(){
   claim.disabled=!ready
   claim.textContent=ready?'Claim '+ready+(ready===1?' reward':' rewards'):tier===30?'All rewards claimed':'No rewards ready'
   claim.onclick=()=>{
-   if(!ready||s!==club()||p.id!==seasonKey29())return draw(true)
+   if(s!==club())return modal.close()
+   if(!ready||p.id!==seasonKey29())return tick()
    claimPass33(s);persist20();playFX(1);draw(false)
    root.querySelector('[role=status]').textContent=ready+(ready===1?' reward claimed!':' rewards claimed!')
   }
@@ -5228,6 +5354,7 @@ function react(i,index){
  },2450)
  return true
 }
+themes38.forEach(t=>reactions.push([t.icon,t.gifts[5],-1]))
 reactions.forEach(([emoji,name],index)=>{
  const button=document.createElement('button')
  button.type='button';button.textContent=emoji;button.title=name;button.setAttribute('aria-label',name)
@@ -5327,6 +5454,16 @@ function ring32(node,card){
  node.style.setProperty('--rank32',rankColors32[rank])
  node.classList.add('ring32')
  node.dataset.frame=frame
+ const theme=themes38[frame-12]
+ if(theme){
+  node.dataset.season38=theme.name
+  node.style.setProperty('--season38',theme.color)
+  node.style.setProperty('--halo',theme.color)
+ }else{
+  delete node.dataset.season38
+  node.style.removeProperty('--season38')
+  node.style.removeProperty('--halo')
+ }
  node.title=ranks29[rank]+' · '+(lvl>100?'Prestige '+(lvl-100):'Level '+lvl)
 }
 let xpTimer32
@@ -5446,7 +5583,7 @@ function progressPanel29(rows,s){
   note33(guest,'Account','button').onclick=()=>account20()
  }
 }
-const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29,...passTitles33]
+const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29,...passTitles33,...themes38.map(t=>t.title)]
 const prices24=[0,50,100,150,200,250]
 const centuryGoal=['Century Club','Reach 100 links in one game together, in any mode',(s,links=0)=>s.longest>=100||links>=100]
 const goals24=[
@@ -5712,11 +5849,12 @@ function openClub(tab=0){
  }
 }
 $('#clubOpen').onclick=()=>openClub()
+$('#seasonOpen span').innerHTML=badge38
 $('#seasonOpen').onclick=seasonScreen35
 function updateClub(){
  chat33()
  const s=club()
- document.body.dataset.wall=s.wall||0
+ wall38(document.body,s.wall||0)
  xpHeader32()
  $('#coinBalance b').textContent=s.coins.toLocaleString('en-US')
  const pass=s.pass33?.id===seasonKey29()?s.pass33:null
@@ -7097,14 +7235,20 @@ const hues=[['#edff9e','#a6f452','#51ba70'],['#f5cbff','#bb95ff','#7850cc'],['#f
 $('#mascotPaint').innerHTML=hues.map(([top,mid,base],i)=>'<linearGradient id="pop'+i+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset=".52" stop-color="'+mid+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient>').join('')
 const photo=i=>typeof i==='string'&&i.length<24000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(i)
 // Only small, bounded option indices travel between players. All artwork is local.
-const styledFace=n=>typeof n==='string'&&/^m[0-9][0-7][0-7][0-7][0-7]$/.test(n)
-const faceName=n=>photo(n)?'Photo':mascotNames[styledFace(n)?+n[1]:n]
+const styledFace=n=>typeof n==='string'&&/^m[0-9a-l][0-7][0-9a-j][0-7][0-7]$/.test(n)
+const faceCode38=parts=>'m'+parts.map(v=>v.toString(36)).join('')
+const parts38=n=>n.slice(1).split('').map(v=>parseInt(v,36))
+const faceName=n=>photo(n)?'Photo':mascotNames[styledFace(n)?parseInt(n[1],36):n]
 const outfitNames=['None','Hoodie','Varsity','Sailor','Scarf','Tuxedo']
 const extraNames=['None','Crown','Cap','Shades','Headset','Bow']
 const dyeNames=['Lime','Lilac','Coral','Sky','Indigo','Rose','Mint','Gold']
 function clothes22(style,dye){
  const [light,mid,shadow]=hues[dye]
  const jacket='<path d="M34 73Q18 74 13 95L25 99L29 94V103H67V94L71 99L83 95Q78 74 62 73L48 82Z" fill="'+mid+'"/>'
+ if(style>=8){
+  const t=themes38[style-8]
+  return '<g stroke-width="3">'+jacket+'<path fill="'+t.shade+'" d="M25 75L48 88 71 75 67 103H29Z"/><path d="M29 77L48 88 67 77M30 98H66" stroke="'+t.color+'"/><text x="48" y="98" font-size="16" stroke="none" fill="white" text-anchor="middle">'+t.icon+'</text></g>'
+ }
  const art=[
   '',
   jacket+'<path d="M23 77Q13 63 29 69Q48 81 67 69Q83 63 73 77Q49 93 23 77Z" fill="'+shadow+'"/><path d="M41 83v8m14-8v8" stroke="#fff" stroke-width="3"/><path d="M37 101l5-6h12l5 6" fill="'+light+'" stroke-width="2"/>',
@@ -7130,12 +7274,14 @@ function gear22(style,dye){
   '<circle cx="48" cy="9" r="8" fill="#fff"/><path d="M17 33Q17 12 48 12T79 33Z" fill="'+mid+'"/><path d="M30 33Q32 17 42 13M66 33Q64 17 54 13" stroke="'+shadow+'"/><rect x="14" y="29" width="68" height="13" rx="6" fill="'+light+'"/><path d="M25 34v4m9-4v4m9-4v4m9-4v4m9-4v4m9-4v4" stroke="'+shadow+'"/>'
  ][style]+'</g>'
 }
-function wardrobe22(selected,onpick){
- let parts=styledFace(selected)?selected.slice(1).split('').map(Number):[0,0,0,0,1]
+function wardrobe22(selected,onpick,mount){
+ let parts=styledFace(selected)?parts38(selected):[0,0,0,0,1]
  if(Number.isInteger(selected))parts=[selected,selected,0,0,selected===1?7:1]
  let page=0
- const code=()=>'m'+parts.join('')
- ask('Customize avatar','<div id="closet"><div id="stage22"></div><div id="tabs22"></div><div id="options22"></div><div id="tone22"></div><div id="swatches22"></div><button id="mix22">Surprise me</button><button id="photo22">Use a photo</button></div>','Save avatar',()=>onpick(code()))
+ const code=()=>faceCode38(parts)
+ const closet='<div id="closet"><div id="stage22"></div><div id="tabs22"></div><div id="options22"></div><div id="tone22"></div><div id="swatches22"></div><button id="mix22">Surprise me</button><button id="photo22">Use a photo</button></div>'
+ if(mount){mount.className='wardrobe38';mount.innerHTML=closet}
+ else ask('Customize avatar',closet,'Save avatar',()=>onpick(code()))
  const stage=$('#stage22')
  function option(parent,label,pressed,action,art=''){
   const b=document.createElement('button')
@@ -7143,8 +7289,13 @@ function wardrobe22(selected,onpick){
   b.innerHTML=art+'<span>'+label+'</span>';b.onclick=action;parent.append(b)
   return b
  }
+ function changed(){
+  selected=code()
+  if(mount)onpick(selected)
+ }
  function paint(){
-  stage.innerHTML=iconFace(code())
+  stage.innerHTML=iconFace(photo(selected)?selected:code())
+  ring32(stage,xpCard32(club()))
   const tabs=$('#tabs22'),grid=$('#options22'),colors=$('#swatches22')
   tabs.replaceChildren();grid.replaceChildren();colors.replaceChildren()
   const key=[0,2,3][page],dye=page?4:1
@@ -7153,17 +7304,17 @@ function wardrobe22(selected,onpick){
   ;[mascotNames,outfitNames,extraNames][page].forEach((label,i)=>{
    if(i>=(page?6:8)&&!owns32(club(),label))return
    const next=parts.slice();next[key]=i
-   if(page===0&&parts[0]===parts[1])next[1]=i===8?2:i===9?5:i
-   option(grid,label,parts[key]===i,()=>{parts=next;redraw(grid,i)},iconFace('m'+next.join('')))
+   if(page===0&&parts[0]===parts[1])next[1]=i===8?2:i===9?5:themes38[i-10]?.tone??i
+   option(grid,label,parts[key]===i,()=>{parts=next;changed();redraw(grid,i)},iconFace(faceCode38(next)))
   })
   $('#tone22').textContent=(page?'Outfit & extras':'Avatar colour')+' · '+dyeNames[parts[dye]]
   dyeNames.forEach((name,i)=>{
-   const b=option(colors,name,i===parts[dye],()=>{parts[dye]=i;redraw(colors,i)})
+   const b=option(colors,name,i===parts[dye],()=>{parts[dye]=i;changed();redraw(colors,i)})
    b.style.backgroundColor=hues[i][1]
   })
  }
- $('#mix22').onclick=()=>{parts=[randomIndex(8),randomIndex(8),1+randomIndex(5),1+randomIndex(5),randomIndex(8)];paint();playFX(1)}
- $('#photo22').onclick=()=>pickAvatar(selected,onpick)
+ $('#mix22').onclick=()=>{parts=[randomIndex(8),randomIndex(8),1+randomIndex(5),1+randomIndex(5),randomIndex(8)];changed();paint();playFX(1)}
+ $('#photo22').onclick=()=>pickAvatar(selected,n=>{onpick(n);if(mount)openShop32(1,true)})
  paint()
 }
 
@@ -7194,7 +7345,7 @@ const designs=[
 function iconFace(n){
  if(photo(n))return '<img class="avatar customPhoto" alt="" src="'+n+'">'
  const custom=styledFace(n)
- const [i,tone,style,extra,dye]=custom?n.slice(1).split('').map(Number):[validFace(n)?n:0,validFace(n)?n:0,0,0,0]
+ const [i,tone,style,extra,dye]=custom?parts38(n):[validFace(n)?n:0,validFace(n)?n:0,0,0,0]
  const [shape,back,detail]=designs[i]
  let front=detail
  if(custom){
@@ -7207,7 +7358,7 @@ function iconFace(n){
  const eye=(x,wink)=>wink?'<path d="M'+(x-5)+' 56q5-7 10 0" fill="none" stroke="'+ink+'" stroke-width="4"/>':'<g stroke="none"><ellipse cx="'+x+'" cy="54" rx="5.6" ry="7.5" fill="'+(i===6?'#100f25':ink)+'"/><circle cx="'+(x-1.6)+'" cy="51" r="2.3" fill="white"/><circle cx="'+(x+2)+'" cy="57" r="1.25" fill="'+(i===0?'#fff':hues[tone][1])+'"/></g>'
  const mouths=['M43 62q5 7 10 0','M40 63q4 6 8 0q4 6 8 0','M40 62Q48 66 56 62Q48 79 40 62Z','M42 63q6 7 12 0','M41 63L48 59L55 63L48 69Z','M43 62q5 7 10 0','M44 62q4 5 8 0M48 65v3','M41 62Q48 65 55 62Q48 78 41 62Z']
  mouths.push('M39 66Q44 71 48 65Q52 71 57 66','M40 63Q48 74 56 63')
- return '<svg class="avatar face'+i+'" viewBox="'+(style?'-6 -3 108 108':'0 0 96 96')+'" aria-hidden="true" style="--phase:-'+(i*.47)+'s;--tilt:'+(i%2?3:-3)+'deg"><g class="buddy" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">'+back+'<path d="'+shape+'" fill="url(#pop'+tone+')"/>'+front+'<g stroke="none" fill="#ff8098" opacity=".8"><ellipse cx="24" cy="64" rx="5.5" ry="3"/><ellipse cx="72" cy="64" rx="5.5" ry="3"/></g><g class="blink">'+eye(33,i===7)+eye(63,i===1||i===7)+'</g><path d="'+mouths[i]+'" stroke="'+ink+'" stroke-width="3" fill="'+(i===4?'#ffac34':i===2||i===7?'#fa6d89':'none')+'"/>'+(style?clothes22(style,dye):'')+(extra?gear22(extra,dye):'')+'</g></svg>'
+ return '<svg class="avatar face'+i+'" viewBox="'+(style?'-6 -3 108 108':'0 0 96 96')+'" aria-hidden="true" style="--phase:-'+(i*.47)+'s;--tilt:'+(i%2?3:-3)+'deg"><g class="buddy" stroke="#17142e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">'+back+'<path d="'+shape+'" fill="url(#pop'+tone+')"/>'+front+'<g stroke="none" fill="#ff8098" opacity=".8"><ellipse cx="24" cy="64" rx="5.5" ry="3"/><ellipse cx="72" cy="64" rx="5.5" ry="3"/></g><g class="blink">'+eye(33,i===7)+eye(63,i===1||i===7)+'</g><path d="'+(mouths[i]||mouths[i%2])+'" stroke="'+ink+'" stroke-width="3" fill="'+(i===4?'#ffac34':i===2||i===7?'#fa6d89':'none')+'"/>'+(style?clothes22(style,dye):'')+(extra?gear22(extra,dye):'')+'</g></svg>'
 }
 // The same compact mascot code is used for previews, the wardrobe and online play.
 const shop32=[
@@ -7225,11 +7376,11 @@ function buy32(s,group,index){
  return true
 }
 function shopFace32(face,group,id){
- const parts=styledFace(face)?face.slice(1).split('').map(Number):[0,0,0,0,1]
+ const parts=styledFace(face)?parts38(face):[0,0,0,0,1]
  if(Number.isInteger(face))parts[0]=parts[1]=face
- if(group===1){parts[0]=id;parts[1]=id===8?2:5}
+ if(group===1){parts[0]=id;parts[1]=themes38[id-10]?.tone??(id===8?2:5)}
  else parts[group]=id
- return 'm'+parts.join('')
+ return faceCode38(parts)
 }
 function cosmetics33(root,group,personal){
  const s=club()
@@ -7239,9 +7390,9 @@ function cosmetics33(root,group,personal){
   for(const [id,title,price] of [[10,'Neon sparks',125],[11,'Solar halo',175]]){
    const owned=owns32(s,title)
    if(personal&&!owned)continue
-   const row=line24(list,title,'Animated avatar frame',owned?s.frame===id?'Equipped':'Equip':'Buy · '+price,owned||s.coins>=price?()=>{
+   const row=line24(list,title,'Animated avatar frame',owned?'Owned':'Buy · '+price,!owned&&s.coins>=price?()=>{
     if(!owned&&!buy32(s,8,id-10))return
-    s.frame=id;persist20();openShop32(group,personal)
+    persist20();openShop32(group,personal)
    }:null)
    const demo=note33(row,'');demo.innerHTML=iconFace(picks[0]);ring32(demo,{...xpCard32(s),frame:id})
   }
@@ -7249,8 +7400,9 @@ function cosmetics33(root,group,personal){
   reactions.forEach(([text,name,cost],index)=>{
    if((group===6)!==(index>=8&&index<16))return
    const owned=!cost||owns32(s,name),enabled=!(s.muted33||[]).includes(index)
-   if(personal&&!owned)return
-   line24(list,text,owned?(enabled?'Equipped':'In inventory'):'Quick reaction',owned?enabled?'Hide':'Equip':'Buy · '+cost,owned||s.coins>=cost?()=>{
+    if(personal&&!owned||!personal&&!(cost>0))return
+    if(!personal&&owned){line24(list,text,'Owned');return}
+    line24(list,text,owned?(enabled?'Equipped':'In inventory'):'Quick reaction',owned?enabled?'Hide':'Equip':'Buy · '+cost,owned||s.coins>=cost?()=>{
     if(!owned){
      if(s.coins<cost||owns32(s,name))return
      s.coins-=cost;(s.collection??=[]).push(name)
@@ -7275,33 +7427,55 @@ function chat33(){
 function openShop32(group=0,personal=false){
  if(accepted33&&!live&&!personal){ask('Wager accepted','Withdraw consent in the lobby before spending your stake.','Close');return}
  const s=club()
- ask(personal?'Customize':'Coin shop','<div id="shop32"><div class="inv33"></div><div class="summary24"></div><div class="tabs24"></div><div class="goods32"></div><p role="status"></p></div>','Close')
+ ask(personal?'Profile':'Coin shop','<div id="shop32"><div class="summary24"></div><div class="tabs24"></div><div class="goods32"></div><p role="status"></p></div>','Close')
  const root=$('#shop32'),goods=root.querySelector('.goods32'),message=root.querySelector('p')
- const current=profile?.face??picks[0]
- for(const [j,label] of ['Shop','Customize'].entries()){
-  const b=button33(root.querySelector('.inv33'),label,()=>openShop32(group,!!j))
-  b.setAttribute('aria-pressed',String(personal===!!j))
- }
- root.querySelector('.summary24').textContent='🪙 '+s.coins.toLocaleString('en-US')+' coins'
- shop32.forEach(([label],i)=>{
+ const current=profile?.face??picks[0],summary=root.querySelector('.summary24')
+ if(personal){
+  summary.className='profile38'
+  note33(summary,profile?.name||'Guest','strong')
+  button33(summary,profile?'Account settings':'Sign in / Register',()=>account20())
+ }else summary.textContent='🪙 '+s.coins.toLocaleString('en-US')+' coins'
+ const groups=personal?[1,0,4,5,6,7]:[0,1,2,3,4,8,6,7]
+ groups.forEach(i=>{
+  const label=personal&&i===1?'Wardrobe':!personal&&i===8?'Frames':shop32[i][0]
   const b=document.createElement('button')
   b.textContent=label;b.setAttribute('aria-pressed',String(i===group));b.onclick=()=>openShop32(i,personal)
   root.querySelector('.tabs24').append(b)
  })
+ if(personal&&group===1){
+  const save=n=>{
+   if(photo(picks[0])&&picks[0]!==n){s.previousPhoto=picks[0];persist20()}
+   saveFace(0,n)
+   if(!profile)saveFace(2,n)
+   restore()
+  }
+  function restore(){
+   if(!root.isConnected)return
+   root.querySelector('#restore38')?.remove()
+   if(photo(s.previousPhoto)&&picks[0]!==s.previousPhoto){
+    const b=button33($('#closet'),'Restore photo',()=>{save(s.previousPhoto);openShop32(1,true)})
+    b.id='restore38'
+   }
+  }
+  wardrobe22(current,save,goods)
+  restore()
+  return
+ }
  if(group>=6){cosmetics33(root,group,personal);return}
  if(group>=4){
   goods.className='rows24'
   if(group===5){framesPanel32(goods,s,personal);return}
-  line24(goods,'Player titles','Buy a title or equip one earned through category mastery.')
+  line24(goods,'Player titles',personal?'Equip a title you own. Earn more through category mastery and the Season Pass.':'Buy a title, then equip it in Profile.')
   titles24.slice(1).forEach((title,i)=>{
    const n=i+1,cost=prices24[n],owned=s.owned.includes(n)
-   if(personal&&!owned)return
+   if(personal&&!owned||!personal&&!cost)return
+   if(!personal&&owned){line24(goods,title,'Owned');return}
    const action=s.title===n?'Remove':owned?'Equip':cost?'Buy · '+cost:'Locked'
-   const detail=owned?'Owned':n>=18?'Free season pass':cost?'🪙 '+cost:categories[n-6]+' · '+(s.mastery?.[n-6]||0)+' / 25'
+   const detail=owned?'Owned':'🪙 '+cost
    line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
     if(!owned){
      if(s.owned.includes(n)||s.coins<cost)return
-     s.coins-=cost;s.owned.push(n)
+     s.coins-=cost;s.owned.push(n);persist20();openShop32(4);return
     }
     s.title=s.title===n?0:n;persist20();openShop32(4,personal)
    }:null)
@@ -7311,17 +7485,16 @@ function openShop32(group=0,personal=false){
  shop32[group][1].forEach(([name,price,id],index)=>{
   const card=document.createElement('article'),preview=document.createElement('div'),action=document.createElement('button')
   const owned=(!price&&index===0)||owns32(s,name)
-  if(!owned&&(personal||!price))return
+  if(personal?!owned:!price)return
   const face=group?shopFace32(current,group,id):null
-  const equipped=group?(styledFace(current)&&Number(current[group===1?1:group+1])===id):(s.wall||0)===index
-  const blocked=group>0&&photo(current)&&group!==1
+  const equipped=personal&&(s.wall||0)===index
   preview.className='sample32'
   if(group)preview.innerHTML=iconFace(face)
-  else preview.dataset.wall=index
+  else wall38(preview,index)
   card.append(preview)
   const label=document.createElement('strong');label.textContent=name;card.append(label)
-  action.textContent=equipped?'Equipped':owned?'Equip':'Buy 🪙 '+price
-  action.disabled=equipped||(!owned&&s.coins<price)||!!(owned&&group&&(matchActive||blocked))
+  action.textContent=owned?(personal?equipped?'Equipped':'Equip':'Owned'):'Buy 🪙 '+price
+  action.disabled=personal?equipped:owned||s.coins<price
   action.onclick=()=>{
    if(!owned){
     if(!buy32(s,group,index))return
@@ -7329,29 +7502,13 @@ function openShop32(group=0,personal=false){
     $('#shop32 p').textContent=name+' unlocked. Equip it whenever you like.'
     return
    }
-   if(!group){s.wall=index;persist20()}
-   else{
-    if(photo(current))s.previousPhoto=current
-    saveFace(0,face)
-    if(!profile)saveFace(2,face)
-   }
+   s.wall=index;persist20()
    openShop32(group,personal)
   }
   card.append(action);goods.append(card)
  })
- if(!goods.children.length)note33(goods,'No purchases yet. Visit Shop or customize your free mascot.')
- message.textContent=!group?'Applies across the game on this device.':matchActive?'Equip avatars and outfits after the match.':photo(current)&&group!==1?'Choose a mascot to wear clothing and accessories.':'Purchases stay unlocked. Combine items in Customize avatar.'
- if(group&&!matchActive){
-  const customize=document.createElement('button')
-  customize.textContent='Customize avatar'
-  const save=n=>{saveFace(0,n);if(!profile)saveFace(2,n);openShop32(group,personal)}
-  customize.onclick=()=>wardrobe22(current,save)
-  root.append(customize)
-  if(photo(s.previousPhoto)&&current!==s.previousPhoto){
-   const b=document.createElement('button');b.textContent='Restore photo'
-   b.onclick=()=>save(s.previousPhoto);root.append(b)
-  }
- }
+ message.textContent=personal?'Choose a background for this device.':'Equip your purchases in Profile.'
+
 }
 $('#level32').onclick=()=>openClub(3)
 $('#shopButton32').onclick=()=>openShop32()
@@ -7365,6 +7522,13 @@ designs.push(
  '<g fill="#fa669d"><path d="M20 61Q-5 75 4 54L14 49Q-8 39 5 33L16 38Q-1 13 13 15Q30 26 24 48Z"/><path d="M76 61Q101 75 92 54L82 49Q104 39 91 33L80 38Q97 13 83 15Q66 26 72 48Z"/></g>',
  '<path fill="#fff2e1" stroke="none" d="M18 62Q48 48 78 62Q72 82 48 82Q24 82 18 62"/><path class="spark" fill="#ffef82" d="M48 22L52 32L61 34L52 38L48 48L44 38L35 34L44 32Z"/><path d="M25 42l4-2m38 0 4 2" stroke="white"/>']
 )
+for(const t of themes38){
+ mascotNames.push(t.avatar)
+ outfitNames.push(t.coat)
+ designs.push(seasonMascot38(t))
+ frames32.push([1,t.frame,t.icon])
+ shop32[0][1].push([t.wall,0])
+}
 let faces=[0,1],picks=[0,1,0]
 try{const saved=JSON.parse(localStorage.getItem('lastLetter.mascots'));if(saved?.length===3&&saved.every(validFace))picks=saved}catch{}
 const refreshFaces=[]
@@ -7375,8 +7539,7 @@ function facePicker(container,i){
  update()
   refreshFaces[i]=update
  b.onclick=()=>{
-  if(profile&&i!==1)wardrobe22(picks[i],j=>saveFace(i,j))
-  else pickAvatar(picks[i],j=>saveFace(i,j))
+  wardrobe22(picks[i],j=>saveFace(i,j))
  }
  container.prepend(b)
 }
@@ -7776,6 +7939,7 @@ async function store20(v,text){
  v.previous=saved
 }
 function persist20(){
+ rollover38(club())
  creditBadges32()
  updateClub()
  if(!profile){try{localStorage.setItem('lastLetter.guestClub',JSON.stringify(guestClub));localStorage.setItem('lastLetter.daily',JSON.stringify(guestDaily))}catch{$('#today20').textContent='Session only · Storage full'}return}
@@ -7813,9 +7977,9 @@ function account20(create=false,backup=null){
   return
  }
  if(profile){
-  ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Customize avatar</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
+  ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Profile</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
   if(profile.club.handle)$('#question').textContent='@'+profile.club.handle
-  $('#edit20').onclick=()=>wardrobe22(profile.face,j=>{saveFace(0,j);account20()})
+  $('#edit20').onclick=()=>openShop32(1,true)
   $('#logout20').onclick=async()=>{await writes20;await remember22(null);modal.close();useProfile20(null,null)}
   $('#export20').onclick=async()=>{
    await writes20
@@ -7875,7 +8039,8 @@ function account20(create=false,backup=null){
   finally{submit.disabled=false}
  }
 }
-$('#roomAccount').onclick=$('#account20').onclick=()=>account20()
+$('#roomAccount').onclick=()=>account20()
+$('#account20').onclick=()=>$('#game').hidden?openShop32(1,true):account20()
 modal.addEventListener('close',()=>{
  if(!inRoom25()||modal.open)return
  const name=$('#anon').checked?'':$('#nickname').value.trim()
@@ -7921,6 +8086,7 @@ function puzzle20(day){
  return puzzle20(day-1)
 }
 function home20(){
+ syncSeason38()
  if(creditBadges32())persist20()
  unlockCentury()
  updateClub()
