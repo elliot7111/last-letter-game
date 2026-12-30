@@ -386,6 +386,25 @@ body #game #heading{font-size:clamp(33px,4vw,47px);color:var(--type)}
 #game #bigLetter{font-size:clamp(76px,9vw,116px);font-weight:900;line-height:.98;color:var(--lime);-webkit-text-stroke:4px var(--ink);text-shadow:0 5px var(--ink)}
 #boardMeta small,#prevSub{font-size:15px;font-weight:600;color:var(--muted)}
 #boardMeta #prevTitle{display:block;font-size:clamp(22px,2.4vw,34px);line-height:1.12;overflow-wrap:anywhere;margin:3px 0;font-weight:850}
+.sample32[data-scene],body[data-scene]{background-size:cover;background-position:center;background-repeat:no-repeat}
+body[data-scene]{background-attachment:fixed}
+:is(body,.sample32)[data-scene="sunset"]{background-image:linear-gradient(transparent 62%,#211635 62.5%),radial-gradient(circle at 50% 68%,#ffb566 0 23%,transparent 23.5%),linear-gradient(#422079,#fe5983 65%)}
+:is(body,.sample32)[data-scene="lagoon"]{background-image:repeating-radial-gradient(ellipse at 90% 125%,transparent 0 14px,#54f8dd44 15px 16px,transparent 17px 26px),linear-gradient(125deg,#0d193c,#007e87)}
+:is(body,.sample32)[data-scene="prism"]{background-image:repeating-conic-gradient(from 25deg at 20% 85%,#ff71cc47 0 8deg,transparent 9deg 20deg,#6affeb33 21deg 29deg),linear-gradient(135deg,#7324bb,#28124d 55%,#164e81)}
+:is(body,.sample32)[data-scene="eclipse"]{background-image:radial-gradient(circle at 67% 46%,#120c2b 0 22%,#fff5b4 22.5%,#ffb64b 23%,#eb672d88 26%,transparent 39%),radial-gradient(ellipse at 60% 70%,#752449,#100e25 72%)}
+:is(body,.sample32)[data-scene="photo"]{background-image:var(--picture50,linear-gradient(135deg,#3b2883,#c478b5))}
+body[data-scene]::before{content:"";position:fixed;inset:0;background:var(--base);opacity:.62;z-index:-1;pointer-events:none}
+body[data-scene]{isolation:isolate}
+body.dark[data-scene]::before{opacity:.42}
+.sample32[data-scene="photo"]:not([style*="--picture50"])::after{content:"＋";font:900 34px system-ui;color:white;border:2px dashed;border-radius:12px;padding:0 12px}
+#studio50{display:grid;gap:12px;text-align:center}
+#studio50 .sample32{height:clamp(115px,30vh,310px);background-size:contain;background-color:#191432}
+#studio50 p{font-size:14px;line-height:1.45;margin:0}
+#studio50 input{max-width:100%;margin:auto;font-size:15px}
+body #shop32 .tabs24 button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#studio50 button{padding:9px}
+#shop32 .goods32 .edit50{background:var(--panel);color:var(--type);border-color:var(--line);margin-top:5px}
+#shop32 .goods32 .sample32[data-scene]{background-size:cover}
 .songBadge46{display:inline-block;vertical-align:middle;white-space:nowrap;margin-inline-start:6px;padding:3px 7px;border-radius:20px;background:#ffda82;color:#21183f;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:0}
 #prevTitle mark{background:var(--lime);color:var(--ink);border-radius:6px;padding:0 2px}
 #game section #prompt{font-size:16px;font-weight:500;margin:7px 0 14px;line-height:1.35;color:var(--muted)}
@@ -7130,7 +7149,103 @@ function bonus33(s,me,won){
 }
 function claimPass33(s){pay38(s,questState33(s,todayIndex()))}
 const badge38='<svg viewBox="0 0 80 80" aria-hidden="true" class="badge38"><g stroke="#211437" stroke-width="3" stroke-linejoin="round"><path fill="#8151de" d="M22 41L9 73L26 67L34 77L45 47L53 76L61 66L73 70L57 38Z"/><path fill="#ffac27" d="M40 3L69 15L65 45Q61 57 40 66Q19 57 15 45L11 15Z"/><path fill="#673bcc" stroke="#fff4a8" d="M40 10L62 20L59 42Q55 51 40 58Q25 51 21 42L18 20Z"/><path fill="#ffdc58" stroke-width="2" d="M24 24L34 31L40 18L46 31L56 24L52 44H28Z"/><path stroke="#fff3a2" d="M30 40H50"/><path fill="#fff7ab" stroke-width="2" d="M66 2L69 10L77 13L69 16L66 25L63 16L55 13L63 10Z M10 33L13 40L20 43L13 46L10 53L7 46L1 43L7 40Z"/></g></svg>'
+// Only the unlock and selection travel with a profile. Images stay on this device.
+const pictures50=new WeakMap()
+function cachePhoto50(s,blob){
+ const old=pictures50.get(s)
+ if(old?.url)URL.revokeObjectURL(old.url)
+ const record={url:blob?URL.createObjectURL(blob):''}
+ pictures50.set(s,record)
+ return record
+}
+async function loadPhoto50(s,node){
+ let record=pictures50.get(s)
+ if(!record){
+  record={}
+  pictures50.set(s,record)
+  record.ready=deviceKey('read',null,'wall:'+s.id).then(blob=>{
+   if(pictures50.get(s)===record&&blob instanceof Blob)record.url=URL.createObjectURL(blob)
+  }).catch(()=>{if(pictures50.get(s)===record)pictures50.delete(s)})
+ }
+ await record.ready
+ if(s===club()&&node.dataset.scene==='photo'&&pictures50.get(s)===record&&record.url)
+  node.style.setProperty('--picture50','url("'+record.url+'")')
+}
+async function compressPhoto50(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>20*1024*1024)throw Error()
+ const img=await createImageBitmap(file)
+ const canvas=document.createElement('canvas'),scale=Math.min(1,2048/Math.max(img.width,img.height))
+ try{
+  canvas.width=Math.max(1,Math.round(img.width*scale))
+  canvas.height=Math.max(1,Math.round(img.height*scale))
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+ }finally{img.close()}
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.86))
+ if(!blob)throw Error()
+ return blob
+}
+function photoStudio50(s,index,personal){
+ const [name,price]=shop32[0][1][index],owned=owns32(s,name)
+ ask(name,'<div id="studio50"><div class="sample32" data-scene="photo"></div><p>Choose a JPG, PNG or WebP up to 20 MB. Your picture stays in this browser. Change it anytime for free.</p><input aria-label="Choose background photo" type="file" accept="image/jpeg,image/png,image/webp"><p role="status"></p></div>',owned?'Use photo':'Buy & equip · '+price,()=>{})
+ const box=$('#studio50'),input=box.querySelector('input'),sample=box.firstChild,msg=box.lastChild,save=$('#yes')
+ let fileBlob,previewURL
+ const active=()=>box.isConnected&&modal.open&&s===club()
+ const back=()=>openShop32(0,personal)
+ save.disabled=true
+ if(owned)loadPhoto50(s,sample)
+ input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  save.disabled=input.disabled=true
+  if(removeButton)removeButton.disabled=true
+  msg.textContent='Preparing preview…'
+  try{
+   fileBlob=await compressPhoto50(file)
+   if(!active())return
+   if(previewURL)URL.revokeObjectURL(previewURL)
+   previewURL=URL.createObjectURL(fileBlob)
+   sample.dataset.scene='preview'
+   sample.style.backgroundImage='url("'+previewURL+'")'
+   msg.textContent='The picture will fill the screen. Edges may be cropped.'
+   save.disabled=false
+  }catch{msg.textContent='Choose a readable JPG, PNG or WebP up to 20 MB.'}
+  finally{input.disabled=false;input.value='';if(removeButton)removeButton.disabled=false}
+ }
+ modal.addEventListener('close',()=>{if(previewURL)URL.revokeObjectURL(previewURL)},{once:true})
+ async function finish(remove){
+  if(!active()||!owned&&(s.coins<price||accepted33&&!live))return
+  save.disabled=input.disabled=true
+  if(removeButton)removeButton.disabled=true
+  try{
+   await deviceKey(remove?'clear':'write',fileBlob,'wall:'+s.id)
+  }catch{
+   msg.textContent='Could not save in this browser. Check device storage and try again.'
+   save.disabled=!fileBlob;input.disabled=false
+   if(removeButton)removeButton.disabled=false
+   return
+  }
+  if(s!==club())return
+  if(!owned&&!buy32(s,0,index,price))return back()
+  cachePhoto50(s,remove?null:fileBlob)
+  if(!remove)s.wall=index
+  else if(s.wall===index)s.wall=0
+  persist20();playFX(1)
+  if(active()){modal.close();back()}
+ }
+ const removeButton=owned&&pictures50.get(s)?.url?button33(box,'Remove saved photo',()=>finish(true)):null
+ save.onclick=()=>finish(false)
+}
 function wall38(node,index){
+ const wall=shop32[0][1][index],scene=wall?.[2]
+ node.style.removeProperty('--picture50')
+ delete node.dataset.scene
+ if(scene){
+  node.style.removeProperty('--pattern38')
+  node.dataset.wall=index
+  node.dataset.scene=scene
+  if(scene==='photo'&&owns32(club(),wall[0]))loadPhoto50(club(),node)
+  return
+ }
  const t=themes38[index-6]
  node.dataset.wall=index
  if(!t){node.style.removeProperty('--pattern38');return}
@@ -7345,6 +7460,7 @@ function react(i,index){
  return true
 }
 themes38.forEach(t=>reactions.push([t.icon,t.gifts[5],-1]))
+reactions.push(['🫠','Meltdown',60],['🍿','Popcorn',100],['🪩','Disco ball',300],['💎','Diamond',900])
 reactions.forEach(([emoji,name],index)=>{
  const button=document.createElement('button')
  button.type='button';button.textContent=emoji;button.title=name;button.setAttribute('aria-label',name)
@@ -7576,6 +7692,10 @@ function progressPanel29(rows,s){
 }
 const titles24=['','Adept','Expert','Master','Grandmaster','Champion',...mastery29,...passTitles33,...themes38.map(t=>t.title),...themes38.map(t=>t.name+' collector')]
 const prices24=[0,50,100,150,200,250]
+for(const [title,price] of [['Wordsmith',350],['High Roller',1250],['Sovereign',3000],['The Unbeaten',5000]]){
+ prices24[titles24.length]=price
+ titles24.push(title)
+}
 const centuryGoal=['Century Club','Reach 100 links in one game together, in any mode',(s,links=0)=>s.longest>=100||links>=100]
 const goals24=[
  ['First victory','Win a game',s=>s.wins>=1],
@@ -9508,8 +9628,8 @@ function iconFace(n){
 }
 // The same compact mascot code is used for previews, the wardrobe and online play.
 const effectsList39=[
- [['Confetti',0,'🎉'],['Starburst',80,'✨'],['Royal landing',160,'👑'],['Thunderstrike',120,'⚡'],['Team Spirit',0,'💞'],['Weekend fireworks',200,'🎆']],
- [['Fade',0,'💨'],['Deep freeze',70,'❄️'],['Pixel burst',100,'🟪'],['Vortex',140,'🌀'],['Ghost exit',90,'👻']]
+ [['Confetti',0,'🎉'],['Starburst',80,'✨'],['Royal landing',160,'👑'],['Thunderstrike',120,'⚡'],['Team Spirit',0,'💞'],['Weekend fireworks',200,'🎆'],['Diamond rain',1800,'💎']],
+ [['Fade',0,'💨'],['Deep freeze',70,'❄️'],['Pixel burst',100,'🟪'],['Vortex',140,'🌀'],['Ghost exit',90,'👻'],['Supernova',1200,'💥']]
 ]
 const rarity39=(price,season=false)=>season?'Mythic':price>=150?'Legendary':price>=90?'Epic':price>=40?'Rare':'Common'
 function rarityTag39(el,price,season=false){
@@ -9572,6 +9692,17 @@ function animate39(node,loss,id,stage=null){
   const angle=i*2.4,r=35+i*3
   const dx=Math.cos(angle)*r,dy=Math.sin(angle)*r
   spark.style.color=['#fe6587','#ffe55c','#65e8ff','#b597ff'][i%4]
+  if(!loss&&id===6){
+   const left=(i*67%230)-115
+   anim(spark,[{transform:'translate('+left+'px,-120px) scale(.5)',opacity:0},{opacity:1,offset:.24},{transform:'translate('+(left-24)+'px,85px) rotate(220deg)',opacity:0}],950+i*29)
+   continue
+  }
+  if(loss&&id===5){
+   spark.textContent='✦'
+   spark.style.color=i%2?'#ff8b38':'#fff496'
+   anim(spark,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'scale(.25)',offset:.38},{transform:'translate('+dx*2+'px,'+dy*2+'px) scale(1.7)',opacity:0}],1100)
+   continue
+  }
   if(!loss&&id===5){
    spark.textContent='✦'
    const burst=i%3,offset=(burst-1)*52
@@ -9605,8 +9736,8 @@ function effects39(){
 }
 function offerList39(day){
  const all=[]
- for(const k of [0,1,2,3,8])shop32[k][1].forEach(([name,price],j)=>{if(price)all.push({name,price,k,j})})
- effectsList39.forEach((items,i)=>items.forEach(([name,price],j)=>{if(price&&j!==5)all.push({name,price,k:9+i,j})}))
+ for(const k of [0,1,2,3,8])shop32[k][1].forEach(([name,price],j)=>{if(price&&shop32[k][1][j][2]!=='photo')all.push({name,price,k,j})})
+ effectsList39.forEach((items,i)=>items.forEach(([name,price],j)=>{if(price&&!(i===0&&j===5))all.push({name,price,k:9+i,j})}))
  const offers=[0,1,2].map(n=>all[(day*3+n)%all.length])
  if((day+4)%7===0||(day+4)%7===6){
   const [name,price]=effectsList39[0][5]
@@ -9637,7 +9768,7 @@ function specialStore39(goods,s,group,personal){
  const list=deals?offerList39(day):effectsList39[group-9].map(([name,price],j)=>({name,price,k:group,j}))
  for(const {name,price,k,j,weekend} of list){
   const fx=k>=9,key=k===9?'win39':'loss39',owned=(!price&&j===0)||owns32(s,name)
-  if(!deals&&(personal?!owned:!price||j===5))continue
+  if(!deals&&(personal?!owned:!price||k===9&&j===5))continue
   const cost=price39(name,price,day)
   const card=note33(goods,'','article'),sample=note33(card,'')
   sample.className='sample32'
@@ -9792,7 +9923,7 @@ function openShop32(group=0,personal=false){
    if(personal&&!owned||!personal&&!cost)return
    if(!personal&&owned){line24(goods,title,'Owned');return}
    const action=s.title===n?'Remove':owned?'Equip':cost?'Buy · '+cost:'Locked'
-   const detail=rarity39(cost,n>=18)+' · '+(owned?'Owned':'🪙 '+cost)
+   const detail=rarity39(cost,!cost&&n>=18)+' · '+(owned?'Owned':'🪙 '+cost)
    line24(goods,title,detail,action,owned||cost&&s.coins>=cost?()=>{
     if(!owned){
      if(s.owned.includes(n)||s.coins<cost)return
@@ -9816,6 +9947,20 @@ function openShop32(group=0,personal=false){
   card.append(preview)
   const label=document.createElement('strong');label.textContent=name;card.append(label)
   rarityTag39(card,base,!base&&index>0)
+  if(!group&&id==='photo'){
+   note33(card,owned?'Change anytime for free':'Your own picture · Preview first','small')
+   if(owned&&personal){
+    const equip=button33(card,equipped?'Equipped':'Equip',()=>{s.wall=index;persist20();openShop32(0,true)})
+    equip.disabled=equipped;equip.hidden=true
+    loadPhoto50(s,preview).then(()=>{equip.hidden=!pictures50.get(s)?.url})
+    action.className='edit50'
+   }
+   action.textContent=owned?'Choose photo':'Preview · 🪙 '+price
+   action.disabled=!owned&&s.coins<price
+   action.onclick=()=>photoStudio50(s,index,personal)
+   card.append(action);goods.prepend(card)
+   return
+  }
   action.textContent=owned?(personal?equipped?'Equipped':'Equip':'Owned'):'Buy 🪙 '+price
   action.disabled=personal?equipped:owned||s.coins<price
   action.onclick=()=>{
@@ -9852,6 +9997,8 @@ for(const t of themes38){
  frames32.push([1,t.frame,t.icon])
  shop32[0][1].push([t.wall,0])
 }
+// Append after seasonal rewards to keep existing saved background IDs stable.
+shop32[0][1].push(['My photo',1000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
 let faces=[0,1],picks=[0,1,0]
 try{const saved=JSON.parse(localStorage.getItem('lastLetter.mascots'));if(saved?.length===3&&saved.every(validFace))picks=saved}catch{}
 const refreshFaces=[]
@@ -10204,7 +10351,7 @@ $('#connect').onclick=()=>{
 }
 // Remember a non-exportable CryptoKey in IndexedDB only for trusted browsers.
 const rememberId='lastLetter.remember'
-function deviceKey(action,key){
+function deviceKey(action,key,slot='key'){
  return new Promise((resolve,reject)=>{
   const req=indexedDB.open('lastLetter.device',1)
   req.onupgradeneeded=()=>req.result.createObjectStore('session')
@@ -10214,7 +10361,7 @@ function deviceKey(action,key){
    try{
     const tx=db.transaction('session',action==='read'?'readonly':'readwrite')
     const table=tx.objectStore('session')
-    const op=action==='read'?table.get('key'):action==='write'?table.put(key,'key'):table.delete('key')
+    const op=action==='read'?table.get(slot):action==='write'?table.put(key,slot):table.delete(slot)
     tx.oncomplete=()=>resolve(op.result)
     tx.onabort=()=>reject(tx.error)
    }catch(e){reject(e)}

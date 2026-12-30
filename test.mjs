@@ -363,18 +363,28 @@ test('Featured deals rotate daily and stale prices cannot charge players',()=>{
  ${partySection('const effectsList39=', 'function rarityTag39(')}
  ${partySection('function offerList39(', 'function buyEffect39(')}
  ${partySection('const shop32=', 'function shopFace32(')}
- return {deals:offerList39,buy:buy32,price:price39,tomorrow:()=>day++}`)()
- const d=api.deals(1000)
+ ${partySection("shop32[0][1].push(['My photo'", 'let faces=')}
+ return {deals:offerList39,buy:buy32,price:price39,tomorrow:()=>++day,photo:shop32[0][1].findIndex(x=>x[2]==='photo')}`)()
+ const wallet={coins:999}
+ assert.equal(api.buy(wallet,0,api.photo,1000),false)
+ wallet.coins=1200
+ assert.equal(api.buy(wallet,0,api.photo,750),false)
+ assert.equal(api.buy(wallet,0,api.photo,1000),true)
+ assert.equal(api.buy(wallet,0,api.photo,1000),false)
+ assert.equal(wallet.coins,200)
+ for(let i=1000;i<1100;i++)assert.equal(api.price('My photo',1000,i),1000)
+ let d=api.deals(1000)
  assert.equal(new Set(d.map(x=>x.name)).size,3)
  assert.notDeepEqual(d,api.deals(1001))
+ for(let i=0;i<50&&!d.some(x=>x.k<9);i++)d=api.deals(api.tomorrow())
  const x=d.find(x=>x.k<9)
- const price=api.price(x.name,x.price),s={coins:500}
+ const price=api.price(x.name,x.price),s={coins:5000}
  assert.equal(price,Math.floor(x.price*.75))
  assert(api.buy(s,x.k,x.j,price))
- assert.equal(s.coins,500-price)
+ assert.equal(s.coins,5000-price)
  assert.equal(api.buy(s,x.k,x.j,price),false)
  api.tomorrow()
- assert.equal(api.buy({coins:500},x.k,x.j,price),false)
+ assert.equal(api.buy({coins:5000},x.k,x.j,price),false)
 })
 test('Complete seasonal sets unlock exactly one collector title, including past sets',()=>{
  const api=new Function(`
