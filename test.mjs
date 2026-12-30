@@ -116,6 +116,45 @@ test('Rivalries compare elimination order and skip teammates and anonymous guest
   assert.deepEqual(stats(true,1),{A:{w:0,l:1},C:{w:0,l:1}})
 })
 
+test('Permanent levels, milestone payouts, Prestige and replayed online state',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const xpStep32='),h.indexOf('function xpCard32'))
+  const {level,add,match,chain}=new Function(src+
+    ';return {level:level32,add:addXP32,match:matchXP32,chain:chainXP32}')()
+  const s={coins:0}
+  assert.equal(level(s).title,'Rookie')
+  assert.equal(add(s,249),0)
+  assert.equal(add(s,501),30)
+  assert.equal(level(s).level,4)
+  for(const [n,title] of [[10,'Apprentice'],[20,'Challenger'],[30,'Veteran'],[40,'Elite'],[50,'Master'],
+    [70,'Grandmaster'],[90,'Legend'],[100,'Immortal']])assert.equal(level({xp:(n-1)*250}).title,title)
+  s.xp=24999
+  assert.equal(add(s,1),10)
+  assert.equal(level(s).prestige,1)
+  const entries=Array.from({length:100},(_,i)=>({by:i%2}))
+  assert.equal(chain(s,123,entries.slice(0,99),1),245)
+  assert.equal(chain(s,123,entries,1),205)
+  assert.equal(chain(JSON.parse(JSON.stringify(s)),123,entries,1),0)
+  assert.equal(chain(s,124,entries,1),450)
+  assert.equal(match(50,true,3,1,true).total,635)
+  assert.equal(match(0,false,0,0,false).total,15)
+})
+
+test('Cosmetics require funds and cannot be purchased twice',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const shop32='),h.indexOf('function shopFace32'))
+  const {shop,buy}=new Function(src+';return {shop:shop32,buy:buy32}')()
+  for(const [group,[,items]] of shop.entries())for(const [i,[name,cost]] of items.entries()){
+    if(!cost)continue
+    const s={coins:cost-1}
+    assert.equal(buy(s,group,i),false)
+    s.coins=cost*2
+    assert(buy(s,group,i))
+    assert.equal(buy(s,group,i),false)
+    assert.deepEqual(s,{coins:cost,collection:[name]})
+  }
+})
+
 test('Century Club unlocks once at 100 shared links, including saved best chains',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('const centuryGoal='),h.indexOf('function line24('))
