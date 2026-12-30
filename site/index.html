@@ -901,7 +901,11 @@ body #switch27 button[aria-pressed=true]{background:#bca6ff}
 .searchLine26 button{color:#181534;background:#a7f34a;border:2px solid var(--edge);border-radius:12px;padding:12px}
 #search26 small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin:6px 0}
 #search26 .stat24{margin:6px 0}
-#welcome #clubOpen{display:block;margin:0 auto 15px;background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:15px;box-shadow:0 3px var(--edge);padding:11px 16px;font-size:15px}
+.clubLinks34{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:620px;margin:0 auto 15px}
+#welcome #seasonOpen{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffca65;color:#181534;border:2px solid #13112d;border-radius:15px;box-shadow:0 3px #13112d;font-size:16px;padding:10px 14px}
+#seasonOpen b{background:#181534;color:#fff4ce;font-size:13px;border-radius:9px;padding:4px 7px}
+@media(max-width:600px){.clubLinks34{max-width:410px;flex-direction:column}}
+#welcome #clubOpen{display:block;margin:0;background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:15px;box-shadow:0 3px var(--edge);padding:11px 16px;font-size:15px}
 #club24,.rows24{display:grid;gap:8px;min-width:0}
 .rows24{margin:12px 0;max-height:53dvh;overflow:auto;text-align:left}
 .stat24{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:var(--panel);border-radius:13px;border:2px solid var(--edge);font-size:15px;overflow-wrap:anywhere;line-height:1.25}
@@ -3437,7 +3441,12 @@ var qrcode = function() {
 <button id="local"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 9h.1m7.9 0h.1M9 12q3 3 6 0"/></svg><span>Same screen<small>Take turns · 2 players</small></span><i>→</i></button>
 </div>
 
-<button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button><button id="clubOpen">Player club</button><div class="foot20"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
+<button id="daily20"><span class="dayLogo">6</span><span>Daily Links<small id="today20"></small><span class="dailyTimer">Next puzzle in <b role="timer"></b></span></span><i>→</i></button>
+<div class="clubLinks34">
+<button id="seasonOpen"><span aria-hidden="true">🎟️</span>Season Pass <b>0 / 30</b></button>
+<button id="clubOpen">Player club</button>
+</div>
+<div class="foot20"><button id="history"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v5l4 2"/></svg>Game history</button></div></div><button id="back" hidden>← Play modes</button>
 <div id="lobby" hidden>
 <h2>Online play</h2>
 <div class="tabs"><button id="host">Create room</button><button id="join">Join room</button></div>
@@ -5540,12 +5549,16 @@ function openClub(tab=0){
  }
 }
 $('#clubOpen').onclick=()=>openClub()
+$('#seasonOpen').onclick=()=>openClub(4)
 function updateClub(){
  chat33()
  const s=club()
  document.body.dataset.wall=s.wall||0
  xpHeader32()
  $('#coinBalance b').textContent=s.coins.toLocaleString('en-US')
+ const pass=s.pass33?.id===seasonKey29()?s.pass33:null
+ const tier=Math.min(30,Math.floor((pass?.xp||0)/100))
+ $('#seasonOpen b').textContent=tier+' / 30'+(tier>(pass?.claimed||0)?' · Claim':'')
  $('#clubOpen').textContent='🏆 Player club  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Gift ready')
 }
 function rival24(id,name){
