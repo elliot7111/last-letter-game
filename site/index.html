@@ -386,8 +386,7 @@ body #game #heading{font-size:clamp(33px,4vw,47px);color:var(--type)}
 #game #bigLetter{font-size:clamp(76px,9vw,116px);font-weight:900;line-height:.98;color:var(--lime);-webkit-text-stroke:4px var(--ink);text-shadow:0 5px var(--ink)}
 #boardMeta small,#prevSub{font-size:15px;font-weight:600;color:var(--muted)}
 #boardMeta #prevTitle{display:block;font-size:clamp(22px,2.4vw,34px);line-height:1.12;overflow-wrap:anywhere;margin:3px 0;font-weight:850}
-.songBadge46{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap;margin-inline-start:6px;padding:3px 7px;border-radius:20px;background:#ffda82;color:#21183f;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:0}
-.songBadge46 svg{flex:none}
+.songBadge46{display:inline-block;vertical-align:middle;white-space:nowrap;margin-inline-start:6px;padding:3px 7px;border-radius:20px;background:#ffda82;color:#21183f;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:0}
 #prevTitle mark{background:var(--lime);color:var(--ink);border-radius:6px;padding:0 2px}
 #game section #prompt{font-size:16px;font-weight:500;margin:7px 0 14px;line-height:1.35;color:var(--muted)}
 #game section form{padding:0;background:none!important;border:0;box-shadow:none;gap:10px;margin:15px 0 12px;width:100%;max-width:none}
@@ -5572,7 +5571,7 @@ function songBadge46(title,entry){
  const badge=document.createElement('span')
  badge.className='songBadge46'
  badge.title='Listed as unreleased in the song catalog'
- badge.innerHTML='<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>Unreleased'
+ badge.textContent='Unreleased'
  title.append(badge)
 }
 function updateBoard(last,letter){
