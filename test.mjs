@@ -625,3 +625,60 @@ test('The answer lists hold no sales notes, credits or sentences',()=>{
     if(i!=='5')assert.equal(new Set(mains).size,mains.length,'repeated answer in list '+i)
   }
 })
+test('Back undoes one step or pop-up at a time and asks before leaving a match',()=>{
+  const {from}=lists57()
+  // A small stand-in for the browser's history and the page's screens.
+  const page=new Function(`
+    const entries=[null];let at=0,heard,press,left=false
+    const history={get state(){return entries[at]},
+      pushState(state){entries.length=++at;entries.push(state)},
+      go(n){at+=n;heard({state:entries[at]})}}
+    const window={addEventListener(type,fn){if(type==='popstate')heard=fn;else press=fn}},setTimeout=()=>1,clearTimeout=()=>{},queueMicrotask=()=>{}
+    class MutationObserver{observe(){}}
+    let step=0,ended=false,live=false,hosting=false,roomCode='',behind58=[],room=false
+    const seen={welcome:true,setup:false,lobby:false,waiting:false,game:false},asked=[]
+    const modal={open:false,close(){this.open=false}}
+    const ask=title=>{asked.push(title);modal.open=true;behind58=[]}
+    const home=()=>{for(const id in seen)seen[id]=id==='welcome';step=0}
+    const inRoom25=()=>room,localSetup=()=>seen.setup,roomMenu25=()=>{seen.lobby=false;seen.welcome=true}
+    const $=id=>{
+      const name=id.slice(1)
+      if(name==='proposed')return null
+      if(name==='back')return {click(){step?step--:home()}}
+      if(name==='homeLogo')return {click(){ask('Leave game?')}}
+      return {get hidden(){return !seen[name]}}
+    }
+    ${from('let place58=','async function startWithAccount(')}
+    return {seen,modal,asked,history,entries,show(change){change({set step(n){step=n},set behind(x){behind58=x},set room(x){room=x}});press({});syncBack58()},click(){press({})},
+      back(){if(!at)return left=true;history.go.call(null,-1)},get depth(){return at},get step(){return step},get left(){return left}}
+  `)()
+  const {seen,modal}=page
+  page.show(()=>{seen.welcome=false;seen.setup=true});page.show(s=>{s.step=1});page.show(s=>{s.step=2})
+  assert.equal(page.depth,3)
+  page.back();assert.equal(page.step,1)
+  page.back();assert.equal(page.step,0);assert.equal(seen.setup,true)
+  page.back();assert.equal(seen.welcome,true);assert.equal(page.depth,0)
+
+  const opened=[]
+  page.show(s=>{modal.open=true;s.behind=[]});page.show(s=>{s.behind=[{name:'player',open(){opened.push('player');modal.open=true}}]})
+  assert.equal(page.depth,2)
+  page.back();assert.deepEqual(opened,['player'])
+  page.show(s=>{modal.open=false;s.behind=[]});assert.equal(page.depth,0)
+
+  page.show(()=>{seen.welcome=false;seen.game=true});assert.equal(page.depth,5)
+  page.back();assert.deepEqual(page.asked,['Leave game?']);assert.equal(seen.game,true)
+  page.back();assert.equal(modal.open,false);assert.equal(seen.game,true)
+  // Browsers ignore places added without a click, so none may be added by Back itself.
+  assert.equal(page.entries.length,6);assert.equal(page.depth,3)
+  page.click();assert.equal(page.depth,5)
+  assert.equal(page.left,false)
+})
+test('Pop-ups remember the panel they came from',()=>{
+  const {from}=lists57()
+  const trail=new Function(from('function trail58(','modal.showModal=')+'return trail58')()
+  const shop={name:'shop'},player={name:'player'}
+  assert.deepEqual(trail([],player,null),[player])
+  assert.deepEqual(trail([player],shop,null),[player,shop])
+  assert.deepEqual(trail([player],shop,player),[])
+  assert.deepEqual(trail([],shop,{name:'shop'}),[])
+})

@@ -7487,6 +7487,7 @@ function passTime36(now){
 }
 function seasonScreen35(){
  syncSeason38()
+ next58={name:'season',open:()=>seasonScreen35()}
  ask('Season Pass','<div id="pass35"><div class="sky35">'+badge38+'<small></small><h3></h3><strong></strong><progress max="3000" aria-label="Season XP"></progress><div class="between35"><span></span><b></b></div></div><div class="between35 browse35"><strong>Tier rewards</strong><div class="between35"><button aria-label="Previous tiers">←</button><button aria-label="Next tiers">→</button></div></div><div id="track35" tabindex="0" role="region" aria-label="Season rewards"></div><div class="between35 bottom35"><span>Earn XP in matches and quests. Unclaimed rewards are collected automatically at the monthly reset. Duplicate items give 20 coins.</span><button id="claim35"></button></div><div role="status"></div></div>','Close')
  const root=$('#pass35'),track=$('#track35'),claim=$('#claim35'),s=club()
  const sets=button33(root,'Seasonal collections',()=>collections39(s))
@@ -8696,6 +8697,7 @@ function dailyWheel56(){
 }
 function openClub(tab=0){
  const s=club()
+ next58={name:'player',open:()=>openClub(tab)}
  ask('Player','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
  const root=$('#club24'),rows=root.querySelector('.rows24')
  root.querySelector('.summary24').textContent='🔥 '+count24(s.run,'win')+' in a row · Best '+s.best+' · 🪙 '+s.coins
@@ -10169,6 +10171,19 @@ function unlisted(){
 }
 
 }
+// Pop-ups can lead to other pop-ups. Remember which panels are behind this one, so Back returns to them.
+let behind58=[],panel58=null,next58=null,shut58=-1000
+const showModal58=modal.showModal.bind(modal),closeModal58=modal.close.bind(modal)
+function trail58(behind,from,to){
+ const trail=from?[...behind,from]:behind,at=to?trail.findIndex(x=>x.name===to.name):-1
+ return at<0?trail:trail.slice(0,at)
+}
+modal.showModal=()=>{
+ behind58=modal.open||performance.now()-shut58<60?trail58(behind58,panel58,next58):[]
+ panel58=next58;next58=null
+ showModal58();queueMicrotask(syncBack58)
+}
+modal.close=()=>{if(modal.open)shut58=performance.now();closeModal58()}
 function ask(title,body,label,fn){
  previewObserver40?.disconnect()
  $('#yes').disabled=false
@@ -10661,6 +10676,7 @@ function chat33(){
 function openShop32(group=0,personal=false){
  if(accepted33&&!live&&!personal){ask('Wager accepted','Withdraw consent in the lobby before spending your stake.','Close');return}
  const s=club()
+ next58={name:'shop',open:()=>openShop32(group,personal)}
  ask(personal?'Profile':'Coin shop','<div id="shop32"><div class="summary24"></div><div class="tabs24"></div><div class="goods32"></div><p role="status"></p></div>','Close')
  const root=$('#shop32'),goods=root.querySelector('.goods32'),message=root.querySelector('p')
  const current=profile?.face??picks[0],summary=root.querySelector('.summary24')
@@ -11017,7 +11033,7 @@ function stageSetup(n){
  $('#back').textContent=n?'← Back':'← Home'
  $('#hint').textContent=''
  if(!local)net('')
- window.scrollTo(0,0)
+ window.scrollTo(0,0);queueMicrotask(syncBack58)
 }
 forward.onclick=()=>{
  if(!step){
@@ -11255,6 +11271,7 @@ function account20(create=false,backup=null){
   return
  }
  if(profile){
+  next58={name:'account',open:()=>account20()}
   ask(profile.name,'<div class="accountBox"><button id="edit20">'+iconFace(profile.face)+' Profile</button><p>This account lives in this browser. Export a password-protected backup before clearing site data or moving devices.</p><button id="export20">Download backup</button><button id="logout20">Sign out</button><small id="msg20"></small></div>','Close')
   if(profile.club.handle)$('#question').textContent='@'+profile.club.handle
   $('#edit20').onclick=()=>openShop32(1,true)
@@ -11269,6 +11286,7 @@ function account20(create=false,backup=null){
   return
  }
  const title=backup?'Restore backup':create?'Create account':'Sign in'
+ next58={name:'account',open:()=>account20(create,backup)}
  ask(title,'<div class="accountBox"><p>Saved in this browser only. Use a backup to switch devices. Passwords cannot be recovered.</p><label>Player name<input id="user20" autocomplete="username" maxlength="18" placeholder="2–18 letters, spaces or numbers"></label><label>Password<input id="pass20" type="password" maxlength="128" autocomplete="'+(create?'new':'current')+'-password" placeholder="At least 8 characters"></label><label id="trust22"><input type="checkbox" checked id="keep22">Keep me signed in on this device</label><small id="msg20" role="alert"></small><button id="submit20">'+title+'</button><button id="switch20">'+(create||backup?'Back to sign in':'Create account')+'</button><label class="upload20">Import backup<input type="file" id="import20" accept=".json"></label></div>','Close')
  const err=$('#msg20'),submit=$('#submit20')
  if(create)$('#details .accountBox p').textContent='Your unique username will be searchable. Your password and progress stay in this browser. Download a backup to keep access on another device.'
@@ -11382,6 +11400,7 @@ function openDaily20(){
   Object.assign(s,{day,shared:false,route:[],hints:0,done:false,moves:0})
  }
  const route=s.route
+ next58={name:'daily',open:()=>openDaily20()}
  ask('Daily Links','<div id="puzzle20"></div>','Close')
  function paint(){
   if(day!==todayIndex()){openDaily20();return}
@@ -11452,6 +11471,62 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDail
 window.addEventListener('pageshow',updateDailyClock)
 $('#daily20').onclick=openDaily20
 home20()
+// Back on the mouse, browser or phone goes through the browser's history. Every setup step, screen and pop-up
+// gets a place there, so Back undoes one thing at a time and only leaves the site from the main screen.
+// Browsers skip places that a page adds without a click or key press. So rooms and matches start with a few to spare,
+// and used ones are only filled up again after the next click. Otherwise two quick presses could end a match.
+let place58=history.state?.place58||0,moving58=0,touched58=false
+function depth58(){
+ // A match is one screen, so pop-ups during play never touch the history.
+ if(!$('#game').hidden)return 5
+ const screen=inRoom25()?($('#lobby').hidden?3:4):$('#welcome').hidden?1+($('#waiting').hidden||localSetup()?step:0):0
+ return screen+(modal.open?1+behind58.length:0)
+}
+function syncBack58(){
+ if(moving58)return
+ const want=depth58()
+ try{
+  while(touched58&&place58<want){history.pushState({place58:place58+1},'');place58++}
+ }catch{/* The browser limits how often this may happen. The next screen tries again. */}
+ if(place58>want){
+  // Something was closed with its own button, so its place goes too.
+  moving58=setTimeout(()=>{moving58=0;place58=want},500)
+  history.go(want-place58)
+ }
+}
+function goBack58(){
+ if(modal.open){
+  // Other players wait for this decision, so it needs a real answer.
+  if($('#proposed'))return false
+  const from=behind58.at(-1)
+  modal.close();from?.open()
+ }else if(!$('#game').hidden){
+  if(!ended)$('#homeLogo').click()
+  else if(live)ask('Leave the room?',hosting?'<p>Leaving closes the room for everyone, so there’s no rematch.</p>':'<p>You’ll miss the rematch.</p>','Leave room',home)
+  else home()
+ }else if(inRoom25()){
+  if($('#lobby').hidden)ask('Leave the room?',hosting?'<p>Leaving closes the room for everyone.</p>':'<p>You are still in room '+roomCode+'.</p>','Leave room',home)
+  else roomMenu25()
+ }else{$('#back').click();return true}
+ return false
+}
+window.addEventListener('popstate',e=>{
+ const own=moving58
+ clearTimeout(moving58);moving58=0;touched58=false
+ place58=e.state?.place58||0
+ // Setup steps can be skipped several at a time from the browser's history list. Anything else goes one by one.
+ if(!own)for(let now=depth58();now>place58;now=depth58())if(!goBack58()||depth58()>=now)break
+ syncBack58()
+})
+for(const type of ['mousedown','pointerup','touchend','keydown'])window.addEventListener(type,e=>{
+ if(e.key==='Escape')return
+ touched58=true;syncBack58()
+},true)
+try{history.scrollRestoration='manual'}catch{}
+const screens58=new MutationObserver(syncBack58)
+for(const id of ['welcome','setup','lobby','waiting','game'])screens58.observe($('#'+id),{attributes:true,attributeFilter:['hidden']})
+screens58.observe(modal,{attributes:true,attributeFilter:['open']})
+queueMicrotask(syncBack58)
 async function startWithAccount(){
  try{
   if(localStorage.getItem(rememberId)){

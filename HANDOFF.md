@@ -16,7 +16,16 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: much bigger and cleaner answer lists
+### 2026-12-31, HannesVarga with Claude: the Back button works inside the game
+
+- Back on the mouse, in the browser or on a phone now undoes one thing at a time instead of leaving the site: it closes a pop-up (or returns to the panel it came from), goes back a setup step, or goes from the lobby to the menu while keeping the room. On the main screen it leaves the site as before.
+- During a match Back asks "Leave game?" first. After a match online it asks before leaving the room, so a rematch isn't lost by accident.
+- How it works: `depth58` counts how deep the player is, `syncBack58` gives each step a place in the browser's history, and `goBack58` does one step back. Screens and pop-ups are watched, so new ones work without extra code.
+- A new panel that leads to other pop-ups can set `next58={name,open}` right before its `ask(...)`. Back then returns to it. See `openClub`.
+- Browsers skip history places that were added without a click. That is why a match starts with a few spare places and they are only filled up again after a click or key press.
+- Two tests added.
+
+### 2026-12-31, HannesVarga with Claude: much bigger and cleaner answer lists (`3bd9ac6`)
 
 - Every category got the well-known answers it was missing, from Wikidata. Footballers 49,000 → 79,000, Animals 300 → 16,000, Brands 3,200 → 12,000, Video games 11,600 → 20,000, Movies & series 53,000 → 66,000. Kosovo and four capitals were added too.
 - They are in a new data line, `#more57`, one text per category with the best-known answers first. `moreAnswers57` puts them in front of the older lists when a category is chosen. The computer picks from the front, so it now names people you have heard of.
@@ -24,7 +33,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Bands count without "The" (Weeknd, Beatles). Films and games that are only a number (1917, 2048) are read digit by digit, as Songs already did. See `digitTitles57`.
 - Music artists also accepts artists with Wikipedia pages in 20 or more languages, even without a place in the listener list. The category text says so.
 - Removed junk: game titles with "(US sales)" and similar, and film credits or whole sentences in the actor list.
-- The first download grows by about 2.5 MB, roughly a quarter. Start-up time is the same.
+- The first download grows by about 2.8 MB, from 9.6 to 12.4 MB. Start-up time is the same.
 - Very obscure names were left out, so a category is still a challenge.
 - In an online room everyone needs the new version, so reload tabs that were open before the update.
 - Three tests added.
