@@ -533,3 +533,33 @@ test('Song aliases share identities, respect prior credits and support artist-qu
  assert.ok(database.has('RENTAL'))
  assert.equal(database.get('RENTAL'),database.get('CHACHING'))
 })
+
+test('The daily wheel pays the slice it lands on, once a day',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const coinSlices56='),h.indexOf('function dailyWheel56'))
+  const {slices,claim}=new Function(src+';return {slices:coinSlices56,claim:claimSpin56}')()
+  assert.deepEqual([...new Set(slices)].sort((a,b)=>a-b),[10,20,50,75])
+  slices.forEach((n,i)=>{
+    const s={coins:5}
+    assert.equal(claim(s,100,i),n)
+    assert.equal(claim(s,100,i),0)
+    assert.equal(s.coins,5+n)
+    assert.equal(claim(s,101,i),n)
+  })
+  const s={coins:5}
+  assert.equal(claim(s,100,slices.length),0)
+  assert.deepEqual(s,{coins:5})
+})
+
+test('Ranked rewards first and second place, and everyone else loses points',()=>{
+  const h=readFileSync('site/index.html','utf8')
+  const src=h.slice(h.indexOf('const rankPoints29='),h.indexOf('const winCoins29='))
+  const change=(count,winners,placements,mode=4,teams=false)=>new Function('players','placements29','mode','teams29','won29',
+    src+';return players.map((_,i)=>rankChange29(i))')(Array(count).fill(''),placements,mode,()=>teams,i=>winners.includes(i))
+  assert.deepEqual(change(2,[0],[1]),[25,-10])
+  assert.deepEqual(change(3,[2],[0,1]),[-10,10,25])
+  assert.deepEqual(change(5,[1],[4,0,3,2]),[-10,25,10,-10,-10])
+  assert.deepEqual(change(4,[0,2],[1,3],4,true),[25,-10,25,-10])
+  assert.deepEqual(change(3,[0,1],[2],7),[25,25,-10])
+  assert.deepEqual(change(3,[2],[],7),[-10,-10,25])
+})

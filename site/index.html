@@ -1220,6 +1220,15 @@ body #welcome .modes #online.return25{font-size:clamp(18px,2.1vw,24px)}
  #game #roulette.landed29 #drawResult{font-size:24px}
  #game #roulette.landed29 #drawDetail{font-size:15px;max-width:50ch}
 }
+.wheel56{display:grid;justify-items:center;text-align:center}
+.wheel56 p{margin:0}
+.rim56{width:min(300px,68vw,44dvh);aspect-ratio:1;position:relative;margin:34px auto 26px;border:6px solid #17132d;border-radius:50%;box-shadow:0 0 0 4px #ad91ff,0 0 0 9px #17132d,0 7px 0 9px #17132d}
+.rim56:before{content:'';position:absolute;top:-22px;left:calc(50% - 17px);z-index:2;border:17px solid transparent;border-top:33px solid #fffaf0;border-bottom:0;filter:drop-shadow(0 3px #17132d) drop-shadow(0 0 2px #17132d)}
+.disc56,.disc56 span{position:absolute;inset:0;border-radius:50%}
+.disc56 span{display:flex;justify-content:center;padding-top:9%}
+.disc56 b{height:fit-content;font-size:clamp(19px,min(6.4vw,4.2dvh),28px);font-weight:900;line-height:1;color:#191335}
+.disc56:after{content:'🪙';display:grid;place-items:center;position:absolute;inset:36%;background:#181733;border:4px solid #fff9f0;border-radius:50%;font-size:min(34px,5dvh)}
+.wheel56 strong{min-height:1.3em;font-size:26px;line-height:1.3}
 #extras29:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:12px auto}
 #extras29 :is(span,button,select){background:var(--panel);color:var(--type);border:2px solid var(--edge);border-radius:13px;font-size:14px;padding:8px 12px;font-weight:800;max-width:100%;overflow-wrap:anywhere}
 #extras29 button{background:#bdadff;color:#181534}
@@ -7621,8 +7630,16 @@ function season29(s){
  if(s.season?.month!==month)s.season={month,points:0,peak:0}
  return s.season
 }
+// First and second place gain rank points, everyone else loses some.
+// With only two players or two sides, second place is simply the loss.
+const rankPoints29=(place,entrants)=>place===1?25:place===2&&entrants>2?10:-10
+function rankChange29(i){
+ if(won29(i))return rankPoints29(1,players.length)
+ const second=!teams29()&&mode!==7&&placements29.at(-1)===i
+ return rankPoints29(second?2:3,players.length)
+}
 const winCoins29=run=>Math.min(25,5+2*(run-1))
-function progress29(s,me,won){
+function progress29(s,me,won,change=won?25:-10){
  const news=[]
  s.mastery??={}
  for(const e of chain){
@@ -7637,7 +7654,7 @@ function progress29(s,me,won){
  }
  if(live&&rules.ranked){
   const r=season29(s),old=r.points
-  r.points=Math.max(0,old+(won?25:-10))
+  r.points=Math.max(0,old+change)
   const level=rank29(r.points)
   news.push(ranks29[level]+' · '+(r.points>old?'+':'')+(r.points-old)+' RP')
   if(level>r.peak){r.peak=level;s.coins+=20;news.push('Promotion · +20 coins')}
@@ -7808,7 +7825,7 @@ function progressPanel29(rows,s){
  const bar=note33(rank,'','progress')
  bar.max=100;bar.value=top?100:r.points%100;bar.setAttribute('aria-label','Rank progress');bar.style.setProperty('--fill36','#80d7ff')
  note33(rank,'Turn on Ranked in an online lobby to earn rank points (RP). Your rank resets on the first of each month at midnight UTC.','p')
- item(rank,'Win','+25 RP');item(rank,'Loss','−10 RP');item(rank,'First time at each higher rank this month','+20 coins')
+ item(rank,'1st place','+25 RP');item(rank,'2nd place','+10 RP','With three or more players');item(rank,'Everyone else','−10 RP','Also the loser of a two-player, team or Impostor game');item(rank,'First time at each higher rank this month','+20 coins')
  const guide=section('How levels work')
  note33(guide,'You keep your XP every season. Each '+xpStep32+' XP earns a level and 10 coins. Prestige starts after level 100.','p')
  for(const [label,xp] of [['Correct answer',5],['Finish a match',15],['Win a match',50],['Each extra win in a streak',10],['Solve Daily Links',30],['Earn a badge',100],['Reach 100 links in a match',200]])item(guide,label,'+'+xp+' XP')
@@ -8582,6 +8599,51 @@ function playerSearch26(rows){
  if(remote&&s.handle)run('list')
 }
 
+// One spin a day. Every slice is equally likely, so the wheel shows the real odds.
+const coinSlices56=[10,20,50,10,20,75,10,20]
+function claimSpin56(s,day,slice){
+ if(s.claimed===day||!coinSlices56[slice])return 0
+ s.claimed=day;s.coins+=coinSlices56[slice]
+ return coinSlices56[slice]
+}
+function dailyWheel56(){
+ const s=club(),size=360/coinSlices56.length,colors={10:['#ad91ff','#78ddf0','#ffacdf'],20:['#99e649','#ffac52','#68e1aa'],50:['#ff829b'],75:['#ffe07a']},used={}
+ if(s.claimed===todayIndex())return openClub()
+ ask('Daily coin wheel','<div class="wheel56"><p>One free spin every day.</p><div class="rim56"><div class="disc56"></div></div><strong role="status"></strong></div>','Spin',()=>{})
+ const root=$('#details .wheel56'),disc=root.querySelector('.disc56'),result=root.querySelector('strong'),go=$('#yes')
+ const fills=coinSlices56.map(n=>colors[n][used[n]=(used[n]??-1)+1])
+ disc.style.background='conic-gradient(from '+-size/2+'deg,'+fills.map((c,i)=>c+' '+i*size+'deg '+(i+1)*size+'deg').join(',')+')'
+ coinSlices56.forEach((n,i)=>{
+  const item=document.createElement('span'),label=document.createElement('b')
+  item.style.transform='rotate('+i*size+'deg)';label.textContent=n
+  item.append(label);disc.append(item)
+ })
+ go.onclick=()=>{
+  if(s!==club())return modal.close()
+  const slice=randomIndex(coinSlices56.length),shown=$('#coinBalance b').textContent,won=claimSpin56(s,todayIndex(),slice)
+  if(!won){modal.close();return openClub()}
+  // The coins are saved before the wheel moves, so closing or reloading never loses or repeats a spin.
+  persist20();home20()
+  $('#coinBalance b').textContent=shown
+  go.disabled=true;$('#cancel').hidden=true;result.textContent='Spinning…'
+  const angle=1800-slice*size+(randomIndex(31)-15),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  disc.style.transform='rotate('+angle+'deg)'
+  let ticks,prev=0
+  if(!reduced){
+   const anim=disc.animate([{transform:'rotate(0deg)'},{transform:'rotate('+angle+'deg)'}],{duration:3200,easing:'cubic-bezier(.16,.67,.23,1)'})
+   ticks=setInterval(()=>{
+    const now=Math.round((anim.effect.getComputedTiming().progress||0)*angle/size)
+    if(now!==prev){prev=now;if(root.isConnected&&modal.open)playFX(2)}
+   },90)
+  }
+  setTimeout(()=>{
+   clearInterval(ticks);updateClub()
+   if(!root.isConnected||!modal.open)return
+   result.textContent='🪙 +'+won+' coins!';playFX(1)
+   go.disabled=false;go.textContent='Collect';go.onclick=()=>{modal.close();openClub()};go.focus()
+  },reduced?30:3250)
+ }
+}
 function openClub(tab=0){
  const s=club()
  ask('Player','<div id="club24"><div class="summary24"></div><div class="tabs24"></div><div class="rows24"></div></div>','Close')
@@ -8598,10 +8660,7 @@ function openClub(tab=0){
   line24(rows,'Daily & weekly quests','Complete quests to earn coins and XP.','Open',()=>openClub(4))
   line24(rows,'Win rewards','5 coins for a win, then 2 more for each win in a row, up to 25 per win. A loss resets the streak.')
   const claimed=s.claimed===todayIndex()
-  line24(rows,'Daily gift','10 coins each day · Resets at midnight UTC',claimed?'Claimed':'Claim +10',claimed?null:()=>{
-   if(s.claimed===todayIndex())return
-   s.claimed=todayIndex();s.coins+=10;playFX(1);persist20();home20();openClub()
-  })
+  line24(rows,'Daily coin wheel','Spin once a day for 10, 20, 50 or 75 coins · Resets at midnight UTC',claimed?'Come back tomorrow':'Spin',claimed?null:()=>{modal.close();dailyWheel56()})
  }else if(tab===3){
   progressPanel29(rows,s)
  }else if(tab===1){
@@ -8631,7 +8690,7 @@ function updateClub(){
  const pass=s.pass33?.id===seasonKey29()?s.pass33:null
  const tier=Math.min(30,Math.floor((pass?.xp||0)/100))
  $('#seasonOpen b').textContent=tier+' / 30'+(tier>(pass?.claimed||0)?' · Claim':'')
- $('#clubOpen').textContent='🏆 Player  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Gift ready')
+ $('#clubOpen').textContent='🏆 Player  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Spin ready')
 }
 function rival24(id,name){
  let x=club().contacts.find(c=>c.id===id)
@@ -8736,7 +8795,7 @@ function finishStats24(){
   }
  }
  if(roster24[me])roster24[me].run=s.run
- const rivalry=rivalResults29(me,s),progress=progress29(s,me,won)
+ const rivalry=rivalResults29(me,s),progress=progress29(s,me,won,rankChange29(me))
  const bonus=bonus33(s,me,won)
  const earned=unlock24()
  if(s.centuryRound===roundStart24)earned.push(centuryGoal[0])
@@ -10857,7 +10916,7 @@ function paintRules(readOnly){
   'How many of each per player',
   rules.vote?'Back them up and the others decide':'Only listed answers count',
   '4, 6 or 8 players · Alternate teams share lives. Revive sits out.',
-  'Monthly ranks · Win 25 RP or lose 10 RP',
+  'Monthly ranks · 1st +25 RP, 2nd +10 RP, others −10 RP. With two players or teams, the loser drops 10 RP.',
   'Listed answers on J, Q, X or Z earn a lifeline',
   'Final two start at 15s or less. Every two turns the cap drops 2s to 3s.',
   'Eliminated players can add one extra wheel slice per game',
