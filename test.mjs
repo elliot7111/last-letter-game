@@ -117,9 +117,10 @@ test('Category changes stay within the pool and exclude the current category',()
 test('Win coins grow with streaks, promotions pay once, mastery counts own listed answers',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('const ranks29='),h.indexOf('function progressPanel29'))
-  const {award,coins,season}=new Function('chain','rules','live','count24',src+
+  const told=[]
+  const {award,coins,season}=new Function('chain','rules','live','count24','unlocked62','categories',src+
     ';return {award:progress29,coins:winCoins29,season:season29}')(
-    [{cat:0,by:0,id:'A'},{cat:0,by:1,id:'B'},{cat:0,by:0}],{ranked:1},true,String)
+    [{cat:0,by:0,id:'A'},{cat:0,by:1,id:'B'},{cat:0,by:0}],{ranked:1},true,String,(...x)=>told.push(x.slice(0,2)),['Footballers'])
   assert.deepEqual([1,2,3,11,30].map(coins),[5,7,9,25,25])
   const s={coins:0,owned:[],mastery:{0:24},run:1}
   season(s).points=75
@@ -127,6 +128,7 @@ test('Win coins grow with streaks, promotions pay once, mastery counts own liste
   assert.equal(s.coins,25)
   assert.equal(s.mastery[0],25)
   assert.deepEqual(s.owned,[6])
+  assert.deepEqual(told,[['Title unlocked','Football Master']])
   award(s,0,false)
   assert.equal(s.coins,25)
   assert.equal(s.season.points,90)
@@ -143,7 +145,7 @@ test('Rivalries compare elimination order and skip teammates and anonymous guest
   const stats=new Function('teams','me',`
     const players=['A','B','C','D','Guest'], roster24=players.map(id=>({id:id==='Guest'?'':id}))
     const profile=true, live=true, mode=4, winner=2, placements29=[3,4,0,1], contacts={}
-    const teams29=()=>teams, won29=i=>i%2===0, rival24=id=>contacts[id]??={}
+    const teams29=()=>teams, mate63=(a,b)=>teams&&a%2===b%2, won29=i=>i%2===0, rival24=id=>contacts[id]??={}
     ${src}
     rivalResults29(me,roster24[me]);return contacts`)
   assert.deepEqual(stats(false,0),{B:{w:0,l:1},C:{w:0,l:1},D:{w:1,l:0}})
@@ -193,10 +195,11 @@ test('Cosmetics require funds and cannot be purchased twice',()=>{
 test('Century Club unlocks once at 100 shared links, including saved best chains',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('const centuryGoal='),h.indexOf('function line24('))
-  const create=new Function('s',`
-    const club=()=>s,roundStart24=123,persist20=()=>{}
+  const told=[]
+  const create=(...a)=>new Function('s','told',`
+    const club=()=>s,roundStart24=123,persist20=()=>{},unlocked62=(...x)=>told.push(x.slice(0,2))
     ${src}
-    return unlockCentury`)
+    return unlockCentury`)(...a,told)
   const s={longest:55,coins:12,badges:[2,6]}
   const check=create(s)
   check(99)
@@ -206,6 +209,8 @@ test('Century Club unlocks once at 100 shared links, including saved best chains
   assert.deepEqual(s.badges,[2,6,7])
   check(100);check(101);create(s)(200)
   assert.equal(s.coins,17)
+  // One notification, not one per answer.
+  assert.deepEqual(told,[['Achievement unlocked','Century Club']])
   const veteran={longest:100,coins:0,badges:[]}
   create(veteran)()
   assert.deepEqual(veteran.badges,[7])
@@ -554,14 +559,19 @@ test('The daily wheel pays the slice it lands on, once a day',()=>{
 test('Ranked rewards first and second place, and everyone else loses points',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('const rankPoints29='),h.indexOf('const winCoins29='))
-  const change=(count,winners,placements,mode=4,teams=false)=>new Function('players','placements29','mode','teams29','won29',
-    src+';return players.map((_,i)=>rankChange29(i))')(Array(count).fill(''),placements,mode,()=>teams,i=>winners.includes(i))
+  const change=(count,winners,placements,mode=4,teams=false,party33={})=>new Function('players','placements29','mode','teams29','won29','sides63','party33',
+    src+';return players.map((_,i)=>rankChange29(i))')(Array(count).fill(''),placements,mode,()=>teams,i=>winners.includes(i),()=>party33.teams63,party33)
   assert.deepEqual(change(2,[0],[1]),[25,-10])
   assert.deepEqual(change(3,[2],[0,1]),[-10,10,25])
   assert.deepEqual(change(5,[1],[4,0,3,2]),[-10,25,10,-10,-10])
   assert.deepEqual(change(4,[0,2],[1,3],4,true),[25,-10,25,-10])
   assert.deepEqual(change(3,[0,1],[2],7),[25,25,-10])
   assert.deepEqual(change(3,[2],[],7),[-10,-10,25])
+  // Teams of two: the team that lost the final is second, unless there were only two teams.
+  const cup=(teams63,pair,won63)=>({teams63,duels:[{pair,won63}]})
+  assert.deepEqual(change(8,[0,1],[],8,false,cup([0,0,1,1,2,2,3,3],[0,2,1,3],[0,1])),[25,25,10,10,-10,-10,-10,-10])
+  assert.deepEqual(change(4,[0,1],[],8,false,cup([0,0,1,1],[0,2,1,3],[0,1])),[25,25,-10,-10])
+  assert.deepEqual(change(8,[0],[],8,false,cup([0,0,1,1,2,2,3,3],[0,2,1,3],[0,1])),[25,-10,10,10,-10,-10,-10,-10])
 })
 
 function lists57(){
@@ -806,4 +816,67 @@ test('A personal frame is only for the player with that username',()=>{
   assert.equal(api.guardFrame61({id:'',frame:61}).frame,0)
   assert.equal(api.guardFrame61({id:'a'.repeat(32),frame:61}).frame,61)
   assert.equal(api.guardFrame61({id:'',frame:1}).frame,1)
+})
+test('A taken answer tells who gave it and under which name',()=>{
+  const {from}=lists57()
+  const say=new Function('players','clean',from('const sameTitle62=','let takenJob62')+'return takenText62')(['Ann','Bo'],x=>x.toUpperCase().replace(/[^A-Z]/g,''))
+  assert.equal(say({by:1,name:'Norway'},'norway',0),'Bo played it')
+  assert.equal(say({by:0,name:'Norway'},'Norway',0),'you played it')
+  assert.equal(say({by:0,name:'Norway'},'Norway',-1),'Ann played it')
+  assert.equal(say({by:1,name:'Netherlands'},'Holland',0),'Bo played Netherlands')
+  assert.equal(say({by:1,name:'Home Alone'},'Home Alone 2',0,true),'Same film or series as Home Alone')
+  assert.equal(say({by:1,name:'Room 7'},'Room 8',0),'Bo played Room 7')
+})
+test('A category is new until it has been played, and only in Chaos Wheel',()=>{
+  const {from}=lists57()
+  const fresh=new Function('at',`const {mode=1,ended=false,wheelPending=false,spin=-1,chain=[],category=0}=at
+    ${from('function newCategory62(','let shown62')}return newCategory62()`)
+  assert.equal(fresh({}),false)
+  assert.equal(fresh({chain:[{cat:0}]}),false)
+  assert.equal(fresh({chain:[{cat:3}]}),true)
+  // The whole round after a category swap or a detour, so every player sees it once.
+  assert.equal(fresh({spin:1,chain:[{cat:0}]}),true)
+  assert.equal(fresh({spin:16,chain:[{cat:0}]}),true)
+  assert.equal(fresh({spin:4,chain:[{cat:0}]}),false)
+  assert.equal(fresh({chain:[{cat:3}],wheelPending:true}),false)
+  assert.equal(fresh({chain:[{cat:3}],ended:true}),false)
+  assert.equal(fresh({chain:[{cat:3}],mode:5}),false)
+})
+test('Picked tournament teams stay, everyone else fills the open places',()=>{
+  const {from}=lists57()
+  const settle=new Function('randomIndex',from('function settle63(','function pickTeam63(')+'return settle63')(()=>0)
+  assert.deepEqual(settle([1,0,1,0],4),[1,0,1,0])
+  assert.deepEqual(settle([1,-1,1,-1],4),[1,0,1,0])
+  assert.deepEqual(settle([],4),[0,0,1,1])
+  // A third player on a team, or a team that no longer exists, gets another place.
+  assert.deepEqual(settle([0,0,0,3],4),[0,0,1,1])
+  for(let i=0;i<200;i++){
+    const picks=Array.from({length:8},()=>Math.floor(Math.random()*6)-1),teams=settle(picks,8,n=>Math.floor(Math.random()*n))
+    assert.deepEqual([0,1,2,3].map(k=>teams.filter(x=>x===k).length),[2,2,2,2])
+  }
+})
+test('A team tournament is two against two, and the turn goes back and forth',()=>{
+  const {from}=lists57()
+  const cup=new Function('teams63',`
+    let party33={queue:Array.from({length:teams63.length/2},(_,i)=>i),duels:[],teams63},players=teams63.map((_,i)=>'P'+i),out,turn,requiredLetter,lives,eventText,placements29=[],rules={uses:1,hearts:3}
+    const teamNames63=['Lime','Violet','Orange','Blue']
+    function clearClock(){}function render(){}function startCountdown(){}
+    ${partySection('function duel33()','function debitBank33()')}
+    ${from('function rival63(','// The team picker')}
+    duel33()
+    const play=(n,gone=[])=>{party33.last63={};for(const i of gone)out[i]='Gave up';const seen=[];for(let j=0;j<n;j++){seen.push(turn);party33.last63[teams63[turn]]=turn;turn=rival63(turn)}return seen}
+    return {play,party33,lives:()=>lives,out:()=>out,text:()=>eventText,places:placements29,lose:i=>{placements29.push(i);return advanceDuel33(i)},left:()=>placements29}`)
+  const a=cup([0,1,1,0,2,3,2,3])
+  assert.deepEqual(a.party33.pair,[0,1,3,2]);assert.equal(a.text(),'Semifinal · Lime team vs Violet team')
+  assert.deepEqual(a.play(6),[0,1,3,2,0,1]);assert.equal(a.lives()[0].hp,6)
+  assert.deepEqual(a.out(),[null,null,null,null,'Watching','Watching','Watching','Watching'])
+  // With one player left, a team still answers every other turn.
+  const b=cup([0,0,1,1]);assert.equal(b.party33.duels[0].stage,'Final')
+  assert.deepEqual(b.play(6,[1]),[0,2,0,3,0,2])
+  // Player 3 gives up, but their team wins and both are back for the final.
+  a.lose(3);assert.equal(a.party33.duels[0].won63.join(),'1,2')
+  assert.equal(a.text(),'Semifinal · Orange team vs Blue team');a.lose(5)
+  assert.deepEqual(a.party33.pair,[1,4,2,6]);assert.equal(a.text(),'Final · Violet team vs Orange team')
+  assert.equal(a.lose(4),false);assert.deepEqual(a.party33.duels.map(d=>d.stage),['Semifinal','Semifinal','Final'])
+  assert.deepEqual(a.party33.duels[2].won63,[1,2])
 })

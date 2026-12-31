@@ -16,6 +16,19 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
+### 2026-12-31, HannesVarga with Claude: tournament teams, taken answers, new categories, achievement pop-ups
+
+- Tournament can be played in teams of two (`rules.duos63`). The host switches it on in the lobby, everyone picks a team there, and the host can move or shuffle players. Players without a team are drawn into the open places (`settle63`). 4 players make one match, 8 make two semifinals and a final. After the game the host can choose Change teams for the rematch.
+- During a match `party33.teams63` holds the team number per player, `sides63()` returns it, and `mate63(a,b)` says if two players are on the same team, also for the normal team battle. Use `mate63` instead of comparing odd and even seats. The turn goes back and forth between the teams (`rival63`). Teammates share their lives. If one gives up, the other plays on, and both are back for the next match. No coin wager with teams.
+- Ranked points in a team tournament go per team: with four teams the team that loses the final is second (+10 RP).
+- An answer that was already used gives a locked sound, shakes the field and shows Already taken with who played it, also when it was under another name (`showTaken62`).
+- When the Chaos Wheel changes the category, the wheel shows the category itself. During that round a yellow bar above the answer field says New category (`newCategory62`). It also shows after a passed vote and on the way back from a detour.
+- Achievements and category titles pop up at the top, one at a time, with a sound (`unlocked62(kind,name,detail,gain)`). They wait for the wheel and for a level-up message.
+- New sounds in `tunes60`: `taken`, `swap`, `badge`.
+- Four tests added.
+
+### 2026-12-31, Codex: Flying Cash (`f264aa3`)
+
 ### 2026-12-31, Codex: Flying Cash glow alignment
 
 - The mint pulse now starts outside the rank border, and the lives badge stays above the flying clip. Keep the glow offset matched to the 5px outer shadow in `.ring32`. The previous SVG circle scaled with the avatar and crossed the fixed-width border.
@@ -25,7 +38,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - The second personal frame has a winged money clip, a pulsing mint border and an ONLY YOURS label. Its owner can choose Wear it once on the main screen or equip it under Profile > Frames anytime.
 - `orbit61` now handles both frames. Keep the preview circle positioned relative so the artwork stays inside its card. The clip counter-rotates to stay upright. Reduced motion stops the orbit, wings and glow. The same browser-side ownership and guest checks apply to both frames.
 
-### 2026-12-31, HannesVarga with Claude: a personal frame
+### 2026-12-31, HannesVarga with Claude: a personal frame (`e8a842b`, `032b0e9`)
 
 - New avatar frame Wild horse, only for the player murran: a horse that gallops around the avatar. It is not in the shop. They get a message about it once on the main screen and find it under Profile > Frames. It needs a public username, claimed under Friends. Everyone in the room sees it.
 - `frames32[61]` has a fourth value, the username it belongs to in lower case. `mayWear61` compares it with the username the directory confirmed, and hides the frame while the owner plays as a guest. `guardFrame61` drops it from cards without an account.
