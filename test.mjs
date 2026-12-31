@@ -787,6 +787,7 @@ test('A personal frame is only for the player with that username',()=>{
     const frames32=[[1,'Classic',''],[5,'Orbit','']],inRoom25=()=>room,$=()=>({checked:anon})
     const validId24=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id)
     frames32[61]=[1,'Test frame','','someone']
+    frames32[62]=[1,'Flying Cash','','someone2']
     ${from('function mayWear61(','function xpCard32(')}
     return {mayWear61,guardFrame61,sign(p){profile=p},play(a,b){live=a;anon=b}}`)()
   const owner={handle:'SomeOne'},other={handle:'someone2'}
@@ -795,6 +796,9 @@ test('A personal frame is only for the player with that username',()=>{
   // Playing as a guest must not give the owner away.
   api.play(true,true);assert.equal(api.mayWear61(owner,61),false);api.play(true,false);assert.equal(api.mayWear61(owner,61),true)
   api.sign({club:other});assert.equal(api.mayWear61(other,61),false)
+  assert.equal(api.mayWear61(other,62),true)
+  assert.equal(api.guardFrame61({id:'',frame:62}).frame,0)
+  api.play(true,true);assert.equal(api.mayWear61(other,62),false);api.play(true,false)
   const part={handle:'some'}
   api.sign({club:part});assert.equal(api.mayWear61(part,61),false)
   api.sign({club:{}});assert.equal(api.mayWear61({},61),false)

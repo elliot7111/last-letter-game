@@ -1384,13 +1384,13 @@ body nav #level32{width:auto;min-width:42px;padding:4px 8px;display:flex;gap:7px
 .portrait.ring32:not([data-frame="0"]),.ring32:not([data-frame="0"])>.avatar,#shop32 .frames32 .ring32:not([data-frame="0"]) i{outline:2px dashed var(--halo);outline-offset:3px;filter:drop-shadow(0 0 5px var(--halo))}
 .portrait.ring32:not([data-frame="0"])>.avatar{outline:none;filter:none}
 .ring32[data-frame="61"]{--halo:#a6e86a}
-.portrait.ring32[data-frame="61"],.ring32[data-frame="61"]>.avatar,#shop32 .frames32 .ring32[data-frame="61"] i{outline:none;filter:none}
-/* Room for the horse, and it passes behind names and buttons. */
-.portrait.ring32[data-frame="61"]{margin-inline:7px 9px;z-index:0}
-.portrait.ring32[data-frame="61"]~*{position:relative;z-index:1}
-#members .ring32[data-frame="61"]>horse-ring{margin:3px 9px 3px 5px;z-index:0}
-#members .ring32[data-frame="61"]>horse-ring~*{position:relative;z-index:1}
-.xpHero32[data-frame="61"]>horse-ring,.level36 .ring32[data-frame="61"]>horse-ring{margin:8px 14px 8px 10px!important}
+.portrait.ring32:is([data-frame="61"],[data-frame="62"]),.ring32:is([data-frame="61"],[data-frame="62"])>.avatar,#shop32 .frames32 .ring32:is([data-frame="61"],[data-frame="62"]) i{outline:none;filter:none}
+/* Leave room for the orbit behind names and buttons. */
+.portrait.ring32:is([data-frame="61"],[data-frame="62"]){margin-inline:7px 9px;z-index:0}
+.portrait.ring32:is([data-frame="61"],[data-frame="62"])~*{position:relative;z-index:1}
+#members .ring32:is([data-frame="61"],[data-frame="62"])>horse-ring{margin:3px 9px 3px 5px;z-index:0}
+#members .ring32:is([data-frame="61"],[data-frame="62"])>horse-ring~*{position:relative;z-index:1}
+.xpHero32:is([data-frame="61"],[data-frame="62"])>horse-ring,.level36 .ring32:is([data-frame="61"],[data-frame="62"])>horse-ring{margin:8px 14px 8px 10px!important}
 horse-ring{position:relative;display:block;aspect-ratio:1;--size61:.46}
 horse-ring>.avatar{display:block;width:100%!important;height:100%!important;margin:0!important}
 .horse61,body nav button .horse61{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3;fill:none;stroke:none;filter:none;padding:0;margin:0}
@@ -1420,7 +1420,15 @@ horse-ring>.avatar{display:block;width:100%!important;height:100%!important;marg
 .gift61 .avatar{width:96px;height:96px}
 #shop32 #stage22 horse-ring{width:60px!important;margin:24px 0!important}
 .gift61+p{text-align:center;margin:0 0 14px}
-#shop32 .frames32 .ring32[data-frame="61"] i{position:relative;margin:20px 6px 12px}
+.money62 .glow62{stroke:#6fffc3;stroke-width:2.5;filter:drop-shadow(0 0 4px #44ffae);opacity:.74;animation:pulse62 2.1s ease-in-out var(--from61) infinite}
+.money62 .level62{animation:lap61 4.2s linear var(--from61) infinite reverse}
+.money62 .wing62{animation:flap62 .42s ease-in-out var(--from61) infinite alternate}
+.money62 .spark62{fill:#fff6a6;animation:spark62 1.05s ease-out var(--from61) infinite}
+@keyframes pulse62{0%,100%{opacity:.42}50%{opacity:.95}}
+@keyframes flap62{from{transform:rotate(-24deg)}to{transform:rotate(32deg) scaleY(.78)}}
+@keyframes spark62{from{opacity:1}to{opacity:0;transform:translate(-14px,7px)}}
+@media(prefers-reduced-motion:reduce){.money62 .level62{transform:rotate(-42deg)}}
+#shop32 .frames32 .ring32:is([data-frame="61"],[data-frame="62"]) i{position:relative;margin:20px 6px 12px;--size61:.45}
 #shop32 .tabs24{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:5px;margin:12px 0}
 #shop32 .tabs24 button{font-size:clamp(11px,3vw,14px);padding-inline:1px;min-width:0}
 @media(max-width:355px){#shop32 .tabs24{grid-template-columns:1fr 1fr}}
@@ -8028,16 +8036,24 @@ function horseArt61(){
   +leg(-23,-47,'p1',near)+leg(24,-45,'p3',near)
   +'</g>'
 }
-// Puts the horse around the avatar in this node, or takes it away again.
+function moneyArt62(){
+ const wing='<g class="wing62"><path fill="#fffdf4" d="M-3 -5Q10 -7 33 -23Q36 -10 24 -4L30 -5Q28 5 17 6L20 9Q13 16 0 10Z"/><path fill="#b9ddff" stroke="none" d="M0 1Q15 -4 23 -11Q20 -3 0 5M1 7L17 4Q13 10 1 10"/></g>'
+ return '<g transform="translate(0 -14)"><g class="level62"><g transform="rotate(-12)" stroke="#14182b" stroke-width="4" stroke-linejoin="round">'+
+  '<g transform="translate(25 -3) scale(1.2)">'+wing+'</g><g transform="translate(-25 -3) scale(-1.2 1.2)">'+wing+'</g>'+
+  '<rect x="-29" y="-11" width="58" height="32" rx="5" fill="#189765"/><path d="M-27 12H27" stroke="#baffcc"/>'+
+  '<rect x="-29" y="-20" width="58" height="31" rx="4" fill="#70f399"/><path d="M-23 -10L-18 -15H18L23 -10V2L18 6H-18L-23 2Z" fill="#19a566" stroke="none"/>'+
+  '<path fill="#ffb222" d="M-9 20V-17Q-9 -23 -3 -23H9V6Q9 12 3 12H-2V20Z"/><path stroke="#fff4a1" d="M-3 -17H4V3"/>'+
+  '<path class="spark62" stroke="none" d="M-41 10L-38 19L-29 22L-38 25L-41 34L-44 25L-53 22L-44 19Z"/></g></g></g>'
+}
 const lap61=4200
-function horseRing61(node,on){
+function orbit61(node,frame){
  const old=node.querySelector('.horse61')
- if(!!old===on)return
- if(!on){
+ if(old?.dataset.orbit===String(frame))return
+ if(old){
   const ring=old.closest('horse-ring')
   old.remove();ring?.replaceWith(...ring.childNodes)
-  return
  }
+ if(frame!==61&&frame!==62)return
  let spot=node.classList.contains('portrait')?node:node.querySelector(':scope>.avatar,:scope>i')
  if(!spot)return
  if(spot!==node&&spot.matches('.avatar')){
@@ -8045,17 +8061,21 @@ function horseRing61(node,on){
   const ring=document.createElement('horse-ring')
   ring.className='avatar';spot.replaceWith(ring);ring.append(spot);spot=ring
  }
- // The lap follows the clock, so the horse runs on when a card is drawn again.
- spot.insertAdjacentHTML('beforeend','<svg class="horse61" viewBox="0 0 100 100" aria-hidden="true" style="--from61:-'+Date.now()%lap61+'ms"><g transform="translate(50 50)"><g class="lap61"><g class="size61">'+horseArt61()+'</g></g></g></svg>')
+ // Stay in phase across card redraws.
+ const money=frame===62
+ spot.insertAdjacentHTML('beforeend','<svg data-orbit="'+frame+'" class="horse61'+(money?' money62':'')+'" viewBox="0 0 100 100" aria-hidden="true" style="--from61:-'+Date.now()%lap61+'ms">'+(money?'<circle class="glow62" cx="50" cy="50" r="52" fill="none"/>':'')+'<g transform="translate(50 50)"><g class="lap61"><g class="size61">'+(money?moneyArt62():horseArt61())+'</g></g></g></svg>')
 }
 // Tells the owner once that the frame is there: on the main screen, as soon as nothing else is open.
 function giftFrame61(){
  const s=club()
- if(s.gift61||!mayWear61(s,61)||modal.open||live||matchActive||$('#welcome').hidden)return
- s.gift61=1;persist20()
- ask('A frame just for you','<div class="gift61"></div><p>A wild horse that gallops around your avatar. Nobody else has it.</p>','Wear it',()=>{s.frame=61;persist20()})
+ if(modal.open||live||matchActive||$('#welcome').hidden)return
+ const frame=frames32.findIndex((f,i)=>f?.[3]&&!s['gift'+i]&&mayWear61(s,i))
+ if(frame<0)return
+ s['gift'+frame]=1;persist20()
+ const message=frame===62?'A winged money clip with a soft mint glow.':'A wild horse that gallops around your avatar. Nobody else has it.'
+ ask(frame===62?'Flying Cash':'A frame just for you','<div class="gift61"></div><p>'+(frame===62?'<strong>ONLY YOURS</strong><br>':'')+message+'</p>','Wear it',()=>{if(s===club()&&mayWear61(s,frame)){s.frame=frame;persist20()}})
  const box=$('.gift61')
- box.innerHTML=iconFace(picks[0]);ring32(box,{...xpCard32(s),frame:61})
+ box.innerHTML=iconFace(picks[0]);ring32(box,{...xpCard32(s),frame})
 }
 function ring32(node,card){
  if(!node||!card)return
@@ -8063,7 +8083,7 @@ function ring32(node,card){
  node.style.setProperty('--rank32',rankColors32[rank])
  node.classList.add('ring32')
  node.dataset.frame=frame
- horseRing61(node,frame===61)
+ orbit61(node,frame)
  const theme=themes38[frame-12]
  if(theme){
   node.dataset.season38=theme.name
@@ -8149,7 +8169,7 @@ function framesPanel32(rows,s,personal){
   ring32(b,{...card,frame:i,lvl:Math.max(n,card.lvl)})
   b.title=name+' frame · '+b.querySelector('small').textContent
   b.onclick=()=>{s.frame=i;persist20();openShop32(5,personal)}
-  if(mine)note33(b,'Only yours','small').className='rarity39 Celestial'
+  if(mine)note33(b,i===62?'ONLY YOURS':'Only yours','small').className='rarity39 Celestial'
   else rarityTag39(b,[0,0,40,60,90,120,160,180,0,0,125,175][i],i===8||i===9||i>=12)
   frames.append(b)
  })
@@ -11265,6 +11285,7 @@ for(const t of themes38){
 }
 // Personal frames have a fixed number, so new season frames never change what someone has equipped.
 frames32[61]=[1,'Wild horse','','murran']
+frames32[62]=[1,'Flying Cash','','ogren123']
 // Append after seasonal rewards to keep existing saved background IDs stable.
 shop32[0][1].push(['My photo',3000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
 let faces=[0,1],picks=[0,1,0]

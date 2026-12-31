@@ -4,7 +4,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Now
 
-- In progress: nothing.
+- In progress: nothing. Personal frames use fixed slots 61 and 62. Use 63 or higher for the next one.
 - Known problems: none written down yet.
 - Not tested yet: a full ranked match online with three or more real players since the points changed. The scoring itself has tests.
 - To add a missing answer: put it in `byHand57` in `site/index.html`, under the category number, as `Name|other name|other name` (songs: `Title|Artist`).
@@ -15,6 +15,11 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP.
 
 ## Log
+
+### 2026-12-31, Codex: Flying Cash
+
+- The second personal frame has a winged money clip, a pulsing mint border and an ONLY YOURS label. Its owner can choose Wear it once on the main screen or equip it under Profile > Frames anytime.
+- `orbit61` now handles both frames. Keep the preview circle positioned relative so the artwork stays inside its card. The clip counter-rotates to stay upright. Reduced motion stops the orbit, wings and glow. The same browser-side ownership and guest checks apply to both frames.
 
 ### 2026-12-31, HannesVarga with Claude: a personal frame
 
