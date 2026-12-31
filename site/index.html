@@ -8048,7 +8048,7 @@ function horseRing61(node,on){
  // The lap follows the clock, so the horse runs on when a card is drawn again.
  spot.insertAdjacentHTML('beforeend','<svg class="horse61" viewBox="0 0 100 100" aria-hidden="true" style="--from61:-'+Date.now()%lap61+'ms"><g transform="translate(50 50)"><g class="lap61"><g class="size61">'+horseArt61()+'</g></g></g></svg>')
 }
-// Tells the owner once that the frame is there.
+// Tells the owner once that the frame is there: on the main screen, as soon as nothing else is open.
 function giftFrame61(){
  const s=club()
  if(s.gift61||!mayWear61(s,61)||modal.open||live||matchActive||$('#welcome').hidden)return
@@ -10616,6 +10616,7 @@ modal.showModal=()=>{
  showModal58();queueMicrotask(syncBack58)
 }
 modal.close=()=>{if(modal.open)shut58=performance.now();closeModal58()}
+modal.addEventListener('close',()=>setTimeout(giftFrame61,500))
 function ask(title,body,label,fn){
  previewObserver40?.disconnect()
  $('#yes').disabled=false
@@ -11263,7 +11264,7 @@ for(const t of themes38){
  shop32[0][1].push([t.wall,0])
 }
 // Personal frames have a fixed number, so new season frames never change what someone has equipped.
-frames32[61]=[1,'Wild horse','','murrran']
+frames32[61]=[1,'Wild horse','','murran']
 // Append after seasonal rewards to keep existing saved background IDs stable.
 shop32[0][1].push(['My photo',3000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
 let faces=[0,1],picks=[0,1,0]
@@ -11751,7 +11752,6 @@ function useProfile20(p,v){
  $('#anon').checked=false;$('#nickname').disabled=false
  $('#name1').value=$('#nickname').value=p?.name||''
  applyHandle26();incoming29=false;alert26(false);pulse55(true);setTimeout(pending26,400)
- setTimeout(giftFrame61,700)
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }
@@ -11876,6 +11876,7 @@ function puzzle20(day){
 }
 function home20(){
  syncSeason38()
+ setTimeout(giftFrame61,700)
  if(creditBadges32())persist20()
  unlockCentury()
  updateClub()

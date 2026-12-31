@@ -18,7 +18,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ### 2026-12-31, HannesVarga with Claude: a personal frame
 
-- New avatar frame Wild horse, only for the player murrran: a horse that gallops around the avatar. It is not in the shop. They get a message about it once after signing in and find it under Profile > Frames. Everyone in the room sees it.
+- New avatar frame Wild horse, only for the player murran: a horse that gallops around the avatar. It is not in the shop. They get a message about it once on the main screen and find it under Profile > Frames. It needs a public username, claimed under Friends. Everyone in the room sees it.
 - `frames32[61]` has a fourth value, the username it belongs to in lower case. `mayWear61` compares it with the username the directory confirmed, and hides the frame while the owner plays as a guest. `guardFrame61` drops it from cards without an account.
 - The number 61 is fixed, so new season frames in `themes38` don't move it. Give the next personal frame a fixed number above 61.
 - `horseRing61` places the drawing. A picture can't hold other elements, so the avatar gets a `horse-ring` holder of the same size.

@@ -795,6 +795,8 @@ test('A personal frame is only for the player with that username',()=>{
   // Playing as a guest must not give the owner away.
   api.play(true,true);assert.equal(api.mayWear61(owner,61),false);api.play(true,false);assert.equal(api.mayWear61(owner,61),true)
   api.sign({club:other});assert.equal(api.mayWear61(other,61),false)
+  const part={handle:'some'}
+  api.sign({club:part});assert.equal(api.mayWear61(part,61),false)
   api.sign({club:{}});assert.equal(api.mayWear61({},61),false)
   assert.equal(api.mayWear61(other,1),true)
   assert.equal(api.guardFrame61({id:'',frame:61}).frame,0)
