@@ -6,29 +6,33 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 - In progress: nothing. Personal frames use fixed slots 61 and 62. Use 63 or higher for the next one.
 - Known problems: none written down yet.
-- Not tested yet: a full ranked match online with three or more real players since the points changed. The scoring itself has tests.
+- Not tested yet: a full ranked match online with three or more real players since the points changed. The scoring itself has tests. Join requests were tested with a stand-in for the directory, not with two real accounts.
 - To add a missing answer: put it in `byHand57` in `site/index.html`, under the category number, as `Name|other name|other name` (songs: `Title|Artist`).
 
 ## Decisions
 
 - Daily coins are a wheel, one spin a day: 10, 20, 50 or 75 coins. The eight slices are equally likely (10 ×3, 20 ×3, 50 ×1, 75 ×1).
-- Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP.
+- Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP. With three or four teams, the team that goes out last is second (+10 RP).
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: tournament teams, taken answers, new categories, achievement pop-ups, season numbers
+### 2026-12-31, HannesVarga with Claude: Teams mode, join requests, countries under cities, return to lobby, season numbers
 
-- Tournament can be played in teams of two (`rules.duos63`). The host switches it on in the lobby, everyone picks a team there, and the host can move or shuffle players. Players without a team are drawn into the open places (`settle63`). 4 players make one match, 8 make two semifinals and a final. After the game the host can choose Change teams for the rematch.
-- During a match `party33.teams63` holds the team number per player, `sides63()` returns it, and `mate63(a,b)` says if two players are on the same team, also for the normal team battle. Use `mate63` instead of comparing odd and even seats. The turn goes back and forth between the teams (`rival63`). Teammates share their lives. If one gives up, the other plays on, and both are back for the next match. No coin wager with teams.
-- Ranked points in a team tournament go per team: with four teams the team that loses the final is second (+10 RP).
+- Tournament is gone. Mode 8 is now Teams, for 3–8 online players: two to four teams (`rules.squads65`), and the whole team that is up answers at the same time. The first right answer counts. The trophy and its 30 coins are gone too.
+- Players pick a team in the lobby, and the host can move or shuffle players. `settle63` puts everyone else on the smallest team. During a match `party33.teams63` holds the team number per player, `sides63()` returns it, and `mate63(a,b)` says if two players are on the same team, also for the normal team battle.
+- In Teams `turn` is only one player of the team that is up, and becomes the player who acts. Ask `onTurn65(i)` instead of comparing a seat with `turn`, and use `name65(i)` for texts.
+- Teammates see what the others type and can take it over with Finish it (`draft65` messages). The host only passes them to teammates. Unknown answers go to the other teams for a vote. Each team shares its lives. Someone who gives up or leaves is out, and the team plays on.
+- The host can go back to the lobby at any time with the Lobby button, also from the leave window and after a game (`toLobby65`). Everyone stays in the same room. A game that was called off has no winner, and wagers are paid back.
+- Friends in a lobby show up in Friends, with players, mode and category, and a Request to join button. The friend gets a card with a sound and lets them in or not (`#knock65`). Any player in the lobby can let their own friends in. This needed no change in Supabase: a lobby is reported as `playing` with a channel that starts with `mark65` and holds what the friends see (`doorChannel65`, `readDoor65`). The request goes straight between the two browsers, with the same one-time pass as spectating. The old switch Friend spectating is now called Open to friends and covers both.
+- Cities show their country under the name, also in the chain. `cityCodes65` has two letters for every name in `extraLists[1]`, in the same order, so add a new city at the end of both. `cityPairs65` holds well-known names that two countries share. The countries come from Wikidata. About 5% are unknown (`--`) and show no country.
+- The daily coin wheel has its own button at the top, next to the level (`#spin65`), with a green dot when a spin is ready. The wheel window no longer scrolls sideways.
+- In Chaos Wheel the category always stands above the answer field, in green, and in yellow when it is new.
 - An answer that was already used gives a locked sound, shakes the field and shows Already taken with who played it, also when it was under another name (`showTaken62`).
 - When the Chaos Wheel changes the category, the wheel shows the category itself. During that round a yellow bar above the answer field says New category (`newCategory62`). It also shows after a passed vote and on the way back from a detour.
 - Achievements and category titles pop up at the top, one at a time, with a sound (`unlocked62(kind,name,detail,gain)`). They wait for the wheel and for a level-up message.
 - New sounds in `tunes60`: `taken`, `swap`, `badge`.
 - Seasons have a number: December 2026 is Season 1, January 2027 is Season 2, and so on (`season64`). It shows on the Season Pass button, in the pass and with the rank. Only the name changed: the month is still the key in saved progress, so nobody loses anything.
-- Five tests added.
-
-### 2026-12-31, Codex: Flying Cash (`f264aa3`)
+- Tests added for all of this, and the ones for the tournament removed.
 
 ### 2026-12-31, Codex: Flying Cash glow alignment
 
