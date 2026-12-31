@@ -33,7 +33,7 @@ section{margin:22px 0 32px;position:relative;overflow:hidden;background:#2649ec;
 .lineup{display:grid;grid-template-columns:1fr 1fr;gap:18px}.slot{background:white;border:1px solid #dbdbd4;border-radius:16px;padding:24px}.slot label{display:flex;align-items:center;font-size:21px;font-weight:bold;gap:12px}.slot:last-child svg{color:#ff703d}.slot input,.slot button{width:100%;border:1px solid #cccdc7}.slot input{margin:18px 0 12px}.slot button{padding:14px;color:#2343d0}.slot [aria-pressed=true]{background:#edf1ff;border-color:#2649ec}.slot [aria-pressed=true]:before{content:'✓'}#hint{text-align:center;color:#ab3310;margin:14px 0}#start{display:flex;margin:auto;min-width:220px}.team,.team div{min-width:0}.team b,.entry small,h1{overflow-wrap:anywhere}.entry small:last-of-type{max-width:28%}h1{max-width:70%}#setup h1{font-size:clamp(32px,5vw,56px)}
 @media(max-width:700px){.lineup{grid-template-columns:1fr;gap:12px}.slot{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.slot label{grid-column:span 2;font-size:18px}.slot input,.slot button{margin:0;padding:10px;font-size:15px}#setup .copy{min-height:0}#setup section{padding-bottom:22px}h1{max-width:100%}#start{width:100%}}
 
-#setup section{margin-top:0;padding:24px 36px;margin-bottom:26px}#setup .copy{min-height:145px}#setup .art{width:34%;top:-20px}#setup h1{margin-top:10px}.choose{font-size:21px}.cats{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 22px}.cats button{background:white;border:1px solid #d5d6d3;font-size:15px;padding:12px 16px}.cats button:hover{border-color:#2649ec}.cats button[aria-pressed=true]{background:#2649ec;color:white;border-color:#2649ec}.slot{padding:18px}.slot input{padding:12px;margin:12px 0}.slot button{padding:11px}#categoryLabel{font-weight:bold;font-size:14px}#theme{margin-right:5px}#source a{color:inherit}#missing{overflow-wrap:anywhere}
+#setup section{margin-top:0;padding:24px 36px;margin-bottom:26px}#setup .copy{min-height:145px}#setup .art{width:34%;top:-20px}#setup h1{margin-top:10px}.choose{font-size:21px}.cats{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 22px}.cats button{background:white;border:1px solid #d5d6d3;font-size:15px;padding:12px 16px}.cats button:hover{border-color:#2649ec}.cats button[aria-pressed=true]{background:#2649ec;color:white;border-color:#2649ec}.slot{padding:18px}.slot input{padding:12px;margin:12px 0}.slot button{padding:11px}#categoryLabel{font-weight:bold;font-size:14px}#source a{color:inherit}#missing{overflow-wrap:anywhere}
 .dark{color-scheme:dark;background:#10131d;color:#f6f7ff}.dark header{border-color:#303647}.dark .title span{color:#93aaff}.dark .slot,.dark .team,.dark .entry,.dark dialog,.dark .cats button[aria-pressed=false]{background:#1b2130;color:#f6f7ff;border-color:#384255}.dark .cats button:hover,.dark .cats button[aria-pressed=true]{border-color:#a6bcff}.dark .slot input,.dark .slot button,.dark #count,.dark #choices button,.dark .letter{background:#121724;color:#e8edff;border-color:#48536b}.dark .slot [aria-pressed=true],.dark .team.active{background:#1e3065;border-color:#829fff}.dark .team:last-child.active{background:#462b25;border-color:#ff9968}.dark .empty,.dark .entry small,.dark .team small,.dark #game>p,.dark .vs{color:#b4bdd2!important;border-color:#41495a}.dark #hint{color:#ffac98}.dark #reset{border-color:#48536b}.dark button:not(.play):hover{background:#303e60}.dark form{color-scheme:light}.dark form input{color:#141824;background:transparent}.dark .slot input::placeholder{color:#b4bdd2}
 @media(max-width:700px){#setup section{padding:18px 14px}#setup .art{width:130px;top:-7px}#setup .copy{min-height:0}#setup h1{margin-top:52px;max-width:100%}.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 14px}.cats button{font-size:13px;padding:10px 4px;gap:6px}.cats svg{width:16px}.slot{padding:11px}.slot input{margin:0}.slot button{padding:9px}#theme{margin:0}nav button{padding:7px}.title{font-size:18px}.choose{font-size:18px}}
 
@@ -784,6 +784,14 @@ body #setup.soloPlay .lineup .slot:nth-child(2){display:none!important}
  body #welcome .modes svg{margin:0;flex-shrink:0}
  body #welcome .modes button i{position:static;margin-left:auto}
  body #welcome .modes small{font-size:14px;margin-top:3px}
+}
+/* The cards share their rows, so icons, names and texts line up even when one of them wraps. */
+@media(min-width:721px){
+ body #welcome .modes{row-gap:0;margin-inline:calc(50% - min(480px,50vw - 24px))}
+ body #welcome .modes button{display:grid;grid-row:span 3;grid-template:subgrid/minmax(0,1fr);gap:0;justify-items:center;align-items:start;margin-bottom:16px;padding:26px 8px 28px;font-size:clamp(20px,2.2vw,24px)}
+ body #welcome .modes svg{margin:0 0 11px}
+ body #welcome .modes span{display:contents}
+ body #welcome .modes small{margin:7px 0 0;font-size:clamp(13px,1.35vw,15px)}
 }
 
 body #example{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:27px auto 42px;font-size:clamp(15px,2.1vw,20px)}
@@ -1572,6 +1580,7 @@ body[data-wall="3"],.sample32[data-wall="3"]{background-image:radial-gradient(ci
  body header nav #homeLogo div{display:block}
  body header nav:not(:has(#lobby65:not([hidden]))) #homeLogo{grid-column:1/3}
  body header nav #lobby65{grid-area:1/2;width:35px}
+ body header nav :is(#sound,#theme,#help){width:35px}
  body header nav #sound{grid-area:1/3}
  body header nav #theme{grid-area:1/4}
  body header nav #help{grid-area:1/5}

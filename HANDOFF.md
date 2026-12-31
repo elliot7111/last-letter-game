@@ -16,6 +16,11 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
+### 2026-12-31, HannesVarga with Claude: home screen lined up
+
+- The four mode cards share their rows (`subgrid`, from 721px up), so icons, names and texts stay at the same height even when one of them wraps. The cards are a little wider, so every text normally fits on one line.
+- The question mark at the top has the same gap as the other buttons.
+
 ### 2026-12-31, HannesVarga with Claude: Teams mode, join requests, countries under cities, return to lobby, season numbers
 
 - Tournament is gone. Mode 8 is now Teams, for 3–8 online players: two to four teams (`rules.squads65`), and the whole team that is up answers at the same time. The first right answer counts. The trophy and its 30 coins are gone too.
