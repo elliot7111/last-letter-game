@@ -780,3 +780,24 @@ test('The hover sound plays once per button and only for a moving mouse',()=>{
   page.mute(true);page.over(b,53,1);assert.equal(page.played,2);page.mute(false)
   page.sleep();page.over(button(200),201,1);assert.equal(page.played,2)
 })
+test('A personal frame is only for the player with that username',()=>{
+  const {from}=lists57()
+  const api=new Function(`
+    let profile=null,live=false,room=false,anon=false
+    const frames32=[[1,'Classic',''],[5,'Orbit','']],inRoom25=()=>room,$=()=>({checked:anon})
+    const validId24=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id)
+    frames32[61]=[1,'Test frame','','someone']
+    ${from('function mayWear61(','function xpCard32(')}
+    return {mayWear61,guardFrame61,sign(p){profile=p},play(a,b){live=a;anon=b}}`)()
+  const owner={handle:'SomeOne'},other={handle:'someone2'}
+  assert.equal(api.mayWear61(owner,61),false)
+  api.sign({club:owner});assert.equal(api.mayWear61(owner,61),true);assert.equal(api.mayWear61(other,61),false)
+  // Playing as a guest must not give the owner away.
+  api.play(true,true);assert.equal(api.mayWear61(owner,61),false);api.play(true,false);assert.equal(api.mayWear61(owner,61),true)
+  api.sign({club:other});assert.equal(api.mayWear61(other,61),false)
+  api.sign({club:{}});assert.equal(api.mayWear61({},61),false)
+  assert.equal(api.mayWear61(other,1),true)
+  assert.equal(api.guardFrame61({id:'',frame:61}).frame,0)
+  assert.equal(api.guardFrame61({id:'a'.repeat(32),frame:61}).frame,61)
+  assert.equal(api.guardFrame61({id:'',frame:1}).frame,1)
+})

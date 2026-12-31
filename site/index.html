@@ -1383,6 +1383,44 @@ body nav #level32{width:auto;min-width:42px;padding:4px 8px;display:flex;gap:7px
 .ring32[data-frame="7"]{--halo:#ff73c3}
 .portrait.ring32:not([data-frame="0"]),.ring32:not([data-frame="0"])>.avatar,#shop32 .frames32 .ring32:not([data-frame="0"]) i{outline:2px dashed var(--halo);outline-offset:3px;filter:drop-shadow(0 0 5px var(--halo))}
 .portrait.ring32:not([data-frame="0"])>.avatar{outline:none;filter:none}
+.ring32[data-frame="61"]{--halo:#a6e86a}
+.portrait.ring32[data-frame="61"],.ring32[data-frame="61"]>.avatar,#shop32 .frames32 .ring32[data-frame="61"] i{outline:none;filter:none}
+/* Room for the horse, and it passes behind names and buttons. */
+.portrait.ring32[data-frame="61"]{margin-inline:7px 9px;z-index:0}
+.portrait.ring32[data-frame="61"]~*{position:relative;z-index:1}
+#members .ring32[data-frame="61"]>horse-ring{margin:3px 9px 3px 5px;z-index:0}
+#members .ring32[data-frame="61"]>horse-ring~*{position:relative;z-index:1}
+.xpHero32[data-frame="61"]>horse-ring,.level36 .ring32[data-frame="61"]>horse-ring{margin:8px 14px 8px 10px!important}
+horse-ring{position:relative;display:block;aspect-ratio:1;--size61:.46}
+horse-ring>.avatar{display:block;width:100%!important;height:100%!important;margin:0!important}
+.horse61,body nav button .horse61{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3;fill:none;stroke:none;filter:none;padding:0;margin:0}
+.horse61 .size61{transform:translateY(-50px) scale(var(--size61,.36))}
+#teams.many .portrait{--size61:.42}
+.horse61 *{transform-box:view-box;transform-origin:0 0}
+.horse61 .lap61{animation:lap61 4.2s linear infinite;animation-delay:var(--from61)}
+.horse61 .run61{animation:run61 .42s ease-in-out var(--from61) infinite}
+.horse61 .ink61{stroke:#15112c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke}
+.horse61 .thigh61{animation:thigh61 .42s linear var(--from61) infinite}
+.horse61 .shin61{animation:shin61 .42s linear var(--from61) infinite}
+.horse61 .p2 .thigh61,.horse61 .p2 .shin61{animation-delay:calc(var(--from61) - .36s)}
+.horse61 .p3 .thigh61,.horse61 .p3 .shin61{animation-delay:calc(var(--from61) - .21s)}
+.horse61 .p4 .thigh61,.horse61 .p4 .shin61{animation-delay:calc(var(--from61) - .15s)}
+.horse61 .tail61{animation:tail61 .42s ease-in-out infinite}
+.horse61 .dust61{fill:#fff2cf;animation:dust61 .84s ease-out infinite}
+.horse61 .dust61+.dust61{animation-delay:-.28s}
+.horse61 .dust61+.dust61+.dust61{animation-delay:-.56s}
+@keyframes lap61{to{transform:rotate(360deg)}}
+@keyframes run61{0%,100%{transform:translateY(-3px) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes thigh61{0%,100%{transform:rotate(-46deg)}42%{transform:rotate(40deg)}72%{transform:rotate(6deg)}}
+@keyframes shin61{0%,42%,100%{transform:rotate(6deg)}66%{transform:rotate(84deg)}86%{transform:rotate(40deg)}}
+@keyframes tail61{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-13deg)}}
+@keyframes dust61{0%{opacity:.85;transform:translate(-34px,-4px) scale(.5)}100%{opacity:0;transform:translate(-84px,-20px) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.horse61 *{animation:none!important}.horse61 .lap61{transform:rotate(42deg)}.horse61 .p1 .thigh61{transform:rotate(-34deg)}.horse61 .p3 .thigh61{transform:rotate(30deg)}.horse61 .dust61{opacity:0}}
+.gift61{display:grid;place-items:center;padding:34px 0 26px}
+.gift61 .avatar{width:96px;height:96px}
+#shop32 #stage22 horse-ring{width:60px!important;margin:24px 0!important}
+.gift61+p{text-align:center;margin:0 0 14px}
+#shop32 .frames32 .ring32[data-frame="61"] i{position:relative;margin:20px 6px 12px}
 #shop32 .tabs24{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:5px;margin:12px 0}
 #shop32 .tabs24 button{font-size:clamp(11px,3vw,14px);padding-inline:1px;min-width:0}
 @media(max-width:355px){#shop32 .tabs24{grid-template-columns:1fr 1fr}}
@@ -7957,13 +7995,67 @@ function chainXP32(s,id,entries,me){
  r.seen=entries.length
  return amount
 }
+// A frame with a fourth value belongs to one player: the one with that public username. The directory gives every
+// username to one account only, and 'handle' is set after the directory has confirmed it.
+// It stays hidden while they play as a guest, so it doesn't give them away.
+function mayWear61(s,i){
+ const owner=frames32[i]?.[3]
+ return !owner||s===profile?.club&&s.handle?.toLowerCase()===owner&&!((live||inRoom25())&&$('#anon').checked)
+}
+// Cards from other players: a personal frame needs an account behind it.
+function guardFrame61(card){
+ if(frames32[card.frame]?.[3]&&!validId24(card.id))card.frame=0
+ return card
+}
 function xpCard32(s){
  const info=level32(s)
- return {rank:rank29(season29(s).points),lvl:info.step+1,frame:frames32[s.frame]?.[0]<=info.step+1?s.frame:0}
+ return {rank:rank29(season29(s).points),lvl:info.step+1,frame:frames32[s.frame]?.[0]<=info.step+1&&mayWear61(s,s.frame)?s.frame:0}
 }
 function safeXP32(c){
  const lvl=Number.isSafeInteger(c?.lvl)&&c.lvl>0?Math.min(c.lvl,999999):1
  return {rank:Number.isInteger(c?.rank)&&ranks29[c.rank]?c.rank:0,lvl,frame:Number.isInteger(c?.frame)&&frames32[c.frame]?.[0]<=lvl?c.frame:0}
+}
+// The horse, drawn standing on 0,0 and facing right.
+function horseArt61(){
+ const leg=(x,y,phase,color)=>'<g class="'+phase+'" transform="translate('+x+' '+y+')"><g class="thigh61"><g transform="translate(0 21)"><g class="shin61"><path class="ink61" fill="'+color+'" d="M-3.5 -2L3.5 -2L3 19L-3 19Z"/><path class="ink61" fill="#3b2433" d="M-3.5 18L3.5 18L6 25L-4 25Z"/></g></g><path class="ink61" fill="'+color+'" d="M-7.5 -6Q0 -12 7.5 -6L4.5 21Q0 25 -4.5 21Z"/></g></g>'
+ const near='#cf7a3c',far='#8f4b25',hair='#ffe3a6'
+ return '<g><circle class="dust61" r="6"/><circle class="dust61" r="6"/><circle class="dust61" r="6"/></g><g class="run61">'
+  +leg(-19,-46,'p2',far)+leg(27,-45,'p4',far)
+  +'<g transform="translate(-31 -61)"><path class="ink61 tail61" fill="'+hair+'" d="M4 -5C-10 -17 -22 -5 -40 -13C-37 0 -24 4 -14 5C-20 9 -27 9 -31 8C-22 18 -5 14 4 6Z"/></g>'
+  +'<path class="ink61" fill="'+near+'" d="M-33 -55C-36 -67 -20 -71 -9 -66C2 -62 12 -63 20 -68C29 -75 37 -86 45 -91L47 -101L54 -92C62 -88 69 -80 76 -72C79 -67 75 -61 69 -62C62 -64 57 -67 52 -67C47 -61 43 -55 40 -48C36 -38 27 -35 17 -36C4 -34 -6 -39 -15 -38C-27 -36 -33 -43 -33 -55Z"/>'
+  +'<path class="ink61" fill="'+hair+'" d="M50 -95C39 -99 32 -92 28 -84C22 -86 17 -81 15 -75C9 -76 5 -71 4 -64C14 -60 22 -66 29 -72C37 -79 42 -87 50 -95Z"/>'
+  +'<circle cx="58" cy="-80" r="3.4" fill="#15112c"/><circle cx="71" cy="-68" r="1.8" fill="#15112c"/>'
+  +leg(-23,-47,'p1',near)+leg(24,-45,'p3',near)
+  +'</g>'
+}
+// Puts the horse around the avatar in this node, or takes it away again.
+const lap61=4200
+function horseRing61(node,on){
+ const old=node.querySelector('.horse61')
+ if(!!old===on)return
+ if(!on){
+  const ring=old.closest('horse-ring')
+  old.remove();ring?.replaceWith(...ring.childNodes)
+  return
+ }
+ let spot=node.classList.contains('portrait')?node:node.querySelector(':scope>.avatar,:scope>i')
+ if(!spot)return
+ if(spot!==node&&spot.matches('.avatar')){
+  // Nothing can be placed inside a picture, so it gets a holder of the same size.
+  const ring=document.createElement('horse-ring')
+  ring.className='avatar';spot.replaceWith(ring);ring.append(spot);spot=ring
+ }
+ // The lap follows the clock, so the horse runs on when a card is drawn again.
+ spot.insertAdjacentHTML('beforeend','<svg class="horse61" viewBox="0 0 100 100" aria-hidden="true" style="--from61:-'+Date.now()%lap61+'ms"><g transform="translate(50 50)"><g class="lap61"><g class="size61">'+horseArt61()+'</g></g></g></svg>')
+}
+// Tells the owner once that the frame is there.
+function giftFrame61(){
+ const s=club()
+ if(s.gift61||!mayWear61(s,61)||modal.open||live||matchActive||$('#welcome').hidden)return
+ s.gift61=1;persist20()
+ ask('A frame just for you','<div class="gift61"></div><p>A wild horse that gallops around your avatar. Nobody else has it.</p>','Wear it',()=>{s.frame=61;persist20()})
+ const box=$('.gift61')
+ box.innerHTML=iconFace(picks[0]);ring32(box,{...xpCard32(s),frame:61})
 }
 function ring32(node,card){
  if(!node||!card)return
@@ -7971,6 +8063,7 @@ function ring32(node,card){
  node.style.setProperty('--rank32',rankColors32[rank])
  node.classList.add('ring32')
  node.dataset.frame=frame
+ horseRing61(node,frame===61)
  const theme=themes38[frame-12]
  if(theme){
   node.dataset.season38=theme.name
@@ -8047,7 +8140,8 @@ function framesPanel32(rows,s,personal){
  const frames=document.createElement('div')
  frames.className='frames32'
  frames32.forEach(([n,name,mark],i)=>{
-  if(i>=8&&!owns32(s,name)||personal&&info.step+1<n)return
+  const mine=!!frames32[i][3]
+  if(mine?!personal||!mayWear61(s,i):i>=8&&!owns32(s,name)||personal&&info.step+1<n)return
   const b=document.createElement('button')
   b.disabled=info.step+1<n
   b.setAttribute('aria-pressed',String(card.frame===i))
@@ -8055,7 +8149,8 @@ function framesPanel32(rows,s,personal){
   ring32(b,{...card,frame:i,lvl:Math.max(n,card.lvl)})
   b.title=name+' frame · '+b.querySelector('small').textContent
   b.onclick=()=>{s.frame=i;persist20();openShop32(5,personal)}
-  rarityTag39(b,[0,0,40,60,90,120,160,180,0,0,125,175][i],i===8||i===9||i>=12)
+  if(mine)note33(b,'Only yours','small').className='rarity39 Celestial'
+  else rarityTag39(b,[0,0,40,60,90,120,160,180,0,0,125,175][i],i===8||i===9||i>=12)
   frames.append(b)
  })
  const label=document.createElement('strong');label.textContent='Avatar frames · '+ranks29[card.rank]+' border'
@@ -8982,7 +9077,7 @@ function playerCard24(){
  return {...xpCard32(s),fx39:[s.win39||0,s.loss39||0],stats:stats33(s),id:profile&&!$('#anon').checked?s.id:'',score:profile?.daily.shared&&profile.daily.done&&!$('#anon').checked?safeScore24(profile.daily):null,title:s.title,run:s.run}
 }
 function safeCard24(c){
- return {...safeXP32(c),fx39:[0,1].map(k=>Number.isInteger(c?.fx39?.[k])&&effectsList39[k][c.fx39[k]]?c.fx39[k]:0),stats:safeStats33(c?.stats),id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0}
+ return guardFrame61({...safeXP32(c),fx39:[0,1].map(k=>Number.isInteger(c?.fx39?.[k])&&effectsList39[k][c.fx39[k]]?c.fx39[k]:0),stats:safeStats33(c?.stats),id:validId24(c?.id)?c.id:'',score:safeScore24(c?.score),title:Number.isInteger(c?.title)&&titles24[c.title]?c.title:0,run:Number.isSafeInteger(c?.run)&&c.run>0?Math.min(c.run,99999):0})
 }
 // The title someone is wearing. It gets its own line right under their name, wherever the name of a player is shown.
 function titleHTML59(c){
@@ -9688,7 +9783,7 @@ function command(from,m){
  }
  if(live&&m?.t==='level32'&&roster24[from]){
   const card=safeXP32(m.card)
-  Object.assign(roster24[from],card)
+  guardFrame61(Object.assign(roster24[from],card))
   const guest=guests.find(g=>g.seat===from)
   if(guest)Object.assign(guest.card,card)
   broadcast({t:'level32',from,card})
@@ -9746,7 +9841,7 @@ function command(from,m){
 function receive(m){
  if(live&&m?.t==='cheer55'){cheer55(m);return}
  if(m?.t==='level32'&&live&&roster24[m.from]){
-  Object.assign(roster24[m.from],safeXP32(m.card))
+  guardFrame61(Object.assign(roster24[m.from],safeXP32(m.card)))
   if(!opening)paintTeams()
   return
  }
@@ -11167,6 +11262,8 @@ for(const t of themes38){
  frames32.push([1,t.frame,t.icon])
  shop32[0][1].push([t.wall,0])
 }
+// Personal frames have a fixed number, so new season frames never change what someone has equipped.
+frames32[61]=[1,'Wild horse','','murrran']
 // Append after seasonal rewards to keep existing saved background IDs stable.
 shop32[0][1].push(['My photo',3000,'photo'],['Sunset Strip',175,'sunset'],['Tidal Loop',400,'lagoon'],['Prism Rush',850,'prism'],['Golden Eclipse',2500,'eclipse'])
 let faces=[0,1],picks=[0,1,0]
@@ -11654,6 +11751,7 @@ function useProfile20(p,v){
  $('#anon').checked=false;$('#nickname').disabled=false
  $('#name1').value=$('#nickname').value=p?.name||''
  applyHandle26();incoming29=false;alert26(false);pulse55(true);setTimeout(pending26,400)
+ setTimeout(giftFrame61,700)
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }
@@ -11784,7 +11882,7 @@ function home20(){
  const d=todayIndex(),stats=profile?.daily||guestDaily
  const account=$('#account20')
  account.innerHTML=iconFace(profile?.face??picks[0])+'<span class="me59"><b></b><span class="title59" data-seat59="me"></span></span>'
- paintTitles59();if(signed55())syncTitles53()
+ xpHeader32();paintTitles59();if(signed55())syncTitles53()
  account.querySelector('b').textContent=profile?.club?.handle||profile?.name||'Profile'
  $('#today20').textContent=stats.day===d&&stats.done?'Solved · '+stats.streak+' day streak':'Six links, three decoys'
 }

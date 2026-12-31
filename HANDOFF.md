@@ -16,7 +16,16 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: wager card and hover sound
+### 2026-12-31, HannesVarga with Claude: a personal frame
+
+- New avatar frame Wild horse, only for the player murrran: a horse that gallops around the avatar. It is not in the shop. They get a message about it once after signing in and find it under Profile > Frames. Everyone in the room sees it.
+- `frames32[61]` has a fourth value, the username it belongs to in lower case. `mayWear61` compares it with the username the directory confirmed, and hides the frame while the owner plays as a guest. `guardFrame61` drops it from cards without an account.
+- The number 61 is fixed, so new season frames in `themes38` don't move it. Give the next personal frame a fixed number above 61.
+- `horseRing61` places the drawing. A picture can't hold other elements, so the avatar gets a `horse-ring` holder of the same size.
+- This is checked in the browser, like every other cosmetic. A real lock would need a table in Supabase, like the gifted titles have.
+- One test added.
+
+### 2026-12-31, HannesVarga with Claude: wager card and hover sound (`80ce59b`)
 
 - A coin wager now drops in as a card at the top of the screen (`#wager60`) for everyone in the room, with Agree and Not now on it. It also shows for players who went back to the menu, and it tells who agreed or backed out. The text in the lobby is still there and does the same (`agree60`).
 - `wagerNews60` decides what a change in the lobby means for a player. It asks again after any change if the player had agreed, and it leaves players alone who said Not now, unless the amount changes. Nothing changed in what is sent between players.
