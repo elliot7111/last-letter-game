@@ -16,6 +16,10 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
+### 2026-12-31, Codex: Flying Cash glow alignment
+
+- The mint pulse now starts outside the rank border, and the lives badge stays above the flying clip. Keep the glow offset matched to the 5px outer shadow in `.ring32`. The previous SVG circle scaled with the avatar and crossed the fixed-width border.
+
 ### 2026-12-31, Codex: Flying Cash
 
 - The second personal frame has a winged money clip, a pulsing mint border and an ONLY YOURS label. Its owner can choose Wear it once on the main screen or equip it under Profile > Frames anytime.

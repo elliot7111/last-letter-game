@@ -1420,7 +1420,9 @@ horse-ring>.avatar{display:block;width:100%!important;height:100%!important;marg
 .gift61 .avatar{width:96px;height:96px}
 #shop32 #stage22 horse-ring{width:60px!important;margin:24px 0!important}
 .gift61+p{text-align:center;margin:0 0 14px}
-.money62 .glow62{stroke:#6fffc3;stroke-width:2.5;filter:drop-shadow(0 0 4px #44ffae);opacity:.74;animation:pulse62 2.1s ease-in-out var(--from61) infinite}
+.glow62{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;box-shadow:0 0 8px 1px #44ffae;opacity:.74;animation:pulse62 2.1s ease-in-out var(--from61) infinite}
+#teams .portrait[data-frame="62"] .hearts{z-index:4}
+@media(prefers-reduced-motion:reduce){.glow62{animation:none}}
 .money62 .level62{animation:lap61 4.2s linear var(--from61) infinite reverse}
 .money62 .wing62{animation:flap62 .42s ease-in-out var(--from61) infinite alternate}
 .money62 .spark62{fill:#fff6a6;animation:spark62 1.05s ease-out var(--from61) infinite}
@@ -8051,6 +8053,7 @@ function orbit61(node,frame){
  if(old?.dataset.orbit===String(frame))return
  if(old){
   const ring=old.closest('horse-ring')
+  old.parentElement.querySelector(':scope > .glow62')?.remove()
   old.remove();ring?.replaceWith(...ring.childNodes)
  }
  if(frame!==61&&frame!==62)return
@@ -8063,7 +8066,9 @@ function orbit61(node,frame){
  }
  // Stay in phase across card redraws.
  const money=frame===62
- spot.insertAdjacentHTML('beforeend','<svg data-orbit="'+frame+'" class="horse61'+(money?' money62':'')+'" viewBox="0 0 100 100" aria-hidden="true" style="--from61:-'+Date.now()%lap61+'ms">'+(money?'<circle class="glow62" cx="50" cy="50" r="52" fill="none"/>':'')+'<g transform="translate(50 50)"><g class="lap61"><g class="size61">'+(money?moneyArt62():horseArt61())+'</g></g></g></svg>')
+ const delay='--from61:-'+Date.now()%lap61+'ms'
+ if(money)spot.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="glow62" style="'+delay+'"></span>')
+ spot.insertAdjacentHTML('beforeend','<svg data-orbit="'+frame+'" class="horse61'+(money?' money62':'')+'" viewBox="0 0 100 100" aria-hidden="true" style="'+delay+'"><g transform="translate(50 50)"><g class="lap61"><g class="size61">'+(money?moneyArt62():horseArt61())+'</g></g></g></svg>')
 }
 // Tells the owner once that the frame is there: on the main screen, as soon as nothing else is open.
 function giftFrame61(){
