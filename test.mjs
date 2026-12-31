@@ -739,3 +739,44 @@ test('A picture of your own fills the whole frame in a game',()=>{
   assert.ok(/#game #teams \.portrait \.avatar\{[^}]*width:100%;height:100%/.test(css))
   assert.ok(/\.customPhoto\{[^}]*object-fit:cover/.test(css))
 })
+test('A wager asks every player once and again after a change',()=>{
+  const {from}=lists57()
+  const news=new Function(from('function wagerNews60(','function clearWager60(')+'return wagerNews60')()
+  const names=['A','B','C'],offer=(id,amount,yes=[],mine=false)=>({id,amount,yes,names,mine})
+  assert.equal(news(null,null,false),'')
+  assert.equal(news(null,offer('x',10),false),'new')
+  assert.equal(news(offer('x',10),offer('y',25),false),'new')
+  assert.equal(news(offer('x',10,[0],true),offer('y',10),false),'again')
+  // Not now stays not now for the same amount.
+  assert.equal(news(offer('x',10),offer('y',10),false),'')
+  // While the card waits for an answer only its text changes.
+  assert.equal(news(offer('x',10),offer('x',10,[1]),true),'same')
+  assert.equal(news(offer('x',10,[0],true),offer('x',10,[0,1],true),false),'yes')
+  assert.equal(news(offer('x',10,[0,1],true),offer('x',10,[0,1,2],true),false),'all')
+  assert.equal(news(offer('x',10,[0,1,2],true),offer('x',10,[0,2],true),false),'no')
+  assert.equal(news(offer('x',10,[0],true),null,false),'off')
+})
+test('The hover sound plays once per button and only for a moving mouse',()=>{
+  const {from}=lists57()
+  const page=new Function(`
+    const on={},node={addEventListener(){}},document={addEventListener:(type,fn)=>{on[type]=fn},documentElement:node},window={}
+    let played=0,time=0,muted=false,ctx={state:'running',currentTime:0}
+    const performance={now:()=>time+=100}
+    ${from("let hover60=null","document.addEventListener('pointermove'").replace('hoverTone60(ctx,ctx.currentTime)','played++')}
+    return {over(el,x,y,more){on.pointerover({pointerType:'mouse',buttons:0,clientX:x,clientY:y,target:{closest:()=>el},...more})},
+      get played(){return played},mute(v){muted=v},sleep(){ctx.state='suspended'}}`)()
+  const button=(left,more)=>({isConnected:true,getBoundingClientRect:()=>({toJSON:()=>({left,top:0})}),...more})
+  const a=button(0),b=button(50)
+  page.over(a,1,1);assert.equal(page.played,1)
+  page.over(a,2,1);assert.equal(page.played,1)
+  page.over(b,51,1);assert.equal(page.played,2)
+  page.over(null,90,1);assert.equal(page.played,2)
+  // The page moved, not the mouse.
+  page.over(a,90,1);assert.equal(page.played,2)
+  // The same button drawn again.
+  a.isConnected=false;page.over(button(0),4,1);assert.equal(page.played,2)
+  page.over(button(100,{disabled:true}),101,1);assert.equal(page.played,2)
+  page.over(b,52,1,{pointerType:'touch'});assert.equal(page.played,2)
+  page.mute(true);page.over(b,53,1);assert.equal(page.played,2);page.mute(false)
+  page.sleep();page.over(button(200),201,1);assert.equal(page.played,2)
+})

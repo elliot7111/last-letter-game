@@ -16,7 +16,15 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: Beat the clock, titles, friends in a game, two backgrounds
+### 2026-12-31, HannesVarga with Claude: wager card and hover sound
+
+- A coin wager now drops in as a card at the top of the screen (`#wager60`) for everyone in the room, with Agree and Not now on it. It also shows for players who went back to the menu, and it tells who agreed or backed out. The text in the lobby is still there and does the same (`agree60`).
+- `wagerNews60` decides what a change in the lobby means for a player. It asks again after any change if the player had agreed, and it leaves players alone who said Not now, unless the amount changes. Nothing changed in what is sent between players.
+- A soft tick plays when the mouse moves onto anything you can press (`hoverTone60`). Only for a mouse, not for a disabled button, not when the page moves by itself, and never when sounds are muted. New buttons get it by themselves.
+- Named sounds are in `tunes60`. Add one there and play it with `cueSound('name')`.
+- Two tests added.
+
+### 2026-12-31, HannesVarga with Claude: Beat the clock, titles, friends in a game, two backgrounds (`7e31876`)
 
 - New on the start screen: Beat the clock. One player, no computer, one clock of 1, 2 or 3 minutes for the whole game. Every answer in the chain is a point and a new letter costs 5 seconds. It is `mode===12`. It is hidden from the normal mode lists, and it never counts as a win, a loss or the end of a streak. A run without a single answer gives no XP.
 - High scores: `scores59` in the player's saved progress. Keys are `clock<seconds>:<category>` and `solo<mode>:<category>`; against the computer the score is the player's own correct answers. Shown in setup, during the game, at the end and under Player > Stats. See `saveScore59`.
