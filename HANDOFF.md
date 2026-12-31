@@ -16,7 +16,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
-### 2026-12-31, HannesVarga with Claude: tournament teams, taken answers, new categories, achievement pop-ups
+### 2026-12-31, HannesVarga with Claude: tournament teams, taken answers, new categories, achievement pop-ups, season numbers
 
 - Tournament can be played in teams of two (`rules.duos63`). The host switches it on in the lobby, everyone picks a team there, and the host can move or shuffle players. Players without a team are drawn into the open places (`settle63`). 4 players make one match, 8 make two semifinals and a final. After the game the host can choose Change teams for the rematch.
 - During a match `party33.teams63` holds the team number per player, `sides63()` returns it, and `mate63(a,b)` says if two players are on the same team, also for the normal team battle. Use `mate63` instead of comparing odd and even seats. The turn goes back and forth between the teams (`rival63`). Teammates share their lives. If one gives up, the other plays on, and both are back for the next match. No coin wager with teams.
@@ -25,7 +25,8 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - When the Chaos Wheel changes the category, the wheel shows the category itself. During that round a yellow bar above the answer field says New category (`newCategory62`). It also shows after a passed vote and on the way back from a detour.
 - Achievements and category titles pop up at the top, one at a time, with a sound (`unlocked62(kind,name,detail,gain)`). They wait for the wheel and for a level-up message.
 - New sounds in `tunes60`: `taken`, `swap`, `badge`.
-- Four tests added.
+- Seasons have a number: December 2026 is Season 1, January 2027 is Season 2, and so on (`season64`). It shows on the Season Pass button, in the pass and with the rank. Only the name changed: the month is still the key in saved progress, so nobody loses anything.
+- Five tests added.
 
 ### 2026-12-31, Codex: Flying Cash (`f264aa3`)
 

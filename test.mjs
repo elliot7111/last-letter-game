@@ -880,3 +880,11 @@ test('A team tournament is two against two, and the turn goes back and forth',()
   assert.equal(a.lose(4),false);assert.deepEqual(a.party33.duels.map(d=>d.stage),['Semifinal','Semifinal','Final'])
   assert.deepEqual(a.party33.duels[2].won63,[1,2])
 })
+test('Seasons are numbered per month from December 2026',()=>{
+  const {from}=lists57()
+  const season=new Function('seasonKey29',from('const month64=','function season29(')+'return season64')(()=>'2026-12')
+  assert.equal(season(),'Season 1')
+  assert.deepEqual(['2027-01','2027-02','2027-12','2028-01','2036-12'].map(id=>season(id)),['Season 2','Season 3','Season 13','Season 14','Season 121'])
+  // Rewards from before the first season still say which month they are from.
+  assert.equal(season('2026-11'),'November 2026')
+})

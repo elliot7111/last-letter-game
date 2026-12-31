@@ -8037,10 +8037,11 @@ function seasonScreen35(){
   $('.sky35 h3').textContent=t.icon+' '+t.name
   if(s.lastPass38){
    const {count,id}=s.lastPass38
-   root.querySelector('[role=status]').textContent='Auto-collected '+count+(count===1?' reward':' rewards')+' from '+new Date(id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})+'.'
+   root.querySelector('[role=status]').textContent='Auto-collected '+count+(count===1?' reward':' rewards')+' from '+season64(id)+'.'
   }
-  const label=new Date(p.id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})
-  $('.sky35 small').textContent=label+' · Free'
+  const name=season64(p.id),when=month64(p.id)
+  $('#question').textContent=name+' Pass'
+  $('.sky35 small').textContent=name===when?when+' · Free':name+' · '+when+' · Free'
   $('.sky35 strong').textContent='Tier '+tier+' / 30'
   $('.sky35 progress').value=p.xp
   $('.sky35 span').textContent=p.xp.toLocaleString('en')+' XP'
@@ -8184,6 +8185,12 @@ const ranks29=['Bronze','Silver','Gold','Platinum','Diamond','Master','Grandmast
 const mastery29=['Football Master','Screen Star','Cinema Genius','World Explorer','Capital Expert','Hit Maker','Music Maestro','Rap Legend','Wildlife Expert','City Guide','Brand Baron','Game Master']
 const seasonKey29=()=>new Date().toISOString().slice(0,7)
 const rank29=n=>Math.min(ranks29.length-1,Math.floor(n/100))
+// Seasons are numbered per month, and Season 1 is December 2026. Months before that keep their name.
+const month64=id=>new Date(id+'-01T00:00:00Z').toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})
+function season64(id=seasonKey29()){
+ const [year,month]=id.split('-').map(Number),n=(year-2026)*12+month-11
+ return n>0?'Season '+n:month64(id)
+}
 function season29(s){
  const month=seasonKey29()
  if(s.season?.month!==month)s.season={month,points:0,peak:0}
@@ -8458,11 +8465,11 @@ function progressPanel29(rows,s){
  note33(mastery,'Each answer in the game database counts when you finish the match. Your totals carry over between games.','p')
  for(const x of all)item(mastery,x.category,x.done?'✓ Unlocked':x.count+' / 25',x.name)
  const r=season29(s),i=rank29(r.points),top=i===ranks29.length-1
- const rank=section('Monthly rank · '+ranks29[i],r.points+' RP · '+(top?'Top rank':((i+1)*100-r.points)+' RP to '+ranks29[i+1]))
+ const rank=section(season64()+' rank · '+ranks29[i],r.points+' RP · '+(top?'Top rank':((i+1)*100-r.points)+' RP to '+ranks29[i+1]))
  const bar=note33(rank,'','progress')
  bar.max=100;bar.value=top?100:r.points%100;bar.setAttribute('aria-label','Rank progress');bar.style.setProperty('--fill36','#80d7ff')
- note33(rank,'Turn on Ranked in an online lobby to earn rank points (RP). Your rank resets on the first of each month at midnight UTC.','p')
- item(rank,'1st place','+25 RP');item(rank,'2nd place','+10 RP','With three or more players');item(rank,'Everyone else','−10 RP','Also the loser of a two-player, team or Impostor game');item(rank,'First time at each higher rank this month','+20 coins')
+ note33(rank,'Turn on Ranked in an online lobby to earn rank points (RP). Your rank starts over with every new season, on the first of each month at midnight UTC.','p')
+ item(rank,'1st place','+25 RP');item(rank,'2nd place','+10 RP','With three or more players');item(rank,'Everyone else','−10 RP','Also the loser of a two-player, team or Impostor game');item(rank,'First time at each higher rank this season','+20 coins')
  const guide=section('How levels work')
  note33(guide,'You keep your XP every season. Each '+xpStep32+' XP earns a level and 10 coins. Prestige starts after level 100.','p')
  for(const [label,xp] of [['Correct answer',5],['Finish a match',15],['Win a match',50],['Each extra win in a streak',10],['Solve Daily Links',30],['Earn a badge',100],['Reach 100 links in a match',200]])item(guide,label,'+'+xp+' XP')
@@ -9364,6 +9371,7 @@ function updateClub(){
  $('#coinBalance b').textContent=s.coins.toLocaleString('en-US')
  const pass=s.pass33?.id===seasonKey29()?s.pass33:null
  const tier=Math.min(30,Math.floor((pass?.xp||0)/100))
+ $('#seasonOpen').childNodes[1].textContent=season64()+' Pass '
  $('#seasonOpen b').textContent=tier+' / 30'+(tier>(pass?.claimed||0)?' · Claim':'')
  $('#clubOpen').textContent='🏆 Player  ·  🔥 '+s.run+'  ·  '+ranks29[rank29(season29(s).points)]+(s.claimed===todayIndex()?'':'  ·  Spin ready')
 }
@@ -11785,7 +11793,7 @@ function paintRules(readOnly){
   rules.vote?'Back them up and the others decide':'Only listed answers count',
   '4, 6 or 8 players · Alternate teams share lives. Revive sits out.',
   'Pick your team in the lobby. Two against two, and teammates share lives.',
-  'Monthly ranks · 1st +25 RP, 2nd +10 RP, others −10 RP. With two players or teams, the loser drops 10 RP.',
+  season64()+' ranks · 1st +25 RP, 2nd +10 RP, others −10 RP. With two players or teams, the loser drops 10 RP.',
   'Listed answers on J, Q, X or Z earn a lifeline',
   'Final two start at 15s or less. Every two turns the cap drops 2s to 3s.',
   'Eliminated players can add one extra wheel slice per game',
