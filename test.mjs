@@ -774,6 +774,14 @@ test('The hover sound plays once per button and only for a moving mouse',()=>{
   page.mute(true);page.over(b,53,1);assert.equal(page.played,2);page.mute(false)
   page.sleep();page.over(button(200),201,1);assert.equal(page.played,2)
 })
+test('Account feedback identifies missing or invalid fields before opening storage',()=>{
+ const check=new Function(partySection('function accountInput66(', 'function account20(')+';return accountInput66')()
+ assert.equal(check('','')[0],'user20')
+ assert.equal(check('a!','12345678')[0],'user20')
+ assert.equal(check('Åsa','')[0],'pass20')
+ assert.match(check('Åsa','abc')[1],/8 characters/)
+ assert.equal(check('Åsa-1','12345678'),undefined)
+})
 test('A personal frame is only for the player with that username',()=>{
   const {from}=lists57()
   const api=new Function(`

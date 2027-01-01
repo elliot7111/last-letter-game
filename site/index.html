@@ -1607,6 +1607,9 @@ body[data-wall="3"],.sample32[data-wall="3"]{background-image:radial-gradient(ci
 .upload20:focus-within,.upload20:hover,.accountBox button:hover,#puzzle20 button:hover:enabled{outline:2px solid var(--active)}
 #edit20 .avatar{width:64px;height:64px}
 #msg20{color:var(--type)}
+#msg20:empty{display:none}
+#msg20:not(:empty){display:block;background:#ffe5bd;color:#421b18;border-left:4px solid #ed784b;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35;font-weight:700;scroll-margin:16px}
+.accountBox input[aria-invalid=true]{border-color:#ed784b;box-shadow:0 0 0 1px #ed784b}
 #details #submit20,#details #export20,#puzzle20 .tools20 button:last-child{background:#a7f34a;color:#17142e}
 #puzzle20{text-align:center}
 #puzzle20 p,.accountBox p,#picNote{font-size:15px;line-height:1.35;margin:8px 0 12px}
@@ -12461,6 +12464,12 @@ function useProfile20(p,v){
  $('#name1').dataset.saved=''
  refreshFaces.forEach(f=>f());home20()
 }
+function accountInput66(name,password){
+ if(!name)return ['user20','Enter your player name.']
+ if(!/^[\p{L}\p{N} _.-]{2,18}$/u.test(name))return ['user20','Use 2–18 letters, numbers, spaces, dots, underscores or hyphens for your name.']
+ if(!password)return ['pass20','Enter your password.']
+ if(password.length<8)return ['pass20','Your password needs at least 8 characters.']
+}
 function account20(create=false,backup=null){
  if(!$('#game').hidden){
   ask(profile?.name||'Guest','<div class="rows24" id="profile25"></div>','Close')
@@ -12488,25 +12497,46 @@ function account20(create=false,backup=null){
  next58={name:'account',open:()=>account20(create,backup)}
  ask(title,'<div class="accountBox"><p>Saved in this browser only. Use a backup to switch devices. Passwords cannot be recovered.</p><label>Player name<input id="user20" autocomplete="username" maxlength="18" placeholder="2–18 letters, spaces or numbers"></label><label>Password<input id="pass20" type="password" maxlength="128" autocomplete="'+(create?'new':'current')+'-password" placeholder="At least 8 characters"></label><label id="trust22"><input type="checkbox" checked id="keep22">Keep me signed in on this device</label><small id="msg20" role="alert"></small><button id="submit20">'+title+'</button><button id="switch20">'+(create||backup?'Back to sign in':'Create account')+'</button><label class="upload20">Import backup<input type="file" id="import20" accept=".json"></label></div>','Close')
  const err=$('#msg20'),submit=$('#submit20')
+ const user=$('#user20'),pass=$('#pass20')
+ user.autocapitalize='none';user.spellcheck=false;user.setAttribute('autocorrect','off')
+ user.enterKeyHint='next';pass.enterKeyHint='go'
+ function feedback66(id,message){
+  if(!err.isConnected)return
+  for(const field of [user,pass])field.setAttribute('aria-invalid',String(field.id===id))
+  err.textContent=message
+  if(message)requestAnimationFrame(()=>{if(err.isConnected)err.scrollIntoView({block:'center'})})
+ }
+ for(const field of [user,pass]){
+  field.setAttribute('aria-describedby','msg20')
+  field.oninput=()=>feedback66('','')
+ }
+ user.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();pass.focus()}}
  if(create)$('#details .accountBox p').textContent='Your unique username will be searchable. Your password and progress stay in this browser. Download a backup to keep access on another device.'
  $('#switch20').onclick=()=>account20(!create&&!backup)
  $('#import20').onchange=async e=>{
   const file=e.target.files[0];if(!file)return
   try{if(file.size>5000000)throw Error();const raw=JSON.parse(await file.text());if(raw.version!==1||raw.salt?.length!==16||raw.iv?.length!==12||!Array.isArray(raw.data))throw Error();account20(false,raw)}
-  catch{err.textContent='Select a Last Letter backup file.'}
+  catch{feedback66('','Select a Last Letter backup file.')}
  }
- $('#pass20').onkeydown=e=>{if(e.key==='Enter')submit.click()}
+ pass.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit.click()}}
  submit.onclick=async()=>{
   const keep=$('#keep22').checked,name=$('#user20').value.trim(),password=$('#pass20').value
-  if(!/^[\p{L}\p{N} _.-]{2,18}$/u.test(name)||password.length<8){err.textContent='Enter a valid player name and at least 8 password characters.';return}
-  submit.disabled=true;err.textContent='Opening…'
+  if(document.activeElement===user||document.activeElement===pass)document.activeElement.blur()
+  const problem=accountInput66(name,password)
+  if(problem)return feedback66(...problem)
+  feedback66('','')
+  submit.disabled=true;submit.textContent=create?'Creating account…':backup?'Restoring…':'Signing in…'
   try{
    await writes20
    const id=vaultId(name),previous=localStorage.getItem(id)
-   if(previous&&(create||backup)){err.textContent='Name already saved here. '+(backup?'Choose a different name for the imported copy.':'Try signing in.');return}
+   if(!previous&&!create&&!backup)return feedback66('user20','No account with that name is saved in this browser. Check the name or tap Import backup to bring your account from another device.')
+   if(previous&&(create||backup))return feedback66('user20','Name already saved here. '+(backup?'Choose a different name for the imported copy.':'Try signing in.'))
+   if(!window.crypto?.subtle)return feedback66('','Open the game in a secure HTTPS browser tab to sign in.')
    const raw=backup||JSON.parse(previous),salt=create?bytes20(16):decode20(raw.salt)
    const key=await key20(password,salt),v={id,key,salt,previous}
-   const p=create?{name,face:0,daily:{},results:[]}:await unlock22(key,raw)
+   let p
+   try{p=create?{name,face:0,daily:{},results:[]}:await unlock22(key,raw)}
+   catch{return feedback66('pass20',backup?'Could not open this backup. Check its password and try again.':'Incorrect password or damaged account data. Check your password and try again.')}
    if(!validFace(p.face)||!Array.isArray(p.results)||!p.daily||typeof p.daily!=='object'||!backup&&vaultId(p.name)!==id)throw Error()
    if(!modal.open||!submit.isConnected)return
    if(create){
@@ -12515,12 +12545,11 @@ function account20(create=false,backup=null){
     let result
     try{result=await request26(p.club,'claim',name)}
     catch{
-     err.textContent='Local account saved. Sign in and open Friends to finish reserving your username.'
-     return
+     return feedback66('','Local account saved. Sign in and open Friends to finish reserving your username.')
     }
     if(result.error){
      if(localStorage.getItem(id)===v.previous)localStorage.removeItem(id)
-     err.textContent=result.error;return
+     return feedback66('user20',result.error)
     }
     p.club.handle=result.handle
    }
@@ -12530,8 +12559,9 @@ function account20(create=false,backup=null){
    try{await remember22(keep?v:null)}catch{failed=true}
    useProfile20(p,v);modal.close()
    if(failed)ask('Signed in for now','<p>Device storage is unavailable. You may need to sign in again after refreshing.</p>','OK')
-  }catch{err.textContent=create?'Unable to save. Check browser storage.':'Check your name, password and backup.'}
-  finally{submit.disabled=false}
+  }catch(e){
+   feedback66('',e.name==='SecurityError'||e.name==='QuotaExceededError'||create?'Unable to access saved data. Check browser storage and available space.':backup?'Unable to restore this file. Try another Last Letter backup.':'Could not open your saved account. Check browser storage or try a backup.')
+  }finally{submit.disabled=false;submit.textContent=title}
  }
 }
 $('#roomAccount').onclick=()=>account20()

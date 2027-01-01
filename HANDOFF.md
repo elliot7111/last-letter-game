@@ -5,7 +5,7 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 ## Now
 
 - In progress: nothing. Personal frames use fixed slots 61 and 62. Use 63 or higher for the next one.
-- Known problems: none written down yet.
+- Phone sign-in feedback was tested in touch emulation. A completely unresponsive tap has not been reproduced on a physical phone.
 - Not tested yet: a full ranked match online with three or more real players since the points changed. The scoring itself has tests. Join requests were tested with a stand-in for the directory, not with two real accounts.
 - To add a missing answer: put it in `byHand57` in `site/index.html`, under the category number, as `Name|other name|other name` (songs: `Title|Artist`).
 
@@ -15,6 +15,11 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP. With three or four teams, the team that goes out last is second (+10 RP).
 
 ## Log
+
+### 2026-12-31, Codex: phone sign-in feedback
+
+- Sign-in shows progress on the button, highlights invalid fields and scrolls the error into view. A missing local account now points to Import backup. A public username alone still cannot restore progress.
+- Tested sign-in, retry, refresh and backup transfer in simulated phone browsers. Account storage and encryption are unchanged.
 
 ### 2026-12-31, HannesVarga with Claude: home screen lined up
 
@@ -97,10 +102,3 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Very obscure names were left out, so a category is still a challenge.
 - In an online room everyone needs the new version, so reload tabs that were open before the update.
 - Three tests added.
-
-### 2026-12-30, HannesVarga with Claude: coin wheel and ranked points (`ce8975e`)
-
-- The daily gift of 10 coins became the coin wheel under Player > Rewards. See `coinSlices56`, `claimSpin56` and `dailyWheel56`. The coins are saved before the wheel moves, so closing the page can't lose or repeat a spin. It still uses `claimed` in the player's saved progress.
-- Ranked points now depend on the finishing place. See `rankPoints29` and `rankChange29`, which read `placements29` (first player out comes first). `progress29` takes the change as its last argument.
-- Each player's own page works out their points, so a tab opened before this update still uses the old ones until it is reloaded.
-- Two tests added.
