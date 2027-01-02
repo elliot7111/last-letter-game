@@ -1484,6 +1484,15 @@ body nav #level32{width:auto;min-width:42px;padding:4px 8px;display:flex;gap:7px
 #level32 small{font-size:12px;line-height:1.3}
 #level32 small:after{content:'';display:block;margin-top:3px;background:linear-gradient(to right,#a7f34a var(--fill32),#776fa5 0);height:5px;border-radius:5px}
 #up32{position:fixed;inset:14% auto auto 50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:#d7ff70;color:#191535;border:3px solid #191535;border-radius:19px;padding:15px 20px;box-shadow:0 6px #191535,0 12px 50px #89ce5650;font-size:clamp(16px,3vw,23px);text-align:center;font-weight:900;width:max-content;max-width:92vw}
+#up32[popover]{margin:0;overflow:visible;box-sizing:border-box;line-height:1.2}
+#up32 strong,#up32 span{display:block;position:relative;z-index:1}
+#up32:before{content:'';position:absolute;inset:-3px;border-radius:inherit;background:inherit;border:inherit;z-index:0}
+#up32 span{font-size:.84em;margin-top:4px}
+#up32[data-reward=milestone]{background:linear-gradient(120deg,#ffe98e,#ffb84e);box-shadow:0 6px #191535,0 0 36px #ffbd5377}
+#up32[data-reward=jackpot]{background:linear-gradient(115deg,#492186,#7c36cc);border-color:#ffdc63;color:white;box-shadow:0 5px #271448,0 0 42px #bd75ff90}
+#up32[data-reward=jackpot] span{font-size:1.12em;color:#ffe481}
+#up32 i{position:absolute;top:50%;left:50%;width:17px;height:17px;margin:-9px;border-radius:50%;background:#ffcf35;border:2px solid #562d28;box-shadow:inset 0 0 0 2px #fff3a7,0 2px #e88c22}
+#up32 i:after{content:'★';font:900 11px/1 sans-serif;color:#9e4b10;position:absolute;inset:0;display:grid;place-items:center}
 #account20.ring32{position:relative;border-color:var(--rank32);box-shadow:0 0 0 1px var(--edge),0 3px var(--edge)}
 #account20.ring32:after{content:attr(data-rank);position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);border:1.5px solid var(--edge);background:var(--rank32);color:#18132c;padding:1px 5px;border-radius:8px;line-height:1;font-size:10px;font-weight:900;z-index:2}
 .portrait.ring32,.ring32>.avatar,#shop32 .frames32 i{border-radius:50%;box-shadow:0 0 0 3px var(--rank32),0 0 0 5px #1c183d}
@@ -3940,7 +3949,7 @@ var qrcode = function() {
 <div><div id="coinBalance" role="status" aria-atomic="true" title="Coin balance"><i aria-hidden="true"></i><b>0</b><small> coins</small></div><button id="level32" aria-label="Level progress"><b>1</b><small>Rookie</small></button><button id="spin65" title="Daily coin wheel" aria-label="Daily coin wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#17132d" stroke-width="1.3" stroke-linejoin="round"><path fill="#ad91ff" d="M12 13V4A9 9 0 0 1 19.8 8.5Z"/><path fill="#99e649" d="M12 13L19.8 8.5A9 9 0 0 1 19.8 17.5Z"/><path fill="#ffacdf" d="M12 13L19.8 17.5A9 9 0 0 1 12 22Z"/><path fill="#ffac52" d="M12 13V22A9 9 0 0 1 4.2 17.5Z"/><path fill="#78ddf0" d="M12 13L4.2 17.5A9 9 0 0 1 4.2 8.5Z"/><path fill="#ffe07a" d="M12 13L4.2 8.5A9 9 0 0 1 12 4Z"/><path fill="#fffaf0" d="M8.5 .8h7L12 7Z"/></g></svg></button>
 <button id="account20" aria-label="Profile" title="Profile"></button><button id="shopButton32" title="Shop" aria-label="Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6M10 10h8"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></button>
 <button id="friends25" title="Friends list" aria-label="Friends list"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5"/></svg><span>Friends</span></button><button id="sound" aria-label="Mute sounds" title="Mute sounds"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path id="modeIcon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1"/></svg><span>How to play</span></button><button id="lobby65" title="Return to lobby" aria-label="Return to lobby" hidden><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" transform="matrix(-1 0 0 1 24 0)"/></svg><span>Lobby</span></button><button id="reset" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span>New game</span></button></div></nav></header>
-<div id="up32" role="status" hidden></div>
+<div id="up32" role="status" popover="manual" hidden></div>
 <div id="badge62" role="status" popover="manual" hidden></div>
 <main>
 <div id="welcome"><button hidden id="inviteAlert55"></button><svg aria-hidden="true" class="star first" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 64 64"><path d="M32 3Q36 27 61 32Q36 36 32 61Q27 36 3 32Q27 27 32 3Z"/></svg><h1>Last Letter</h1><p>Start your answer with the last letter of theirs.</p><div id="example" aria-label="Andrea Pirlo to Omar Rekik to Kanté to Erling Haaland">
@@ -4060,6 +4069,8 @@ function displaySound(){
 let turnNumber=0,turnCueJob,lastDrop=-Infinity
 // Named sounds: [delay, from Hz, to Hz, seconds, volume, wave] for every layer.
 const tunes60={
+ milestone:[[0,470,940,.12,.13,'triangle'],[.11,940,1410,.17,.12,'sine'],[.22,1410,1880,.4,.1,'sine'],[.23,2820,2835,.23,.04,'triangle']],
+ jackpot:[[0,270,1080,.19,.15,'triangle'],[.09,1080,1086,.16,.12,'sine'],[.19,1350,1356,.17,.12,'sine'],[.29,1620,1626,.2,.11,'sine'],[.41,2160,2170,.65,.1,'sine'],[.41,1080,1085,.59,.09,'triangle'],[.53,3240,3260,.35,.025,'sine']],
  taken:[[0,205,118,.075,.3,'triangle'],[0,1850,1250,.03,.05,'square'],[.105,172,92,.15,.32,'triangle'],[.105,1450,900,.035,.05,'square']],
  swap:[[0,523,528,.13,.12,'triangle'],[.09,784,790,.13,.12,'triangle'],[.18,1046,1052,.34,.13,'sine'],[.18,2093,2100,.2,.025,'triangle']],
  badge:[[0,784,788,.13,.13,'triangle'],[.1,988,992,.13,.13,'triangle'],[.2,1175,1180,.13,.13,'triangle'],[.3,1568,1574,.6,.15,'sine'],[.3,784,787,.5,.07,'triangle'],[.42,3136,3150,.3,.025,'sine']],
@@ -8286,10 +8297,35 @@ function level32(s){
  const title=levels32.filter(([n])=>level>=n).at(-1)[1]
  return {total,step,level,prestige,title,short:prestige?'P'+prestige:String(level),name:prestige?'Prestige '+prestige:'Level '+level,part:total%xpStep32}
 }
+// Step zero is the starting level. The first paid level is 2.
+function payout67(level){
+ if(level<2)return 0
+ if(level>100)return 100
+ if(level%25===0)return level*10
+ return level%10===0?100:level%5===0?50:25
+}
+const totals67=[0]
+for(let level=2;level<=100;level++)totals67.push(totals67.at(-1)+payout67(level))
+function total67(step){
+ return totals67[Math.min(step,99)]+100*Math.max(0,step-99)
+}
+function catchUp67(s){
+ if(s.levelPaid67)return 0
+ const step=level32(s).step
+ const difference=total67(step)-step*10
+ s.coins+=difference
+ s.levelPaid67=true
+ return difference
+}
+function milestone67(before,after){
+ const top=Math.min(after+1,100),last=top-top%25
+ if(last>before+1)return 'jackpot'
+ return after>=100||top-top%5>before+1?'milestone':'level'
+}
 function addXP32(s,amount){
  const old=level32(s)
  s.xp=old.total+amount
- const now=level32(s),bonus=(now.step-old.step)*10
+ const now=level32(s),bonus=total67(now.step)-total67(old.step)
  s.coins+=bonus
  return bonus
 }
@@ -8403,22 +8439,48 @@ function ring32(node,card){
  }
  node.title=ranks29[rank]+' · '+(lvl>100?'Prestige '+(lvl-100):'Level '+lvl)
 }
-let xpTimer32
+let xpTimer32,recentLevel67
+function burst67(notice,big){
+ const count=big?20:12
+ for(let i=0;i<count;i++){
+  const coin=document.createElement('i'),angle=2*Math.PI*i/count
+  const distance=(big?1:.9)*(i%2?.92:1.04)
+  coin.setAttribute('aria-hidden','true')
+  notice.append(coin)
+  coin.style.zIndex='-1'
+  const x=Math.cos(angle)*distance*156,y=Math.sin(angle)*distance*93
+  coin.animate([
+   {transform:'scale(.2)',opacity:0},
+   {transform:'translate('+x+'px,'+(y-15)+'px) rotateY(360deg)',opacity:1,offset:.46},
+   {transform:'translate('+x*1.36+'px,'+(y+58)+'px) rotateY(810deg)',opacity:0}
+  ],{duration:940+90*(i%4),delay:i%3*65,fill:'both'})
+ }
+}
 function awardXP32(amount){
  if(!amount)return
- const s=club(),bonus=addXP32(s,amount)
+ const s=club(),old=level32(s).step,bonus=addXP32(s,amount)
  questState33(s,todayIndex()).xp+=amount
  if(!bonus)return
  const info=level32(s),notice=$('#up32')
- const parent=modal.open?modal:document.body
+ const now=performance.now(),prev=recentLevel67
+ const before=prev?.s===s&&now-prev.time<350?prev.before:old
+ recentLevel67={s,time:now,before}
+ const kind=milestone67(before,info.step),coins=total67(info.step)-total67(before)
+ const parent=modal.open&&!notice.showPopover?modal:document.body
  if(notice.parentElement!==parent)parent.append(notice)
- notice.textContent='✦ '+info.name+' · '+info.title+' · +'+bonus+' coins'
+ notice.dataset.reward=kind
+ notice.replaceChildren()
+ note33(notice,'✦ '+info.name+' · '+info.title,'strong')
+ note33(notice,'+'+coins.toLocaleString('en-US')+' coins','span')
  notice.hidden=false
+ notice.showPopover?.()
  clearTimeout(xpTimer32)
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(kind!=='level')burst67(notice,kind==='jackpot')
   notice.animate([{opacity:0,translate:'0 16px',scale:'.84'},{opacity:1,translate:'0 -4px',scale:'1.06',offset:.65},{opacity:1,translate:'0 0',scale:'1'}],{duration:500})
- xpTimer32=setTimeout(()=>notice.hidden=true,3200)
- cueSound('level')
+ }
+ xpTimer32=setTimeout(()=>{notice.hidePopover?.();notice.hidden=true;notice.replaceChildren();recentLevel67=null},kind==='level'?3200:4200)
+ cueSound(kind)
 }
 function creditBadges32(){
  const s=club(),n=s.badges.length-(s.xpBadges||0)
@@ -8488,7 +8550,7 @@ function progressPanel29(rows,s){
  const info=level32(s),next=info.level<100?'level '+(info.level+1):'Prestige '+(info.prestige+1)
  const hero=note33(rows,'')
  hero.className='level36'
- hero.innerHTML='<div class="ring32">'+iconFace(profile?.face??picks[0])+'<div><strong>'+info.name+' · '+info.title+'</strong><small>'+info.total.toLocaleString('en-US')+' lifetime XP</small></div></div><progress aria-label="Level progress" max="'+xpStep32+'" value="'+info.part+'"></progress><b>'+(xpStep32-info.part)+' XP to '+next+'</b> · +10 coins'
+ hero.innerHTML='<div class="ring32">'+iconFace(profile?.face??picks[0])+'<div><strong>'+info.name+' · '+info.title+'</strong><small>'+info.total.toLocaleString('en-US')+' lifetime XP</small></div></div><progress aria-label="Level progress" max="'+xpStep32+'" value="'+info.part+'"></progress><b>'+(xpStep32-info.part)+' XP to '+next+'</b> · +'+payout67(info.step+2).toLocaleString('en-US')+' coins'
  ring32(hero.firstElementChild,xpCard32(s))
  function section(title,hint){
   const details=note33(rows,'','details'),header=note33(details,title,'summary')
@@ -8515,7 +8577,9 @@ function progressPanel29(rows,s){
  note33(rank,'Turn on Ranked in an online lobby to earn rank points (RP). Your rank starts over with every new season, on the first of each month at midnight UTC.','p')
  item(rank,'1st place','+25 RP');item(rank,'2nd place','+10 RP','With three or more players');item(rank,'Everyone else','−10 RP','Also the loser of a two-player, team or Impostor game');item(rank,'First time at each higher rank this season','+20 coins')
  const guide=section('How levels work')
- note33(guide,'You keep your XP every season. Each '+xpStep32+' XP earns a level and 10 coins. Prestige starts after level 100.','p')
+ note33(guide,'Every '+xpStep32+' XP earns a level. You keep your XP across seasons. Each level pays its highest reward once.','p')
+ for(const [label,n] of [['Regular level',2],['Every 5th level',5],['Every 10th level',10],['Level 25',25],['Level 50',50],['Level 75',75],['Level 100',100],['Each Prestige level after 100',101]])item(guide,label,'+'+payout67(n).toLocaleString('en-US')+' coins')
+ note33(guide,'Earn XP','strong')
  for(const [label,xp] of [['Correct answer',5],['Finish a match',15],['Win a match',50],['Each extra win in a streak',10],['Solve Daily Links',30],['Earn a badge',100],['Reach 100 links in a match',200]])item(guide,label,'+'+xp+' XP')
  note33(guide,'Level titles','strong')
  for(const [level,title] of levels32)item(guide,title,'Level '+level)
@@ -12611,6 +12675,11 @@ function puzzle20(day){
  return puzzle20(day-1)
 }
 function home20(){
+ const difference=catchUp67(club())
+ if(difference){
+  persist20()
+  unlocked62('Level rewards','Catch-up bonus','Extra coins for levels you already earned.','+'+difference.toLocaleString('en-US')+' coins')
+ }
  syncSeason38()
  setTimeout(giftFrame61,700)
  if(creditBadges32())persist20()
@@ -12701,7 +12770,6 @@ setInterval(updateDailyClock,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDailyClock()})
 window.addEventListener('pageshow',updateDailyClock)
 $('#daily20').onclick=openDaily20
-home20()
 new MutationObserver(()=>{if(!$('#game').hidden)clearWager60()}).observe($('#game'),{attributes:true,attributeFilter:['hidden']})
 new MutationObserver(paintWall59).observe($('#game'),{attributes:true,attributeFilter:['hidden']})
 // Back on the mouse, browser or phone goes through the browser's history. Every setup step, screen and pop-up
@@ -12768,6 +12836,7 @@ async function startWithAccount(){
   }
  }catch{/* Leave the encrypted account intact for manual sign-in. */}
  finally{document.body.inert=false}
+ if(!profile)home20()
 if(new URLSearchParams(location.search).has('daily')&&!new URLSearchParams(location.search).has('room'))openDaily20()
 
 

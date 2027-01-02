@@ -11,10 +11,17 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Decisions
 
+- A level pays the highest applicable reward once. Regular levels give 25 coins, fifth levels 50 and tenth levels 100. Levels 25, 50, 75 and 100 give 250, 500, 750 and 1,000. Each Prestige step gives 100. Level 1 is the starting point.
+
 - Daily coins are a wheel, one spin a day: 10, 20, 50 or 75 coins. The eight slices are equally likely (10 ×3, 20 ×3, 50 ×1, 75 ×1).
 - Ranked: only 1st and 2nd place gain points. 1st +25 RP, 2nd +10 RP, everyone else −10 RP. With two players, two teams or in Impostor, the losing side gets −10 RP. With three or four teams, the team that goes out last is second (+10 RP).
 
 ## Log
+
+### 2026-12-31, Codex: level rewards and catch-up coins
+
+- Progress shows the next payout. Milestones play a chime and burst of coins, with larger effects at each 25th level through 100.
+- Saved profiles and guests get the difference from the old 10 coins per step when loaded. Keep the levelPaid67 flag with the balance in each save. The calculation uses lifetime XP, not Season Pass XP. Tested reloads with a guest and an encrypted profile.
 
 ### 2026-12-31, Codex: phone sign-in feedback
 
@@ -89,16 +96,3 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - A new panel that leads to other pop-ups can set `next58={name,open}` right before its `ask(...)`. Back then returns to it. See `openClub`.
 - Browsers skip history places that were added without a click. That is why a match starts with a few spare places and they are only filled up again after a click or key press.
 - Two tests added.
-
-### 2026-12-31, HannesVarga with Claude: much bigger and cleaner answer lists (`3bd9ac6`)
-
-- Every category got the well-known answers it was missing, from Wikidata. Footballers 49,000 → 79,000, Animals 300 → 16,000, Brands 3,200 → 12,000, Video games 11,600 → 20,000, Movies & series 53,000 → 66,000. Kosovo and four capitals were added too.
-- They are in a new data line, `#more57`, one text per category with the best-known answers first. `moreAnswers57` puts them in front of the older lists when a category is chosen. The computer picks from the front, so it now names people you have heard of.
-- Another name on the same line that used to be an answer of its own is now the same answer (Pelé and Edson Arantes do Nascimento), so it can't be played twice. `oldKeys57` remembers the old key so its picture is still found.
-- Bands count without "The" (Weeknd, Beatles). Films and games that are only a number (1917, 2048) are read digit by digit, as Songs already did. See `digitTitles57`.
-- Music artists also accepts artists with Wikipedia pages in 20 or more languages, even without a place in the listener list. The category text says so.
-- Removed junk: game titles with "(US sales)" and similar, and film credits or whole sentences in the actor list.
-- The first download grows by about 2.8 MB, from 9.6 to 12.4 MB. Start-up time is the same.
-- Very obscure names were left out, so a category is still a challenge.
-- In an online room everyone needs the new version, so reload tabs that were open before the update.
-- Three tests added.

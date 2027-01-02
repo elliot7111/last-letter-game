@@ -161,12 +161,12 @@ test('Permanent levels, milestone payouts, Prestige and replayed online state',(
   const s={coins:0}
   assert.equal(level(s).title,'Rookie')
   assert.equal(add(s,249),0)
-  assert.equal(add(s,501),30)
+  assert.equal(add(s,501),75)
   assert.equal(level(s).level,4)
   for(const [n,title] of [[10,'Apprentice'],[20,'Challenger'],[30,'Veteran'],[40,'Elite'],[50,'Master'],
     [70,'Grandmaster'],[90,'Legend'],[100,'Immortal']])assert.equal(level({xp:(n-1)*250}).title,title)
   s.xp=24999
-  assert.equal(add(s,1),10)
+  assert.equal(add(s,1),100)
   assert.equal(level(s).prestige,1)
   const entries=Array.from({length:100},(_,i)=>({by:i%2}))
   assert.equal(chain(s,123,entries.slice(0,99),1),245)
@@ -177,6 +177,33 @@ test('Permanent levels, milestone payouts, Prestige and replayed online state',(
   assert.equal(match(0,false,0,0,false).total,15)
 })
 
+test('Level rewards pay the largest milestone once, including jumps and Prestige',()=>{
+ const {add,pay,kind}=new Function(partySection('const xpStep32=', 'function xpCard32(')+
+  'return {add:addXP32,pay:payout67,kind:milestone67}')()
+ for(const [n,amount] of [[1,0],[2,25],[5,50],[10,100],[25,250],[50,500],[75,750],[100,1000],[101,100],[125,100]]){
+  assert.equal(pay(n),amount)
+ }
+ const s={coins:3,xp:3*250}
+ assert.equal(add(s,7*250),275)
+ assert.equal(s.coins,278)
+ assert.equal(kind(3,10),'milestone')
+ assert.equal(kind(23,25),'jackpot')
+ assert.equal(kind(99,100),'milestone')
+ assert.equal(kind(1,2),'level')
+})
+test('Existing profiles receive only the difference once, even after save and reload',()=>{
+ const {add,catchUp}=new Function(partySection('const xpStep32=', 'function xpCard32(')+
+  'return {add:addXP32,catchUp:catchUp67}')()
+ for(const [step,extra] of [[0,0],[1,15],[9,235],[99,4685],[101,4865]]){
+  const s={xp:step*250+240,coins:7}
+  assert.equal(catchUp(s),extra)
+  assert.equal(s.coins,7+extra)
+  const restored=JSON.parse(JSON.stringify(s))
+  const earned=add(restored,10)
+  assert.equal(catchUp(restored),0)
+  assert.equal(restored.coins,7+extra+earned)
+ }
+})
 test('Cosmetics require funds and cannot be purchased twice',()=>{
   const h=readFileSync('site/index.html','utf8')
   const src=h.slice(h.indexOf('const shop32='),h.indexOf('function shopFace32'))
