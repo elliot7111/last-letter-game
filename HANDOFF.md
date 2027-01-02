@@ -18,6 +18,10 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 
 ## Log
 
+### 2026-12-31, Codex: category illustrations
+
+- All 12 categories have dedicated SVG artwork for wheel slices, category swaps and the in-game announcement. The previous setup icons lost their strokes at reveal size. Keep wheelArt68 in category order. Setup buttons still use the compact icons.
+
 ### 2026-12-31, Codex: level rewards and catch-up coins
 
 - Progress shows the next payout. Milestones play a chime and burst of coins, with larger effects at each 25th level through 100.
@@ -87,12 +91,3 @@ Shared brief between the two AI assistants. The rules for it are in `AGENTS.md`.
 - Two backgrounds: `wall` is for the menu, `wall59` for the game (empty means the same as the menu). Each has its own photo. Switch at the top of Profile > Backgrounds.
 - Invites play a sound (`cueSound('invite')`), once each, and never during a game. For this the page also checks for invites while another tab is in front, so friends now stay online as long as the game is open in a tab.
 - Five tests added.
-
-### 2026-12-31, HannesVarga with Claude: the Back button works inside the game (`e1e96cc`)
-
-- Back on the mouse, in the browser or on a phone now undoes one thing at a time instead of leaving the site: it closes a pop-up (or returns to the panel it came from), goes back a setup step, or goes from the lobby to the menu while keeping the room. On the main screen it leaves the site as before.
-- During a match Back asks "Leave game?" first. After a match online it asks before leaving the room, so a rematch isn't lost by accident.
-- How it works: `depth58` counts how deep the player is, `syncBack58` gives each step a place in the browser's history, and `goBack58` does one step back. Screens and pop-ups are watched, so new ones work without extra code.
-- A new panel that leads to other pop-ups can set `next58={name,open}` right before its `ask(...)`. Back then returns to it. See `openClub`.
-- Browsers skip history places that were added without a click. That is why a match starts with a few spare places and they are only filled up again after a click or key press.
-- Two tests added.

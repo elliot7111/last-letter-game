@@ -1127,7 +1127,7 @@ body:not(.dark) .insignia53[data-effect="prism"]{background-image:linear-gradien
 #fresh62.steady65 strong{font-size:20px}
 #fresh62.steady65 svg{width:27px;height:27px}
 #roulette #tile62{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border-radius:50%;background:#ffe07a;color:#181732;box-shadow:inset 0 0 0 6px #fff9}
-#roulette #tile62 svg{width:52%;height:52%;color:#181732}
+#roulette #tile62 svg{width:57%;height:57%;filter:drop-shadow(0 5px 0 #67393335)}
 #game #roulette.category62 #drawResult{color:#ffe07a;font-size:clamp(36px,min(12vw,9dvh),76px)}
 #badge62{position:fixed;inset:74px auto auto 50%;translate:-50% 0;z-index:9998;margin:0;width:min(410px,calc(100vw - 24px));box-sizing:border-box;pointer-events:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 15px;align-items:center;padding:14px 18px;border:3px solid #171633;border-radius:20px;background:#ffd966;color:#181732;box-shadow:0 5px #171633,0 16px 40px #0007;text-align:left;overflow:visible}
 #badge62[hidden]{display:none}
@@ -6402,7 +6402,97 @@ function closeDraw(){
  $('#roulette').hidden=true
  for(const node of $('#game').children)node.inert=false
 }
-const categoryIcon62=n=>$('#cat'+n+' svg').cloneNode(true)
+// Standalone illustrations for the wheel and category announcements.
+const wheelArt68=[
+ // Footballers
+ `<g transform="rotate(13 48 48)">
+ <circle cx="48" cy="48" r="39" fill="#fffdf5"/>
+ <path fill="#c6d9fc" stroke="none" d="M75 20A39 39 0 0 1 17 72Q76 86 75 20"/>
+ ${[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 48 48)">
+ <path stroke-width="2.4" d="M48 33V20M36 15L20.3 26.4"/>
+ <path fill="#262446" stroke-width="2" d="M38 11Q48 7 58 11L60 15L48 22L36 15Z"/>
+ </g>`).join('')}
+ <path fill="#272447" d="M48 32L64 44L58 62H38L32 44Z"/>
+ <path stroke="#514f79" stroke-width="3" d="M38 45L48 38L54 42"/>
+ <path stroke="white" stroke-width="4" d="M16 40Q18 32 24 26"/>
+ <circle cx="48" cy="48" r="39"/></g>`,
+ // Actors
+ `<g transform="rotate(-16 37 42)"><path fill="#ac90ff" d="M11 17Q35 24 62 13V42Q61 63 36 73Q12 65 11 42Z"/>
+ <path d="M20 33L29 37M52 31L43 36M25 55Q36 43 47 54"/><path d="M17 25V32" stroke="#efe7ff"/></g>
+ <g transform="rotate(13 59 56)"><path fill="#ff9774" d="M32 29Q58 39 86 27V55Q85 79 60 88Q33 78 32 55Z"/>
+ <path fill="#ffcd69" stroke="none" d="M37 35Q57 42 79 33Q77 69 55 82Q35 70 37 55Z"/>
+ <path d="M42 51Q47 42 52 50M65 50Q70 41 76 49"/>
+ <path fill="white" d="M45 61Q60 66 74 59Q60 85 45 61Z"/></g>`,
+ // Movies
+ `<rect x="11" y="34" width="74" height="49" rx="7" fill="#514684"/>
+ <path fill="#272348" d="M11 33H85V47H11Z"/><path stroke="white" stroke-width="7" stroke-linecap="butt" d="M18 45L26 35M38 45L46 35M58 45L66 35M75 45L82 35"/>
+ <g transform="rotate(-16 11 33)"><rect x="11" y="19" width="74" height="14" rx="3" fill="#24203c"/>
+ <path stroke="#fff9e6" stroke-width="7" stroke-linecap="butt" d="M18 21L26 31M38 21L46 31M58 21L66 31M75 21L82 31"/></g>
+ <path fill="#ffce46" d="M40 53L61 65L40 77Z"/><path stroke="#a99ff5" d="M20 56V74M76 56V74"/>`,
+ // Countries
+ `<circle cx="48" cy="48" r="39" fill="#56ccff"/>
+ <path stroke-width="2" opacity=".42" d="M10 49H86M17 25Q48 39 79 25M17 71Q48 57 79 71M48 9C19 19 19 77 48 87C77 77 77 19 48 9Z"/>
+ <path fill="#93ed71" stroke-width="3" d="M12 34Q22 12 41 10L45 18L36 23L37 30L26 32L25 40L38 44L39 49L51 54L41 67L36 77L31 66L31 57L23 51L22 44L14 41ZM78 24L66 22L61 31L53 33L56 40L64 39L70 45L64 47L57 44L52 50L55 58L62 60L65 72L73 68L76 56L85 48Q87 36 78 24Z"/>
+ <path stroke="#232775" opacity=".23" stroke-width="7" d="M82 42A35 35 0 0 1 29 78"/>
+ <circle cx="48" cy="48" r="39"/><path stroke="white" d="M19 32Q24 22 34 19"/>`,
+ // Capital cities
+ `<path fill="#ff7280" d="M48 25V5L69 10L48 16"/>
+ <path fill="#bfcbef" d="M17 38H79V76H17Z"/>
+ ${[19,36,53,70].map(x=>`<path fill="#fffdf6" stroke-width="3" d="M${x} 39h9v35h-9z"/>`).join('')}
+ <path fill="#fff7e2" d="M7 36L48 17L89 36V42H7ZM14 72H82V79H14Z"/>
+ <path fill="#9cace0" d="M8 79H88V86H8Z"/><circle fill="#ffc845" cx="48" cy="32" r="5" stroke-width="3"/>`,
+ // Songs
+ `<circle cx="40" cy="51" r="34" fill="#342e56"/>
+ <path stroke="#7974a6" stroke-width="3" d="M13 46Q16 30 33 25M19 47Q21 35 34 32M46 77Q62 73 66 57M46 70Q56 68 59 57"/>
+ <circle cx="40" cy="51" r="14" fill="#ff819a"/><circle cx="40" cy="51" r="4" fill="white"/>
+ <path fill="#66e3fb" d="M56 19L85 10V58C85 72 62 74 62 62Q62 52 76 52V29L65 33V70C65 84 41 87 41 74Q41 64 56 64Z"/>
+ <path stroke="white" stroke-width="2.5" d="M62 22L79 17M47 73L51 70"/>`,
+ // Music artists
+ `<g transform="rotate(38 48 48)"><path fill="#ff86bd" d="M35 42H61L56 85H40Z"/>
+ <path fill="#ba93ff" d="M37 53H59L58 61H38Z"/><circle cx="48" cy="30" r="23" fill="#d2edff"/>
+ <path d="M27 29H69M30 20H66M31 39H65M48 9V50M39 10Q32 29 40 49M57 10Q64 29 56 49" stroke-width="2.6"/>
+ <path stroke="white" d="M32 23Q35 15 44 14"/><path d="M47 69V74"/></g>
+ <path stroke="#783675" d="M16 28L24 36M29 15L33 27M65 74L77 77"/>`,
+ // Rappers
+ `<path fill="#925efa" d="M10 49Q9 13 40 13Q66 13 72 45L64 60L15 58Z"/>
+ <path fill="#c4a4ff" d="M32 48Q33 15 49 15Q64 20 68 45Z" stroke-width="3"/>
+ <path fill="#ffcf48" stroke-width="2.5" d="M49 21L53 28L61 29L55 35L56 42L49 38L42 42L43 35L37 29L46 28Z"/>
+ <path fill="#6744c3" d="M11 48Q56 39 74 46L90 56Q72 64 54 56L17 60Z"/>
+ <path d="M20 60Q43 87 71 60" stroke-width="10"/><path d="M20 60Q43 87 71 60" stroke-width="5" stroke="#ffce42" stroke-dasharray="3 5"/>
+ <circle cx="45" cy="77" r="11" fill="#ffcf42"/><path stroke-width="3" d="M49 73H42V77H48V81H41M45 70V84"/>`,
+ // Animals
+ `<g fill="#ff9a43"><circle cx="22" cy="25" r="14"/><circle cx="74" cy="25" r="14"/></g>
+ <path fill="#ffb452" d="M48 15C20 15 12 39 12 58L19 55L16 65Q48 96 80 65L77 55L84 58C84 39 76 15 48 15Z"/>
+ <path fill="#292143" stroke-width="2" d="M42 16L48 34L54 16ZM27 22L39 33L34 19ZM69 22L57 33L62 19ZM16 41L27 47L14 48ZM80 41L69 47L82 48Z"/>
+ <path fill="#fff4e1" stroke="none" d="M48 55C28 42 16 67 36 74Q48 81 60 74C80 67 68 42 48 55"/>
+ <path d="M32 45V49M64 45V49" stroke-width="6"/><path d="M48 60V65Q41 71 37 65M48 65Q55 71 59 65" stroke-width="3"/><path fill="#f58993" d="M42 56H54L48 62Z"/>`,
+ // Cities
+ `<circle cx="68" cy="27" r="15" fill="#ff9359"/>
+ <path fill="#a793ff" d="M10 82V37H39V82M60 82V46H86V82"/>
+ <path fill="#65daf5" d="M32 82V24H39V14H56V24H64V82Z"/><path d="M48 14V5M7 82H89M39 24H56"/>
+ <path stroke="#333360" stroke-width="5" stroke-dasharray="2 10" d="M20 47V76M75 55V76M43 35V62M53 35V62"/>
+ <path fill="#fff6bb" d="M42 82V68H54V82"/><path stroke="white" stroke-width="3" d="M15 42H25M38 30V57"/>`,
+ // Brands
+ `<path fill="#eb639a" d="M18 29H78L87 82H10Z"/>
+ <path fill="#ff99b8" d="M18 29H67L74 82H10Z"/><path stroke="#fff" stroke-width="4" d="M20 65L24 37"/>
+ <path d="M29 36V23C29 3 57 3 57 23V36" stroke-width="6"/>
+ <path fill="#ffd65d" d="M43 45L49 55L61 57L52 66L54 76L43 71L32 76L34 65L25 57L37 55Z"/>
+ <g transform="rotate(-20 71 42)"><path fill="#78f1cc" stroke-width="3" d="M63 37L74 27L85 37V57H63Z"/><circle cx="74" cy="37" r="2"/></g>`,
+ // Video games
+ `<path fill="#9e8eff" d="M18 22H37V33H16ZM59 22H78L80 33H59Z"/>
+ <path fill="#e2ecff" d="M8 67L14 37Q18 21 34 28Q48 33 62 28Q78 21 82 37L88 67Q88 85 73 78L60 64H36L23 78Q8 85 8 67Z"/>
+ <path fill="#393459" stroke-width="2" d="M24 37H31V43H38V51H31V58H24V51H17V43H24Z"/>
+ <g stroke-width="2.5"><circle cx="68" cy="39" r="5" fill="#ff708d"/><circle cx="77" cy="48" r="5" fill="#ffd45c"/><circle cx="59" cy="48" r="5" fill="#6eddff"/><circle cx="68" cy="57" r="5" fill="#a7ec5e"/></g>
+ <path d="M45 43H51"/><path stroke="#959ad7" d="M14 69L18 60M82 69L80 62"/>`
+]
+function categoryIcon62(n){
+ if(!wheelArt68[n])return $('#cat'+n+' svg').cloneNode(true)
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ icon.setAttribute('viewBox','0 0 96 96')
+ icon.setAttribute('aria-hidden','true')
+ icon.innerHTML='<g fill="none" stroke="#191631" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+wheelArt68[n]+'</g>'
+ return icon
+}
 // A twist that changes the category shows the category itself, over the wheel.
 function landCategory62(index,n){
  const tile=note33($('#rim'),'')
@@ -6431,7 +6521,7 @@ function showDraw(index,effect=false,description='',keys=[0,1,2,3,4,5,6,7],fresh
    label.textContent=['Speed','Swap','Lock','Wild','8+','KO','Luck','Reverse','Revive','Bomb','10+','Back','Bonus','Rush','Dark','Ban','Trip','×2','≤5','Mix','2nd','Dip','Box','+2','King'][n]
    if(count>10){label.textContent=wheelGlyph[n];label.style.fontSize='min(3vw,2vh,15px)'}
    item.append(label)
-  }else item.append($('#cat'+n+' svg').cloneNode(true))
+  }else item.append(categoryIcon62(n))
   disc.append(item)
  })
  const angle=1800-slices.indexOf(index)*360/count
